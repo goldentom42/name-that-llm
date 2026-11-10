@@ -1,0 +1,60 @@
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  46%|████▌     | 155/338 [00:00<00:00, 1548.03it/s]Loading weights:  92%|█████████▏| 310/338 [00:00<00:00, 1467.09it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 1499.37it/s]
+[transformers] [1mQwen2ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen2.5-1.5B
+Key          | Status  | 
+-------------+---------+-
+score.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+fold 0: train rows 2159 x5 + pool 20000 = 30795, 1925 steps
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+{"fold": 0, "stage": "half", "step": 962, "loss": 0.9528, "acc": 0.5685, "pool_only_acc": 0.5648, "mins": 10.8, "base": "Qwen/Qwen2.5-1.5B", "adapter": "models/Qwen2.5-1.5B-lora-full", "repeat": 5, "pool_rows": 20000, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-5fold", "final": false, "folds": 5, "save_folds": true, "device": "cuda", "max_prompts": 0}
+{"fold": 0, "stage": "full", "step": 1925, "loss": 0.8343, "acc": 0.5648, "pool_only_acc": 0.5648, "mins": 21.5, "base": "Qwen/Qwen2.5-1.5B", "adapter": "models/Qwen2.5-1.5B-lora-full", "repeat": 5, "pool_rows": 20000, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-5fold", "final": false, "folds": 5, "save_folds": true, "device": "cuda", "max_prompts": 0}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  91%|█████████ | 308/338 [00:00<00:00, 3053.60it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 3033.13it/s]
+[transformers] [1mQwen2ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen2.5-1.5B
+Key          | Status  | 
+-------------+---------+-
+score.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+fold 1: train rows 2159 x5 + pool 20000 = 30795, 1925 steps
+{"fold": 1, "stage": "half", "step": 962, "loss": 0.9449, "acc": 0.5481, "pool_only_acc": 0.5611, "mins": 32.4, "base": "Qwen/Qwen2.5-1.5B", "adapter": "models/Qwen2.5-1.5B-lora-full", "repeat": 5, "pool_rows": 20000, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-5fold", "final": false, "folds": 5, "save_folds": true, "device": "cuda", "max_prompts": 0}
+{"fold": 1, "stage": "full", "step": 1925, "loss": 0.824, "acc": 0.5667, "pool_only_acc": 0.5611, "mins": 43.0, "base": "Qwen/Qwen2.5-1.5B", "adapter": "models/Qwen2.5-1.5B-lora-full", "repeat": 5, "pool_rows": 20000, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-5fold", "final": false, "folds": 5, "save_folds": true, "device": "cuda", "max_prompts": 0}
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  86%|████████▋ | 292/338 [00:00<00:00, 2912.73it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 2892.18it/s]
+[transformers] [1mQwen2ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen2.5-1.5B
+Key          | Status  | 
+-------------+---------+-
+score.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+fold 2: train rows 2159 x5 + pool 20000 = 30795, 1925 steps
+{"fold": 2, "stage": "half", "step": 962, "loss": 0.9491, "acc": 0.5759, "pool_only_acc": 0.587, "mins": 53.9, "base": "Qwen/Qwen2.5-1.5B", "adapter": "models/Qwen2.5-1.5B-lora-full", "repeat": 5, "pool_rows": 20000, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-5fold", "final": false, "folds": 5, "save_folds": true, "device": "cuda", "max_prompts": 0}
+{"fold": 2, "stage": "full", "step": 1925, "loss": 0.8496, "acc": 0.5926, "pool_only_acc": 0.587, "mins": 64.5, "base": "Qwen/Qwen2.5-1.5B", "adapter": "models/Qwen2.5-1.5B-lora-full", "repeat": 5, "pool_rows": 20000, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-5fold", "final": false, "folds": 5, "save_folds": true, "device": "cuda", "max_prompts": 0}
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  86%|████████▌ | 289/338 [00:00<00:00, 2882.86it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 2854.99it/s]
+[transformers] [1mQwen2ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen2.5-1.5B
+Key          | Status  | 
+-------------+---------+-
+score.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+fold 3: train rows 2159 x5 + pool 20000 = 30795, 1925 steps
+{"fold": 3, "stage": "half", "step": 962, "loss": 0.9602, "acc": 0.5815, "pool_only_acc": 0.5667, "mins": 75.4, "base": "Qwen/Qwen2.5-1.5B", "adapter": "models/Qwen2.5-1.5B-lora-full", "repeat": 5, "pool_rows": 20000, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-5fold", "final": false, "folds": 5, "save_folds": true, "device": "cuda", "max_prompts": 0}
+{"fold": 3, "stage": "full", "step": 1925, "loss": 0.8262, "acc": 0.5963, "pool_only_acc": 0.5667, "mins": 86.0, "base": "Qwen/Qwen2.5-1.5B", "adapter": "models/Qwen2.5-1.5B-lora-full", "repeat": 5, "pool_rows": 20000, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-5fold", "final": false, "folds": 5, "save_folds": true, "device": "cuda", "max_prompts": 0}
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  79%|███████▉  | 268/338 [00:00<00:00, 2674.57it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 2725.99it/s]
+[transformers] [1mQwen2ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen2.5-1.5B
+Key          | Status  | 
+-------------+---------+-
+score.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+fold 4: train rows 2160 x5 + pool 20000 = 30800, 1925 steps
+{"fold": 4, "stage": "half", "step": 962, "loss": 0.9624, "acc": 0.5974, "pool_only_acc": 0.603, "mins": 96.8, "base": "Qwen/Qwen2.5-1.5B", "adapter": "models/Qwen2.5-1.5B-lora-full", "repeat": 5, "pool_rows": 20000, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-5fold", "final": false, "folds": 5, "save_folds": true, "device": "cuda", "max_prompts": 0}
+{"fold": 4, "stage": "full", "step": 1925, "loss": 0.8235, "acc": 0.6122, "pool_only_acc": 0.603, "mins": 107.6, "base": "Qwen/Qwen2.5-1.5B", "adapter": "models/Qwen2.5-1.5B-lora-full", "repeat": 5, "pool_rows": 20000, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-5fold", "final": false, "folds": 5, "save_folds": true, "device": "cuda", "max_prompts": 0}
+{"fold": "all", "stage": "half", "select": 0.5831, "holdout": 0.5389, "all": 0.5743, "base": "Qwen/Qwen2.5-1.5B", "adapter": "models/Qwen2.5-1.5B-lora-full", "repeat": 5, "pool_rows": 20000, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-5fold", "final": false, "folds": 5, "save_folds": true, "device": "cuda", "max_prompts": 0}
+{"fold": "all", "stage": "full", "select": 0.5919, "holdout": 0.5648, "all": 0.5865, "base": "Qwen/Qwen2.5-1.5B", "adapter": "models/Qwen2.5-1.5B-lora-full", "repeat": 5, "pool_rows": 20000, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-5fold", "final": false, "folds": 5, "save_folds": true, "device": "cuda", "max_prompts": 0}
+pool only: select 0.5794 holdout 0.5648 all 0.5765; 108 min
