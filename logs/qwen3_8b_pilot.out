@@ -1,0 +1,32 @@
+Fetching 14 files:   0%|          | 0/14 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 14 files:   7%|▋         | 1/14 [00:00<00:02,  4.45it/s]Fetching 14 files:  36%|███▌      | 5/14 [00:00<00:00, 18.15it/s]Fetching 14 files:  57%|█████▋    | 8/14 [00:00<00:00, 17.32it/s]Fetching 14 files:  64%|██████▍   | 9/14 [00:19<00:00, 17.32it/s]Fetching 14 files:  71%|███████▏  | 10/14 [00:58<00:36,  9.04s/it]Fetching 14 files:  79%|███████▊  | 11/14 [01:20<00:34, 11.42s/it]Fetching 14 files:  86%|████████▌ | 12/14 [01:44<00:28, 14.17s/it]Fetching 14 files:  93%|█████████▎| 13/14 [01:56<00:13, 13.62s/it]Fetching 14 files: 100%|██████████| 14/14 [02:06<00:00, 12.74s/it]Fetching 14 files: 100%|██████████| 14/14 [02:06<00:00,  9.05s/it]
+/home/goldentom/.cache/huggingface/hub/models--Qwen--Qwen3-8B-Base/snapshots/49e3418fbbbca6ecbdf9608b4d22e5a407081db4
+download exit 0
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:  78%|███████▊  | 312/398 [00:00<00:00, 3116.21it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 2987.67it/s]
+[transformers] [1mQwen3ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen3-8B-Base
+Key            | Status     | 
+---------------+------------+-
+lm_head.weight | UNEXPECTED | 
+score.weight   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+pool 50000 trainable 43.7M tokens mean 144 max 384
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+longest batch ok, peak 18.5 GiB
+--resume: no models/Qwen3-8B-Base-lora-pilot-resume.pt, starting from scratch
+speed 6.9 rows/s -> 121 min for this run
+resume checkpoint at step 500, 20 min
+{"step": 781, "ep": 0.25, "loss": 2.7206, "select": 0.3446, "holdout": 0.3463, "all": 0.3449, "min_class_preds": 5, "max_class_preds": 604, "mins": 32.8} *
+resume checkpoint at step 1000, 41 min
+resume checkpoint at step 1500, 61 min
+{"step": 1562, "ep": 0.5, "loss": 1.5707, "select": 0.4521, "holdout": 0.4241, "all": 0.4465, "min_class_preds": 1, "max_class_preds": 348, "mins": 65.2} *
+resume checkpoint at step 2000, 83 min
+{"step": 2343, "ep": 0.75, "loss": 1.3343, "select": 0.4942, "holdout": 0.463, "all": 0.488, "min_class_preds": 25, "max_class_preds": 257, "mins": 98.5} *
+resume checkpoint at step 2500, 104 min
+resume checkpoint at step 3000, 124 min
+{"step": 3124, "ep": 1.0, "loss": 1.249, "select": 0.5299, "holdout": 0.4907, "all": 0.522, "min_class_preds": 42, "max_class_preds": 283, "mins": 131.2} *
+{"step": 3125, "ep": 1.0, "loss": 0.957, "select": 0.5299, "holdout": 0.4907, "all": 0.522, "min_class_preds": 42, "max_class_preds": 283, "mins": 133.2}
+done, best select 0.5299, 133 min

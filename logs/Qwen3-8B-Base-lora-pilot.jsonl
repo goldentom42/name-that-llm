@@ -1,0 +1,5 @@
+{"step": 781, "ep": 0.25, "loss": 2.7206, "select": 0.3446, "holdout": 0.3463, "all": 0.3449, "min_class_preds": 5, "max_class_preds": 604, "mins": 32.8}
+{"step": 1562, "ep": 0.5, "loss": 1.5707, "select": 0.4521, "holdout": 0.4241, "all": 0.4465, "min_class_preds": 1, "max_class_preds": 348, "mins": 65.2}
+{"step": 2343, "ep": 0.75, "loss": 1.3343, "select": 0.4942, "holdout": 0.463, "all": 0.488, "min_class_preds": 25, "max_class_preds": 257, "mins": 98.5}
+{"step": 3124, "ep": 1.0, "loss": 1.249, "select": 0.5299, "holdout": 0.4907, "all": 0.522, "min_class_preds": 42, "max_class_preds": 283, "mins": 131.2}
+{"step": 3125, "ep": 1.0, "loss": 0.957, "select": 0.5299, "holdout": 0.4907, "all": 0.522, "min_class_preds": 42, "max_class_preds": 283, "mins": 133.2}
