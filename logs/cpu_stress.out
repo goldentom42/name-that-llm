@@ -1,0 +1,6 @@
+limit 95 C, stages [(4, 120), (8, 120), (12, 120), (24, 600)], log logs/cpu_stress.csv
+idle: 34 C
+stage 0:  4 threads  120 s | max 77 C, last 30 s mean 76 C, 1855 MHz, 1 W | reached 85 C: never | throttle events +0
+STOPPED: 95 C reached after 51 s at 8 threads
+stage 1:  8 threads   51 s | max 95 C, last 30 s mean 92 C, 2383 MHz, 2 W | reached 85 C: after 1 s | throttle events +0
+done, load removed, 95 C now. Exit code 2.
