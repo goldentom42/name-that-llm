@@ -1,11 +1,11 @@
-"""Name That LLM: Qwen3-8B-Base LoRA classifier (pilot adapter, 50,000 pool rows); writes submission.parquet.
+"""Name That LLM: Qwen3-8B-Base LoRA classifier trained on the open pool only (no train.csv mixing); writes submission.parquet.
 
-Tests that the 8B runs on Kaggle before the full training run. The model does not fit on one T4 (about 16 GB in fp16), so its
-layers are split across both GPUs with device_map. fp16 because the T4 has no native bf16; rows that overflow are redone in bf16.
-Scores of this adapter are pool-only (52.2% on train.csv), so the LB here checks the pipeline, not the final model.
+The model does not fit on one T4 (about 16 GB in fp16), so its layers are split across both GPUs with device_map.
+fp16 because the T4 has no native bf16; rows that overflow are redone in bf16.
+Version 1 of the dataset (50,000-row pilot, 52.2% on train.csv) scored 0.506 public LB; version 2 is the full-pool adapter.
 
 Kaggle: GPU T4 x2, internet off. Inputs: the competition data, the Qwen3-8B-Base weights (a directory whose path contains
-"8b" and "base", with a config.json of model_type qwen3) and the dataset holding Qwen3-8B-Base-lora-pilot/.
+"8b" and "base", with a config.json of model_type qwen3) and the dataset ogrellier/ntl-qwen3-8b-pilot.
 
 Env overrides: NTL_DATA_DIR, NTL_MODEL_DIR, NTL_TF_DIR, NTL_OUT, NTL_BATCH.
 """
@@ -16,7 +16,7 @@ from safetensors.torch import load_file
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
 ON_KAGGLE = os.path.isdir('/kaggle/input')
-ADAPTER = 'Qwen3-8B-Base-lora-pilot'
+ADAPTER = 'Qwen3-8B-Base-lora-full'  # dataset version 2; version 1 held Qwen3-8B-Base-lora-pilot (found too: the only adapter attached is used)
 MAXLEN = 384  # training's max length
 MEMORY_PER_GPU = '9.5GiB'  # enough for half the weights, with room for activations on each 15 GB card
 
