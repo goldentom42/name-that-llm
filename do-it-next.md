@@ -7,13 +7,16 @@ data a model has seen, never on the public LB. Each new member must bring its OO
 
 | Model | 5-fold CV | Public LB |
 |---|---|---|
-| Qwen3-8B, mixing (5-fold CV) / full-train fit (LB) | **61.09%** | **0.591** |
+| Qwen3-8B, mixing, 5-fold average | **61.09%** | **0.593** |
+| Qwen3-8B, mixing, full-train fit | | 0.591 |
 | Qwen3-4B, mixing, 5-fold average | 60.35% | 0.578 |
 | Qwen3-8B, pool only | 60.09% | 0.569 |
 | Qwen2.5-1.5B, mixing, 5-fold average | 58.65% | 0.560 |
 | ModernBERT LoRA, 5-fold average | 57.05% | 0.554 |
+| 4-view n-gram LinearSVC, C=0.1 | 51.93% | |
 
 Qwen3-8B mix folds: .609 .617 .617 .611 .601 (std 0.006). Plain average of the 4B and 8B OOF: 62.17% (agreement 72%).
+SVM folds: .474 .513 .539 .524 .547. 4B + 8B + SVM, nested weights: **64.05%** (folds .622 .620 .644 .650 .665).
 
 ## Done 2026-11-13
 
@@ -24,8 +27,7 @@ Qwen3-8B mix folds: .609 .617 .617 .611 .601 (std 0.006). Plain average of the 4
 
 ## Next, cheapest first (ideas from the public 0.678 notebook, mathleteutd/0-678-embedding-expert-lora-pool)
 
-1. **4-view n-gram LinearSVC on train + pool** (characters, words, word shapes, function words; pool rows weight 0.5).
-   Their strongest n-gram member, CPU only (one thread per fit, fine with the cooler issue), very different from our LoRAs.
+1. **n-gram SVM follow-ups**: C sweep (~15 min each); Kaggle version that refits the views and SVM on CPU (~20-30 min).
 2. **Clean the pool**: drop refusals, chat preambles, cut-off and multi-paragraph text, near-copies of train passages;
    audit kimi-k3 labels by source (kimi-k3 recall is 0.48 in our 4B OOF).
 3. **Multi-depth readout**: hidden states at 8 depths with a plain and a prompt-centred head, instead of last token of
