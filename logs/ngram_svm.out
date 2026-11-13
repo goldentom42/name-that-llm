@@ -1,0 +1,14 @@
+== start 16:10:17
+char: 324200 features, 1402 per pool row, 398 s
+word: 1000000 features, 203 per pool row, 75 s
+shape: 15703 features, 75 per pool row, 100 s
+func: 52386 features, 140 per pool row, 72 s
+prep done
+fold 0: C=0.1 fit 352 s on 214782 rows x 1392289 features, held-out accuracy 0.4741
+fold 1: C=0.1 fit 360 s on 214782 rows x 1392289 features, held-out accuracy 0.5130
+fold 2: C=0.1 fit 367 s on 214782 rows x 1392289 features, held-out accuracy 0.5389
+fold 3: C=0.1 fit 329 s on 214782 rows x 1392289 features, held-out accuracy 0.5241
+fold 4: C=0.1 fit 339 s on 214783 rows x 1392289 features, held-out accuracy 0.5473
+saved oof_ngram_svm-C0.1.npy
+ngram-svm-C0.1               5-fold-oof       mean 0.5193 +/- 0.0254 | 0.474 0.513 0.539 0.524 0.547
+== end 16:33:21
