@@ -7,17 +7,20 @@ data a model has seen, never on the public LB. Each new member must bring its OO
 
 | Model | 5-fold CV | Public LB |
 |---|---|---|
-| Qwen3-8B, mixing, full-train fit | 5-fold run in progress | **0.591** |
+| Qwen3-8B, mixing (5-fold CV) / full-train fit (LB) | **61.09%** | **0.591** |
 | Qwen3-4B, mixing, 5-fold average | 60.35% | 0.578 |
-| Qwen3-8B, pool only | (60.1% on train.csv) | 0.569 |
+| Qwen3-8B, pool only | 60.09% | 0.569 |
 | Qwen2.5-1.5B, mixing, 5-fold average | 58.65% | 0.560 |
 | ModernBERT LoRA, 5-fold average | 57.05% | 0.554 |
 
-## In progress
+Qwen3-8B mix folds: .609 .617 .617 .611 .601 (std 0.006). Plain average of the 4B and 8B OOF: 62.17% (agreement 72%).
+
+## Done 2026-11-13
 
 1. **Qwen3-8B 5-fold mixing** (`src/qwen_mix_folds.py --base Qwen/Qwen3-8B-Base --adapter models/Qwen3-8B-Base-lora-full
    --folds 5 --save_folds --repeat 5 --pool_rows 20000 --lr 3e-5 --tag=-5fold`): CV + OOF for the blend, fold adapters
    for a Kaggle fold average (needs a fold-average 8B script: folds run one after another on the model split over 2 T4s).
+   Fold adapters in models/Qwen3-8B-Base-lora-mix-5fold-fold{0..4}, OOF in oof_mix_Qwen3-8B-Base-5fold_full.npy.
 
 ## Next, cheapest first (ideas from the public 0.678 notebook, mathleteutd/0-678-embedding-expert-lora-pool)
 

@@ -1,0 +1,70 @@
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:  36%|███▌      | 143/398 [00:00<00:00, 1429.17it/s]Loading weights:  72%|███████▏  | 286/398 [00:00<00:00, 1394.96it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 1403.63it/s]
+[transformers] [1mQwen3ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen3-8B-Base
+Key            | Status     | 
+---------------+------------+-
+lm_head.weight | UNEXPECTED | 
+score.weight   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+fold 0: train rows 2159 x5 + pool 20000 = 30795, 1925 steps
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+{"fold": 0, "stage": "half", "step": 962, "loss": 0.8105, "acc": 0.5889, "pool_only_acc": 0.5889, "mins": 37.2, "base": "Qwen/Qwen3-8B-Base", "adapter": "models/Qwen3-8B-Base-lora-full", "repeat": 5, "pool_rows": 20000, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-5fold", "final": false, "folds": 5, "save_folds": true, "device": "cuda", "max_prompts": 0}
+{"fold": 0, "stage": "full", "step": 1925, "loss": 0.6522, "acc": 0.6093, "pool_only_acc": 0.5889, "mins": 74.3, "base": "Qwen/Qwen3-8B-Base", "adapter": "models/Qwen3-8B-Base-lora-full", "repeat": 5, "pool_rows": 20000, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-5fold", "final": false, "folds": 5, "save_folds": true, "device": "cuda", "max_prompts": 0}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:  75%|███████▌  | 300/398 [00:00<00:00, 2988.18it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 2938.56it/s]
+[transformers] [1mQwen3ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen3-8B-Base
+Key            | Status     | 
+---------------+------------+-
+lm_head.weight | UNEXPECTED | 
+score.weight   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+fold 1: train rows 2159 x5 + pool 20000 = 30795, 1925 steps
+{"fold": 1, "stage": "half", "step": 962, "loss": 0.796, "acc": 0.6, "pool_only_acc": 0.5963, "mins": 111.6, "base": "Qwen/Qwen3-8B-Base", "adapter": "models/Qwen3-8B-Base-lora-full", "repeat": 5, "pool_rows": 20000, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-5fold", "final": false, "folds": 5, "save_folds": true, "device": "cuda", "max_prompts": 0}
+{"fold": 1, "stage": "full", "step": 1925, "loss": 0.658, "acc": 0.6167, "pool_only_acc": 0.5963, "mins": 148.5, "base": "Qwen/Qwen3-8B-Base", "adapter": "models/Qwen3-8B-Base-lora-full", "repeat": 5, "pool_rows": 20000, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-5fold", "final": false, "folds": 5, "save_folds": true, "device": "cuda", "max_prompts": 0}
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:  74%|███████▍  | 296/398 [00:00<00:00, 2951.17it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 2843.47it/s]
+[transformers] [1mQwen3ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen3-8B-Base
+Key            | Status     | 
+---------------+------------+-
+lm_head.weight | UNEXPECTED | 
+score.weight   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+fold 2: train rows 2159 x5 + pool 20000 = 30795, 1925 steps
+{"fold": 2, "stage": "half", "step": 962, "loss": 0.7982, "acc": 0.613, "pool_only_acc": 0.6167, "mins": 185.8, "base": "Qwen/Qwen3-8B-Base", "adapter": "models/Qwen3-8B-Base-lora-full", "repeat": 5, "pool_rows": 20000, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-5fold", "final": false, "folds": 5, "save_folds": true, "device": "cuda", "max_prompts": 0}
+{"fold": 2, "stage": "full", "step": 1925, "loss": 0.67, "acc": 0.6167, "pool_only_acc": 0.6167, "mins": 222.8, "base": "Qwen/Qwen3-8B-Base", "adapter": "models/Qwen3-8B-Base-lora-full", "repeat": 5, "pool_rows": 20000, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-5fold", "final": false, "folds": 5, "save_folds": true, "device": "cuda", "max_prompts": 0}
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:  74%|███████▎  | 293/398 [00:00<00:00, 2901.63it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 2810.97it/s]
+[transformers] [1mQwen3ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen3-8B-Base
+Key            | Status     | 
+---------------+------------+-
+lm_head.weight | UNEXPECTED | 
+score.weight   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+fold 3: train rows 2159 x5 + pool 20000 = 30795, 1925 steps
+{"fold": 3, "stage": "half", "step": 962, "loss": 0.8241, "acc": 0.6185, "pool_only_acc": 0.5926, "mins": 260.0, "base": "Qwen/Qwen3-8B-Base", "adapter": "models/Qwen3-8B-Base-lora-full", "repeat": 5, "pool_rows": 20000, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-5fold", "final": false, "folds": 5, "save_folds": true, "device": "cuda", "max_prompts": 0}
+{"fold": 3, "stage": "full", "step": 1925, "loss": 0.6406, "acc": 0.6111, "pool_only_acc": 0.5926, "mins": 297.0, "base": "Qwen/Qwen3-8B-Base", "adapter": "models/Qwen3-8B-Base-lora-full", "repeat": 5, "pool_rows": 20000, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-5fold", "final": false, "folds": 5, "save_folds": true, "device": "cuda", "max_prompts": 0}
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:  73%|███████▎  | 292/398 [00:00<00:00, 2915.53it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 2795.64it/s]
+[transformers] [1mQwen3ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen3-8B-Base
+Key            | Status     | 
+---------------+------------+-
+lm_head.weight | UNEXPECTED | 
+score.weight   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+fold 4: train rows 2160 x5 + pool 20000 = 30800, 1925 steps
+{"fold": 4, "stage": "half", "step": 962, "loss": 0.8057, "acc": 0.59, "pool_only_acc": 0.6104, "mins": 333.8, "base": "Qwen/Qwen3-8B-Base", "adapter": "models/Qwen3-8B-Base-lora-full", "repeat": 5, "pool_rows": 20000, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-5fold", "final": false, "folds": 5, "save_folds": true, "device": "cuda", "max_prompts": 0}
+{"fold": 4, "stage": "full", "step": 1925, "loss": 0.6411, "acc": 0.6011, "pool_only_acc": 0.6104, "mins": 371.3, "base": "Qwen/Qwen3-8B-Base", "adapter": "models/Qwen3-8B-Base-lora-full", "repeat": 5, "pool_rows": 20000, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-5fold", "final": false, "folds": 5, "save_folds": true, "device": "cuda", "max_prompts": 0}
+{"fold": "all", "stage": "half", "select": 0.6003, "holdout": 0.6093, "all": 0.6021, "base": "Qwen/Qwen3-8B-Base", "adapter": "models/Qwen3-8B-Base-lora-full", "repeat": 5, "pool_rows": 20000, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-5fold", "final": false, "folds": 5, "save_folds": true, "device": "cuda", "max_prompts": 0}
+{"fold": "all", "stage": "full", "select": 0.61, "holdout": 0.6148, "all": 0.611, "base": "Qwen/Qwen3-8B-Base", "adapter": "models/Qwen3-8B-Base-lora-full", "repeat": 5, "pool_rows": 20000, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-5fold", "final": false, "folds": 5, "save_folds": true, "device": "cuda", "max_prompts": 0}
+pool only: select 0.6035 holdout 0.5907 all 0.6010; 371 min
