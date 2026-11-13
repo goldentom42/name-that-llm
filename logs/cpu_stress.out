@@ -4,3 +4,27 @@ stage 0:  4 threads  120 s | max 77 C, last 30 s mean 76 C, 1855 MHz, 1 W | reac
 STOPPED: 95 C reached after 51 s at 8 threads
 stage 1:  8 threads   51 s | max 95 C, last 30 s mean 92 C, 2383 MHz, 2 W | reached 85 C: after 1 s | throttle events +0
 done, load removed, 95 C now. Exit code 2.
+== 2026-11-13 08:48:36 new Thermalright cooler
+limit 95 C, stages [(4, 120), (8, 120), (12, 120), (24, 600)], log logs/cpu_stress.csv
+idle: 27 C
+stage 0:  4 threads  120 s | max 74 C, last 30 s mean 74 C, 1734 MHz, n/a | reached 85 C: never | throttle events +0
+Traceback (most recent call last):
+  File "/home/goldentom/py-repos/name-that-llm/src/cpu_stress_test.py", line 129, in <module>
+    main()
+  File "/home/goldentom/py-repos/name-that-llm/src/cpu_stress_test.py", line 111, in main
+    time.sleep(0.5)
+KeyboardInterrupt
+== 2026-11-13 09:13:11 Thermalright after tightening, 8 threads only
+limit 95 C, stages [(8, 120)], log logs/cpu_stress.csv
+idle: 30 C
+STOPPED: 95 C reached after 66 s at 8 threads
+stage 0:  8 threads   66 s | max 95 C, last 30 s mean 93 C, 2245 MHz, n/a | reached 85 C: after 6 s | throttle events +0
+done, load removed, 95 C now. Exit code 2.
+== 2026-11-13 09:15:49 Thermalright, AVX2 (OPENBLAS_CORETYPE=Haswell)
+limit 95 C, stages [(4, 60), (8, 120), (12, 120)], log logs/cpu_stress.csv
+idle: 31 C
+stage 0:  4 threads   60 s | max 65 C, last 30 s mean 65 C, 1740 MHz, n/a | reached 85 C: never | throttle events +0
+stage 1:  8 threads  120 s | max 86 C, last 30 s mean 85 C, 2295 MHz, n/a | reached 85 C: after 59 s | throttle events +0
+STOPPED: 95 C reached after 45 s at 12 threads
+stage 2: 12 threads   45 s | max 95 C, last 30 s mean 93 C, 2950 MHz, n/a | reached 85 C: after 3 s | throttle events +0
+done, load removed, 95 C now. Exit code 2.
