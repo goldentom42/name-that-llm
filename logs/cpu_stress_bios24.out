@@ -1,0 +1,4 @@
+limit 95 C, stages [(24, 600)], log logs/cpu_stress_bios24.csv
+idle: 32 C
+stage 0: 24 threads  600 s | max 65 C, last 30 s mean 64 C, 3400 MHz, n/a | reached 85 C: never | throttle events +0
+done, load removed, 64 C now. Exit code 0.

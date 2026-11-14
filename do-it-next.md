@@ -48,8 +48,7 @@ SVM folds: .474 .513 .539 .524 .547. 4B + 8B + SVM, nested weights: **64.05%** (
 
 ## Machine
 
-- CPU overheats under all-core load even with the new Thermalright cooler (AVX2: 12 threads reach 95 C in 45 s).
-  Check the BIOS (Ai Tweaker): MultiCore Enhancement -> Disabled (Enforce All Limits), power limits ~165 W, Vcore Auto,
-  AVX offset Auto or 2-3; then rerun `OPENBLAS_CORETYPE=Haswell python src/cpu_stress_test.py --stages 4:60,8:120,12:120`.
-- Until then: no all-core CPU jobs. GPU training with 2 CPU threads is fine.
+- 2026-11-14, after the BIOS changes and tighter cooler mounting (AVX2 test): 4 threads 56 C, 8 threads 62 C,
+  12 threads 64 C for 2 min, 24 threads 64-65 C for 10 min, no reset, fans quiet (yesterday 12 threads hit 95 C in
+  45 s). Logs: logs/cpu_stress_bios*.out. All-core CPU jobs are fine again.
 - After each reboot, `sudo modprobe nct6775` for board voltages and fans in `src/sensor_log.py`.

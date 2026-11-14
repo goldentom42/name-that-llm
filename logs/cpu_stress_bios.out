@@ -1,0 +1,4 @@
+limit 95 C, stages [(4, 60), (8, 120), (12, 120)], log logs/cpu_stress_bios.csv
+idle: 26 C
+stage 0:  4 threads   60 s | max 56 C, last 30 s mean 52 C, 1726 MHz, n/a | reached 85 C: never | throttle events +0
+stage 1:  8 threads  120 s | max 62 C, last 30 s mean 60 C, 2143 MHz, n/a | reached 85 C: never | throttle events +0
