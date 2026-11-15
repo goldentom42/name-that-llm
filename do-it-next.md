@@ -13,7 +13,7 @@ data a model has seen, never on the public LB. Each new member must bring its OO
 | Qwen3-8B, pool only | 60.09% | 0.569 |
 | Qwen2.5-1.5B, mixing, 5-fold average | 58.65% | 0.560 |
 | ModernBERT LoRA, 5-fold average | 57.05% | 0.554 |
-| 4-view n-gram LinearSVC, C=0.1 | 51.93% | |
+| 4-view n-gram LinearSVC, C=0.1, full-train fit (LB) | 51.93% | 0.444 |
 
 Qwen3-8B mix folds: .609 .617 .617 .611 .601 (std 0.006). Plain average of the 4B and 8B OOF: 62.17% (agreement 72%).
 SVM folds: .474 .513 .539 .524 .547. 4B + 8B + SVM, nested weights: **64.05%** (folds .622 .620 .644 .650 .665).
