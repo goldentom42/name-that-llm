@@ -1,0 +1,50 @@
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:  36%|███▌      | 144/398 [00:00<00:00, 1429.03it/s]Loading weights:  72%|███████▏  | 287/398 [00:00<00:00, 1332.11it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 1556.52it/s]
+[transformers] [1mQwen3ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen3-Embedding-8B
+Key          | Status  | 
+-------------+---------+-
+score.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+pool 212623 trainable 43.7M tokens mean 145 max 384
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+longest batch ok, peak 18.4 GiB
+--resume: no models/Qwen3-Embedding-8B-lora-full-resume.pt, starting from scratch
+speed 7.1 rows/s -> 501 min for this run
+resume checkpoint at step 500, 19 min
+resume checkpoint at step 1000, 38 min
+resume checkpoint at step 1500, 58 min
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+{"step": 1661, "ep": 0.12, "loss": 2.3144, "select": 0.3557, "holdout": 0.3389, "all": 0.3524, "min_class_preds": 4, "max_class_preds": 454, "mins": 66.0} *
+resume checkpoint at step 2000, 79 min
+resume checkpoint at step 2500, 97 min
+resume checkpoint at step 3000, 117 min
+{"step": 3322, "ep": 0.25, "loss": 1.5651, "select": 0.4187, "holdout": 0.4074, "all": 0.4165, "min_class_preds": 4, "max_class_preds": 376, "mins": 130.3} *
+resume checkpoint at step 3500, 137 min
+resume checkpoint at step 4000, 156 min
+resume checkpoint at step 4500, 175 min
+{"step": 4983, "ep": 0.37, "loss": 1.3798, "select": 0.4771, "holdout": 0.4685, "all": 0.4754, "min_class_preds": 51, "max_class_preds": 323, "mins": 195.8} *
+resume checkpoint at step 5000, 196 min
+resume checkpoint at step 5500, 216 min
+resume checkpoint at step 6000, 234 min
+resume checkpoint at step 6500, 254 min
+{"step": 6644, "ep": 0.5, "loss": 1.2591, "select": 0.553, "holdout": 0.5426, "all": 0.5509, "min_class_preds": 78, "max_class_preds": 239, "mins": 261.1} *
+resume checkpoint at step 7000, 275 min
+resume checkpoint at step 7500, 293 min
+resume checkpoint at step 8000, 312 min
+{"step": 8305, "ep": 0.62, "loss": 1.1816, "select": 0.5642, "holdout": 0.5296, "all": 0.5572, "min_class_preds": 57, "max_class_preds": 278, "mins": 326.0} *
+resume checkpoint at step 8500, 334 min
+resume checkpoint at step 9000, 352 min
+resume checkpoint at step 9500, 372 min
+{"step": 9966, "ep": 0.75, "loss": 1.1194, "select": 0.5655, "holdout": 0.5444, "all": 0.5613, "min_class_preds": 33, "max_class_preds": 264, "mins": 390.9} *
+resume checkpoint at step 10000, 392 min
+resume checkpoint at step 10500, 411 min
+resume checkpoint at step 11000, 430 min
+resume checkpoint at step 11500, 449 min
+{"step": 11627, "ep": 0.87, "loss": 1.0844, "select": 0.585, "holdout": 0.55, "all": 0.578, "min_class_preds": 94, "max_class_preds": 289, "mins": 456.3} *
+resume checkpoint at step 12000, 471 min
+resume checkpoint at step 12500, 490 min
+resume checkpoint at step 13000, 509 min
+{"step": 13288, "ep": 1.0, "loss": 1.0243, "select": 0.5943, "holdout": 0.5593, "all": 0.5873, "min_class_preds": 83, "max_class_preds": 251, "mins": 521.7} *
+{"step": 13289, "ep": 1.0, "loss": 0.3567, "select": 0.5943, "holdout": 0.5593, "all": 0.5873, "min_class_preds": 83, "max_class_preds": 251, "mins": 523.6}
+done, best select 0.5943, 524 min
