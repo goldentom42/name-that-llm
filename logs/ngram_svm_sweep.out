@@ -1,0 +1,40 @@
+== C sweep start 06:57:25
+Killed
+Killed
+Killed
+Killed
+Killed
+Killed
+Killed
+Killed
+fold 3: C=0.3 fit 629 s on 214782 rows x 1392289 features, held-out accuracy 0.5352
+fold 4: C=0.3 fit 636 s on 214783 rows x 1392289 features, held-out accuracy 0.5362
+fold 1: C=1.0 fit 856 s on 214782 rows x 1392289 features, held-out accuracy 0.4722
+fold 0: C=1.0 fit 885 s on 214782 rows x 1392289 features, held-out accuracy 0.4796
+fold 2: C=1.0 fit 886 s on 214782 rows x 1392289 features, held-out accuracy 0.5019
+fold 4: C=1.0 fit 874 s on 214783 rows x 1392289 features, held-out accuracy 0.5306
+fold 3: C=1.0 fit 888 s on 214782 rows x 1392289 features, held-out accuracy 0.5074
+Traceback (most recent call last):
+  File "/home/goldentom/py-repos/name-that-llm/src/ngram_svm_folds.py", line 97, in <module>
+    prep() if a.step == 'prep' else fold(a.k, a.C, tag) if a.step == 'fold' else collect(tag)
+                                                                                 ^^^^^^^^^^^^
+  File "/home/goldentom/py-repos/name-that-llm/src/ngram_svm_folds.py", line 86, in collect
+    z = np.load(f'{out}/fold{k}.npz'); S[z['te']] = z['scores']
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/goldentom/py-repos/name-that-llm/.venv/lib/python3.12/site-packages/numpy/lib/_npyio_impl.py", line 454, in load
+    fid = stack.enter_context(open(os.fspath(file), "rb"))
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'models/ngram-svm-C0.03/fold0.npz'
+Traceback (most recent call last):
+  File "/home/goldentom/py-repos/name-that-llm/src/ngram_svm_folds.py", line 97, in <module>
+    prep() if a.step == 'prep' else fold(a.k, a.C, tag) if a.step == 'fold' else collect(tag)
+                                                                                 ^^^^^^^^^^^^
+  File "/home/goldentom/py-repos/name-that-llm/src/ngram_svm_folds.py", line 86, in collect
+    z = np.load(f'{out}/fold{k}.npz'); S[z['te']] = z['scores']
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/goldentom/py-repos/name-that-llm/.venv/lib/python3.12/site-packages/numpy/lib/_npyio_impl.py", line 454, in load
+    fid = stack.enter_context(open(os.fspath(file), "rb"))
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'models/ngram-svm-C0.3/fold0.npz'
+saved oof_ngram_svm-C1.npy
+== C sweep done 07:13:51

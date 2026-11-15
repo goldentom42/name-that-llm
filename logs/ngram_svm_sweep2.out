@@ -1,0 +1,12 @@
+== rerun start 07:13:55
+fold 0: C=0.03 fit 307 s on 214782 rows x 1392289 features, held-out accuracy 0.4926
+fold 2: C=0.03 fit 311 s on 214782 rows x 1392289 features, held-out accuracy 0.5204
+fold 1: C=0.03 fit 313 s on 214782 rows x 1392289 features, held-out accuracy 0.4889
+fold 3: C=0.03 fit 316 s on 214782 rows x 1392289 features, held-out accuracy 0.5241
+fold 4: C=0.03 fit 308 s on 214783 rows x 1392289 features, held-out accuracy 0.5213
+fold 0: C=0.3 fit 518 s on 214782 rows x 1392289 features, held-out accuracy 0.4889
+fold 2: C=0.3 fit 517 s on 214782 rows x 1392289 features, held-out accuracy 0.5167
+fold 1: C=0.3 fit 526 s on 214782 rows x 1392289 features, held-out accuracy 0.5000
+saved oof_ngram_svm-C0.03.npy
+saved oof_ngram_svm-C0.3.npy
+== rerun done 07:28:30
