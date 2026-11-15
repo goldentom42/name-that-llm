@@ -1,6 +1,6 @@
 """Name That LLM: Qwen3-8B-size LoRA classifiers, one or several, each with its own base model; writes submission.parquet.
 
-MEMBERS lists (base kind, adapter folder, weight). The submission is the weighted mean of the members' softmaxes. This
+MEMBERS lists (base kind, adapter folder, weight, Kaggle dataset). The submission is the weighted mean of the members' softmaxes. This
 file blends 50/50 the two full-train fits (src/qwen_mix_folds.py --final: pool adapter continued on all of train.csv):
 Qwen3-8B-Base and Qwen3-Embedding-8B. The weights are a fixed choice, not fitted (no OOF for the Embedding model yet).
 src/latest_predict_emb8b.py is the same code with another MEMBERS.
@@ -23,9 +23,9 @@ from safetensors.torch import load_file
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
 ON_KAGGLE = os.path.isdir('/kaggle/input')
-MEMBERS = [  # (base kind, adapter folder, weight)
-    ('base', 'Qwen3-8B-Base-lora-mix-final', 0.5),  # dataset ogrellier/ntl-qwen3-8b-mix-final
-    ('embedding', 'Qwen3-Embedding-8B-lora-mix-final', 0.5),  # dataset ogrellier/ntl-qwen3-emb8b-mix-final
+MEMBERS = [  # (base kind, adapter folder, weight, Kaggle dataset)
+    ('base', 'Qwen3-8B-Base-lora-mix-final', 0.5, 'ntl-qwen3-8b-mix-final'),
+    ('embedding', 'Qwen3-Embedding-8B-lora-mix-final', 0.5, 'ntl-qwen3-emb8b-mix-final'),
 ]
 LOCAL_BASE = {'embedding': 'Qwen/Qwen3-Embedding-8B', 'base': 'Qwen/Qwen3-8B-Base'}
 MAXLEN = 384  # training's max length
@@ -53,12 +53,13 @@ def find_base(kind):
     return sorted(hits)[0]
 
 
-def find_adapter(name):
+def find_adapter(name, dataset, root='/kaggle/input'):
+    """The adapter folder: named after the adapter, or the dataset root itself (Kaggle unpacks a one-folder upload there)."""
     if os.environ.get('NTL_TF_DIR'): return os.path.join(os.environ['NTL_TF_DIR'], name)
-    if not ON_KAGGLE: return f'models/{name}'
-    found = [os.path.dirname(p) for p in glob.glob('/kaggle/input/**/adapter_config.json', recursive=True)]
-    hits = [d for d in found if os.path.basename(d) == name]
-    assert hits, f'attach the dataset holding the {name} adapter as a notebook input (adapter_config.json dirs: {found})'
+    if not ON_KAGGLE and root == '/kaggle/input': return f'models/{name}'
+    found = [os.path.dirname(p) for p in glob.glob(f'{root}/**/adapter_config.json', recursive=True)]
+    hits = [d for d in found if os.path.basename(d) in (name, dataset)]
+    assert hits, f'attach the dataset ogrellier/{dataset} holding the {name} adapter as a notebook input (adapter_config.json dirs: {found})'
     return hits[0]
 
 
@@ -150,9 +151,9 @@ def main():
     print(f'data={data_dir} gpus={n_gpu} batch={bs} out={out_path} members={MEMBERS}', flush=True)
     train, test = pd.read_csv(f'{data_dir}/train.csv', usecols=['model']), pd.read_csv(f'{data_dir}/test.csv')
     labels = sorted(train.model.unique()); assert len(labels) == 18
-    dirs = [find_adapter(name) for _, name, _ in MEMBERS]  # all found before the slow loads
-    avg = np.zeros((len(test), len(labels)), np.float64); total = sum(w for _, _, w in MEMBERS)
-    for (kind, name, w), d in zip(MEMBERS, dirs):
+    dirs = [find_adapter(name, ds) for _, name, _, ds in MEMBERS]  # all found before the slow loads
+    avg = np.zeros((len(test), len(labels)), np.float64); total = sum(m[2] for m in MEMBERS)
+    for (kind, name, w, _), d in zip(MEMBERS, dirs):
         P = predict_member(kind, d, list(test.text), len(labels), bs, max_memory)
         np.save(out_path.replace('.parquet', f'_probs_{name}.npy'), P); avg += w / total * P
     pred = avg.argmax(1)
