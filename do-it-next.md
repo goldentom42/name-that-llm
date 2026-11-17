@@ -50,7 +50,13 @@ SVM folds: .474 .513 .539 .524 .547. 4B + 8B + SVM, nested weights: **64.05%** (
 
 ## Later
 
-- **Nested blend**: weights chosen on 4 folds, scored on the 5th, over the OOF of all members.
+- **Final blend: OOF hill climbing per fold.** For each fold k, hill climbing (greedy forward selection with
+  replacement) on the OOF of the 4 other folds gives weights w_k; fold k is scored with w_k (nested CV score), and the
+  submission uses the mean of the 5 w_k on the full-train fits (every member refitted on all of train.csv: 8B mix
+  final done, SVM refits inside its Kaggle script, GLM needs `qwen_mix_folds.py --final --keep_layers 20`, ~50 min). Log-probabilities (2026-11-17, grid search, nested:
+  8B mix + GLM pool + SVM 63.94% in log space vs 63.09% in probabilities; 4B and Embedding-8B add nothing once GLM is
+  in). One committed blend script for every number: today's 8B + 4B + SVM gives 62.24% nested vs 64.05% above (method
+  not the same).
 - **Final submission**: each member refitted on all of train.csv (8B fit ~1h20), blended on Kaggle with the OOF weights.
 - Done: n-gram SVM C sweep (C=0.1 best) and Kaggle refit script (LB 0.444, large CV-LB drop: weight it with care).
 - Already tried, no gain: Qwen3-Embedding-8B (pool 58.73%, 80% agreement with the 8B, LB 0.564; 50/50 full-train
