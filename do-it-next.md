@@ -11,6 +11,7 @@ data a model has seen, never on the public LB. Each new member must bring its OO
 | Qwen3-8B, mixing, full-train fit | | 0.591 |
 | Qwen3-4B, mixing, 5-fold average | 60.35% | 0.578 |
 | Qwen3-8B, pool only | 60.09% | 0.569 |
+| Qwen3-Embedding-8B, pool only (train.csv, unseen) | 58.73% | 0.564 |
 | Qwen2.5-1.5B, mixing, 5-fold average | 58.65% | 0.560 |
 | ModernBERT LoRA, 5-fold average | 57.05% | 0.554 |
 | 4-view n-gram LinearSVC, C=0.1, full-train fit (LB) | 51.93% | 0.444 |

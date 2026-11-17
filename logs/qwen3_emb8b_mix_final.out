@@ -1,0 +1,76 @@
+== check single 15:56:51
+data=/tmp/claude-1000/-home-goldentom-py-repos-name-that-llm/cab0046a-5dbb-4bdf-b97f-322bbabb4770/scratchpad/check_latest_predict_emb8b gpus=1 batch=16 out=/tmp/claude-1000/-home-goldentom-py-repos-name-that-llm/cab0046a-5dbb-4bdf-b97f-322bbabb4770/scratchpad/check_latest_predict_emb8b/sub.parquet members=[('embedding', 'Qwen3-Embedding-8B-lora-full', 1.0)]
+[transformers] [1mQwen3ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen3-Embedding-8B
+Key          | Status  | 
+-------------+---------+-
+score.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+embedding: Qwen/Qwen3-Embedding-8B + models/Qwen3-Embedding-8B-lora-full loaded in 0.1 min
+embedding: 0.3 min, 0 rows redone in bf16
+done in 0.3 min; predictions per class [16, 11, 17, 21, 19, 22, 14, 8, 31, 12, 21, 14, 16, 9, 15, 17, 15, 22]
+          id                  model
+bc519f453920         claude-fable-5
+462d342257e2                kimi-k3
+9714de896a35        claude-opus-4-6
+c7737e13ac3b          gpt-5.6-terra
+a2f59b61a4f5            gpt-6-astra
+a2220d494b28 gemini-3.1-pro-preview
+9b5f44324da5       gemini-3.8-flash
+e599c0b5f5f1          glm-5.3-flash
+dbe0b60d01f9                glm-5.3
+587008d1a0b8          glm-5.3-flash
+CHECK accuracy vs truth 0.5733333333333334
+CHECK Qwen3-Embedding-8B-lora-full: agreement with val_Qwen3-Embedding-8B-lora-full.npy 0.9867, max prob diff 0.024
+CHECK DONE
+== fit start 15:57:13
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:  78%|███████▊  | 310/398 [00:00<00:00, 3095.69it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 3100.54it/s]
+[transformers] [1mQwen3ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen3-Embedding-8B
+Key          | Status  | 
+-------------+---------+-
+score.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+fold 0: train rows 2699 x5 + pool 20000 = 33495, 2094 steps
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+saved models/Qwen3-Embedding-8B-lora-mix-final: 2094 steps, last-500 loss 0.7024, 80 min
+== fit end 17:17:16
+data=/tmp/claude-1000/-home-goldentom-py-repos-name-that-llm/cab0046a-5dbb-4bdf-b97f-322bbabb4770/scratchpad/check_latest_predict_8b_emb_blend gpus=1 batch=16 out=/tmp/claude-1000/-home-goldentom-py-repos-name-that-llm/cab0046a-5dbb-4bdf-b97f-322bbabb4770/scratchpad/check_latest_predict_8b_emb_blend/sub.parquet members=[('base', 'Qwen3-8B-Base-lora-mix-final', 0.5), ('embedding', 'Qwen3-Embedding-8B-lora-mix-final', 0.5)]
+[transformers] [1mQwen3ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen3-8B-Base
+Key            | Status     | 
+---------------+------------+-
+lm_head.weight | UNEXPECTED | 
+score.weight   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+base: Qwen/Qwen3-8B-Base + models/Qwen3-8B-Base-lora-mix-final loaded in 0.3 min
+base: 0.5 min, 0 rows redone in bf16
+[transformers] [1mQwen3ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen3-Embedding-8B
+Key          | Status  | 
+-------------+---------+-
+score.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+embedding: Qwen/Qwen3-Embedding-8B + models/Qwen3-Embedding-8B-lora-mix-final loaded in 0.1 min
+embedding: 0.3 min, 0 rows redone in bf16
+done in 0.8 min; predictions per class [19, 10, 20, 15, 12, 21, 19, 10, 25, 20, 18, 13, 17, 14, 14, 19, 17, 17]
+          id                  model
+bc519f453920         claude-fable-5
+462d342257e2                kimi-k3
+9714de896a35        claude-opus-4-6
+c7737e13ac3b          gpt-5.6-terra
+a2f59b61a4f5            gpt-6-astra
+a2220d494b28 gemini-3.1-pro-preview
+9b5f44324da5       gemini-3.6-flash
+e599c0b5f5f1          glm-5.3-flash
+dbe0b60d01f9                glm-5.3
+587008d1a0b8          glm-5.3-flash
+CHECK accuracy vs truth 0.9333333333333333
+CHECK DONE
+== all done 17:18:07
