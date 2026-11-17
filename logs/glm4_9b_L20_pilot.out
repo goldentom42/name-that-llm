@@ -1,0 +1,28 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/442 [00:00<?, ?it/s]Loading weights:  81%|████████▏ | 360/442 [00:00<00:00, 3584.48it/s]Loading weights: 100%|██████████| 442/442 [00:00<00:00, 3533.14it/s]
+[transformers] [1mGlmForSequenceClassification LOAD REPORT[0m from: zai-org/glm-4-9b-hf
+Key            | Status     | 
+---------------+------------+-
+lm_head.weight | UNEXPECTED | 
+score.weight   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+pool 50000 trainable 23.9M tokens mean 145 max 384
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+longest batch ok, peak 12.3 GiB
+--resume: no models/glm-4-9b-hf-L20-lora-pilot-resume.pt, starting from scratch
+speed 13.3 rows/s -> 63 min for this run
+resume checkpoint at step 500, 10 min
+{"step": 781, "ep": 0.25, "loss": 2.5661, "select": 0.2886, "holdout": 0.2778, "all": 0.2864, "min_class_preds": 0, "max_class_preds": 541, "mins": 17.1} *
+resume checkpoint at step 1000, 22 min
+resume checkpoint at step 1500, 32 min
+{"step": 1562, "ep": 0.5, "loss": 1.7515, "select": 0.409, "holdout": 0.387, "all": 0.4046, "min_class_preds": 22, "max_class_preds": 326, "mins": 33.9} *
+resume checkpoint at step 2000, 43 min
+{"step": 2343, "ep": 0.75, "loss": 1.4287, "select": 0.4914, "holdout": 0.4759, "all": 0.4883, "min_class_preds": 19, "max_class_preds": 320, "mins": 51.3} *
+resume checkpoint at step 2500, 54 min
+resume checkpoint at step 3000, 65 min
+{"step": 3124, "ep": 1.0, "loss": 1.2857, "select": 0.5252, "holdout": 0.4889, "all": 0.518, "min_class_preds": 43, "max_class_preds": 270, "mins": 68.3} *
+{"step": 3125, "ep": 1.0, "loss": 0.8317, "select": 0.5252, "holdout": 0.4889, "all": 0.518, "min_class_preds": 43, "max_class_preds": 270, "mins": 69.3}
+done, best select 0.5252, 69 min
