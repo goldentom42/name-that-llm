@@ -12,11 +12,13 @@ held-out predictions go to models/<base name>-lora-mix<tag>-fold<k>/; a rerun sk
 
     python src/qwen_mix_folds.py --repeat 5 --pool_rows 20000 --lr 3e-5
     python src/qwen_mix_folds.py --base Qwen/Qwen3-4B-Base --adapter models/Qwen3-4B-Base-lora-full
+    python src/qwen_mix_folds.py --base zai-org/glm-4-9b-hf --keep_layers 20 --adapter models/glm-4-9b-hf-L20-lora-full
 """
-import argparse, json, os, sys, time
+import argparse, json, os, re, sys, time
 import numpy as np, pandas as pd, torch
 import torch.nn.functional as F
 from peft import PeftModel
+from safetensors import safe_open
 from sklearn.model_selection import GroupKFold
 from transformers import AutoModelForSequenceClassification, AutoTokenizer, get_cosine_schedule_with_warmup
 sys.path.insert(0, os.path.dirname(__file__))
@@ -25,7 +27,14 @@ from train_pool import bucketed_batches, sample_weights, split_prompts
 DEFAULT_BASE = 'Qwen/Qwen2.5-1.5B'
 
 
-def load(labels, BASE, ADAPTER, device):
+def adapter_layers(ADAPTER):
+    """Number of decoder layers the adapter's LoRA weights cover (highest layer index + 1)."""
+    keys = safe_open(os.path.join(ADAPTER, 'adapter_model.safetensors'), 'pt').keys()
+    return 1 + max(int(m.group(1)) for k in keys if (m := re.search(r'\.layers\.(\d+)\.', k)))
+
+
+def load(labels, BASE, ADAPTER, device, keep=0):
+    """keep > 0: only the first `keep` decoder layers are kept, as in train_qwen_lora.py --keep_layers."""
     tok = AutoTokenizer.from_pretrained(BASE)
     if tok.pad_token is None: tok.pad_token = tok.eos_token
     tok.padding_side = 'right'
@@ -33,6 +42,13 @@ def load(labels, BASE, ADAPTER, device):
         BASE, num_labels=len(labels), dtype=torch.bfloat16,
         id2label=dict(enumerate(labels)), label2id={l: i for i, l in enumerate(labels)})
     m.config.pad_token_id = tok.pad_token_id
+    inner = m.base_model
+    if keep:
+        assert keep <= len(inner.layers), f'{BASE} has only {len(inner.layers)} layers'
+        inner.layers = inner.layers[:keep]; m.config.num_hidden_layers = keep
+        if getattr(m.config, 'layer_types', None): m.config.layer_types = m.config.layer_types[:keep]
+    n = adapter_layers(ADAPTER)
+    assert n == len(inner.layers), f'{ADAPTER} covers {n} layers, the model has {len(inner.layers)}: set --keep_layers {n}'
     m.gradient_checkpointing_enable(gradient_checkpointing_kwargs={'use_reentrant': False})
     m = PeftModel.from_pretrained(m, ADAPTER, is_trainable=True)
     for p in m.parameters():
@@ -55,6 +71,7 @@ def main():
     ap.add_argument('--folds', type=int, default=2)
     ap.add_argument('--save_folds', action='store_true', help='save each fold (adapter + predictions); a rerun skips finished folds')
     ap.add_argument('--device', default='cuda')
+    ap.add_argument('--keep_layers', type=int, default=0, help='keep only the first N decoder layers (0 = all), as the pool run did; adds -L<N> to the names')
     ap.add_argument('--max_prompts', type=int, default=0, help='use only the first N prompts (smoke test)')
     a = ap.parse_args()
 
@@ -67,7 +84,7 @@ def main():
     # A fresh random sample (every pool row was already seen once in the first epoch).
     pool = pool.sample(a.pool_rows, random_state=a.seed + 1).reset_index(drop=True)
     y_p = pool.model.map(l2i).values; w_p = sample_weights(pool, y_p, len(labels), 5.0)
-    base_name = a.base.rstrip('/').split('/')[-1]
+    base_name = a.base.rstrip('/').split('/')[-1] + (f'-L{a.keep_layers}' if a.keep_layers else '')
     oof_prefix = 'oof_qwen_mix' if a.base == DEFAULT_BASE else f'oof_mix_{base_name}'  # keep the 1.5B file names
     base = np.load(f"val_{os.path.basename(a.adapter.rstrip('/'))}.npy")[keep]
     oof = {'half': np.zeros((len(t), len(labels)), np.float32), 'full': np.zeros((len(t), len(labels)), np.float32)}
@@ -81,7 +98,7 @@ def main():
             for k in oof: oof[k][te] = z[k]
             print(f'fold {f}: already finished, predictions loaded from {fold_done}', flush=True); continue
         torch.manual_seed(a.seed); rng = np.random.RandomState(a.seed + f)
-        tok, model = load(labels, a.base, a.adapter, a.device)
+        tok, model = load(labels, a.base, a.adapter, a.device, a.keep_layers)
         enc = lambda s: tok(list(s), truncation=True, max_length=a.maxlen)['input_ids']
         ids_t, ids_p = enc(t.text), enc(pool.text)
         # Mixed training set: pool rows (class-balanced weights, mean 1) + in-fold train rows x repeat (weight 1).

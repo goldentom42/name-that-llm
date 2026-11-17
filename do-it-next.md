@@ -31,8 +31,10 @@ SVM folds: .474 .513 .539 .524 .547. 4B + 8B + SVM, nested weights: **64.05%** (
 
 1. **GLM-4-9B, first 20 layers** (`src/train_qwen_lora.py zai-org/glm-4-9b-hf --keep_layers 20`): pilot 51.8% on train.csv
    (Qwen3-4B pilot 49.7%), agreement with Qwen pilots 64-65% (Qwen 4B vs 8B: 71%), 50/50 with the Qwen3-4B pilot 53.2%.
-   Full pool run started 2026-11-17 09:15 (~4h45); then 5-fold mixing (needs --keep_layers in qwen_mix_folds.py) and
-   a Kaggle script (truncated base uploaded as a dataset, ~9 GB).
+   Full pool run started 2026-11-17 09:15 (~4h45); eval 4 (step 6,644) 51.7% vs Qwen3-4B 55.5% at the same step, but
+   blending it with the 8B mix OOF already gives +1.3 points (agreement 60%). Then 5-fold mixing
+   (`src/qwen_mix_folds.py --base zai-org/glm-4-9b-hf --keep_layers 20 --adapter models/glm-4-9b-hf-L20-lora-full`)
+   and a Kaggle script (truncated base uploaded as a dataset, ~9 GB).
 2. **Clean the pool**: drop refusals, chat preambles, cut-off and multi-paragraph text, near-copies of train passages;
    audit kimi-k3 labels by source (kimi-k3 recall is 0.48 in our 4B OOF).
 3. **Multi-depth readout**: hidden states at 8 depths with a plain and a prompt-centred head, instead of last token of
