@@ -71,6 +71,7 @@ def main():
     ap.add_argument('--folds', type=int, default=2)
     ap.add_argument('--save_folds', action='store_true', help='save each fold (adapter + predictions); a rerun skips finished folds')
     ap.add_argument('--device', default='cuda')
+    ap.add_argument('--only_folds', default='', help='comma list, e.g. 0: run only these folds (needs --save_folds; no OOF files written)')
     ap.add_argument('--keep_layers', type=int, default=0, help='keep only the first N decoder layers (0 = all), as the pool run did; adds -L<N> to the names')
     ap.add_argument('--max_prompts', type=int, default=0, help='use only the first N prompts (smoke test)')
     a = ap.parse_args()
@@ -90,9 +91,12 @@ def main():
     oof = {'half': np.zeros((len(t), len(labels)), np.float32), 'full': np.zeros((len(t), len(labels)), np.float32)}
     log = open('logs/qwen_mix.jsonl', 'a'); T = time.time()
 
+    only = {int(x) for x in a.only_folds.split(',') if x}
+    assert not only or (a.save_folds and not a.final), '--only_folds needs --save_folds (and not --final)'
     splits = [(np.arange(len(t)), np.array([], int))] if a.final else list(GroupKFold(a.folds).split(t, y_t, t.prompt_id))
     for f, (tr, te) in enumerate(splits):
         fold_dir = f'models/{base_name}-lora-mix{a.tag}-fold{f}'; fold_done = f'{fold_dir}/oof.npz'
+        if only and f not in only: continue
         if a.save_folds and os.path.exists(fold_done):
             z = np.load(fold_done); assert np.array_equal(z['te'], te), 'fold split changed'
             for k in oof: oof[k][te] = z[k]
@@ -144,6 +148,8 @@ def main():
             np.savez(fold_done + '.tmp.npz', te=te, half=oof['half'][te], full=oof['full'][te]); os.replace(fold_done + '.tmp.npz', fold_done)
         del model, opt; torch.cuda.empty_cache()
 
+    if only:  # partial run: the fold files are kept, a later run without --only_folds completes the OOF
+        print(f'folds {sorted(only)} done, {(time.time() - T) / 60:.0f} min', flush=True); return
     for stage, P in oof.items():
         np.save(f'{oof_prefix}{a.tag}_{stage}.npy', P); ok = P.argmax(1) == y_t
         r = dict(fold='all', stage=stage, select=round(ok[~held].mean(), 4), holdout=round(ok[held].mean(), 4), all=round(ok.mean(), 4), **vars(a))
