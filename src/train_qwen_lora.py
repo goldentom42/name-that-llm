@@ -19,7 +19,8 @@ sys.path.insert(0, os.path.dirname(__file__))
 from train_pool import bucketed_batches, sample_weights, split_prompts
 
 
-def build(base, labels, r, device):
+def build(base, labels, r, device, keep=0):
+    """keep > 0: only the first `keep` decoder layers are kept (dropped before the model goes to the GPU)."""
     tok = AutoTokenizer.from_pretrained(base)
     if tok.pad_token is None: tok.pad_token = tok.eos_token
     tok.padding_side = 'right'
@@ -27,10 +28,16 @@ def build(base, labels, r, device):
         base, num_labels=len(labels), dtype=torch.bfloat16,
         id2label=dict(enumerate(labels)), label2id={l: i for i, l in enumerate(labels)})
     model.config.pad_token_id = tok.pad_token_id
+    if keep:
+        inner = model.base_model; assert keep <= len(inner.layers), f'{base} has only {len(inner.layers)} layers'
+        inner.layers = inner.layers[:keep]; model.config.num_hidden_layers = keep
+        if getattr(model.config, 'layer_types', None): model.config.layer_types = model.config.layer_types[:keep]
     # Without this, a 16 x 384-token batch needs more than 24 GB of activations (28 layers, 8960-wide MLP).
     model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={'use_reentrant': False})
+    linear = {n.split('.')[-1] for n, mod in model.named_modules() if isinstance(mod, torch.nn.Linear)}
+    targets = [t for t in ('q_proj', 'k_proj', 'v_proj', 'o_proj', 'gate_proj', 'up_proj', 'gate_up_proj', 'down_proj') if t in linear]
     cfg = LoraConfig(r=r, lora_alpha=2 * r, lora_dropout=0.05, task_type='SEQ_CLS',
-                     target_modules=['q_proj', 'k_proj', 'v_proj', 'o_proj', 'gate_proj', 'up_proj', 'down_proj'],
+                     target_modules=targets,
                      modules_to_save=['score'])
     model = get_peft_model(model, cfg)
     for p in model.parameters():  # frozen base stays bf16; trainable LoRA + head in fp32 for AdamW
@@ -51,11 +58,12 @@ def main():
     ap.add_argument('--evals', type=int, default=4)
     ap.add_argument('--seed', type=int, default=0)
     ap.add_argument('--tag', default='')
+    ap.add_argument('--keep_layers', type=int, default=0, help='keep only the first N decoder layers (0 = all); adds -L<N> to the name')
     ap.add_argument('--ckpt_every', type=int, default=0, help='save a resume checkpoint every N steps (0 = never)')
     ap.add_argument('--resume', action='store_true', help='continue from models/<name>-resume.pt if it exists')
     a = ap.parse_args()
 
-    name = a.base.split('/')[-1] + f'-lora{a.tag}'
+    name = a.base.split('/')[-1] + (f'-L{a.keep_layers}' if a.keep_layers else '') + f'-lora{a.tag}'
     os.makedirs('logs', exist_ok=True); out_dir = f'models/{name}'
     torch.manual_seed(a.seed); rng = np.random.RandomState(a.seed)
     train = pd.read_csv('train.csv'); labels = sorted(train.model.unique()); l2i = {l: i for i, l in enumerate(labels)}
@@ -64,7 +72,7 @@ def main():
     y_pool, y_val = pool.model.map(l2i).values, train.model.map(l2i).values
     w = sample_weights(pool, y_pool, len(labels), a.clip); held = split_prompts(train.prompt_id.values)
 
-    tok, model = build(a.base, labels, a.r, 'cuda')
+    tok, model = build(a.base, labels, a.r, 'cuda', a.keep_layers)
     n_train = sum(p.numel() for p in model.parameters() if p.requires_grad)
     enc = lambda s: tok(list(s), truncation=True, max_length=a.maxlen)['input_ids']
     ids_pool, ids_val = enc(pool.text), enc(train.text)
