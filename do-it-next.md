@@ -10,6 +10,7 @@ data a model has seen, never on the public LB. Each new member must bring its OO
 | Qwen3-8B, mixing, 5-fold average | **61.09%** | **0.593** |
 | Qwen3-8B, mixing, full-train fit | | 0.591 |
 | Qwen3-4B, mixing, 5-fold average | 60.35% | 0.578 |
+| GLM-4-9B first 20 layers, mixing (from the lr 5e-5 pool adapter) | 59.87% | |
 | Qwen3-8B, pool only | 60.09% | 0.569 |
 | Qwen3-Embedding-8B, pool only (train.csv, unseen) | 58.73% | 0.564 |
 | 50/50 Qwen3-8B + Qwen3-Embedding-8B full-train fits | | 0.591 |
@@ -29,12 +30,14 @@ SVM folds: .474 .513 .539 .524 .547. 4B + 8B + SVM, nested weights: **64.05%** (
 
 ## Next, cheapest first (ideas from the public 0.678 notebook, mathleteutd/0-678-embedding-expert-lora-pool)
 
-1. **GLM-4-9B, first 20 layers** (`src/train_qwen_lora.py zai-org/glm-4-9b-hf --keep_layers 20`): pilot 51.8% on train.csv
-   (Qwen3-4B pilot 49.7%), agreement with Qwen pilots 64-65% (Qwen 4B vs 8B: 71%), 50/50 with the Qwen3-4B pilot 53.2%.
-   Full pool run started 2026-11-17 09:15 (~4h45); eval 4 (step 6,644) 51.7% vs Qwen3-4B 55.5% at the same step, but
-   blending it with the 8B mix OOF already gives +1.3 points (agreement 60%). Then 5-fold mixing
-   (`src/qwen_mix_folds.py --base zai-org/glm-4-9b-hf --keep_layers 20 --adapter models/glm-4-9b-hf-L20-lora-full`)
-   and a Kaggle script (truncated base uploaded as a dataset, ~9 GB).
+1. **GLM-4-9B, first 20 layers: finish it.** Pool runs at peak lr 1e-4 and 5e-5 both 59.02% on train.csv (both dip at
+   eval 5, same batches; block 5 composition ordinary except a little more gemini-3.7-flash weight). 5-fold mixing from
+   the 5e-5 adapter: 59.87% (folds .583 .581 .622 .609 .597), agreement with the 8B 67.5% (4B: 72.3%). Nested blends
+   (log-probabilities, grid to 3): 8B + GLM 63.46%, 8B + 4B 61.16%, **8B + GLM + SVM 64.42%** (folds .624 .631 .659
+   .656 .651); the 4B gets weight 0 once GLM is in. Left: full-train fit (`src/qwen_mix_folds.py --base
+   zai-org/glm-4-9b-hf --keep_layers 20 --adapter models/glm-4-9b-hf-L20-lora-full-lr5e-5 --final --repeat 5
+   --pool_rows 20000 --lr 3e-5 --tag=-lr5e-5-final`, ~50 min), Kaggle upload of the 20-layer base + adapter, Kaggle
+   script, hill-climbing blend script.
 2. **Clean the pool**: drop refusals, chat preambles, cut-off and multi-paragraph text, near-copies of train passages;
    audit kimi-k3 labels by source (kimi-k3 recall is 0.48 in our 4B OOF).
 3. **Multi-depth readout**: hidden states at 8 depths with a plain and a prompt-centred head, instead of last token of

@@ -22,3 +22,4 @@ date,name,kind,fold0,fold1,fold2,fold3,fold4,mean,std,file,note
 2026-11-15,ngram-svm-C1,5-fold-oof,0.4796,0.4722,0.5019,0.5074,0.53,0.4982,0.0206,oof_ngram_svm-C1.npy,"4-view TF-IDF LinearSVC, C=1, pool w 0.5"
 2026-11-09,pool-linear,pool-only,0.4759,0.4704,0.4593,0.5093,0.495,0.482,0.0179,val_pool_tfidf_match_weight_1e-06.npy,"SGD on hashed n-grams, match_weight"
 2026-11-09,old-blend,5-fold-oof,0.4519,0.4463,0.4648,0.4204,0.4413,0.4449,0.0146,oof_blend.npy,"TF-IDF/style SVC + Qwen features, train.csv only (fold scheme as produced earlier)"
+2026-11-18,GLM-4-9B-L20-mix,5-fold-oof,0.5833,0.5815,0.6222,0.6093,0.5974,0.5987,0.0155,oof_mix_glm-4-9b-hf-L20-lr5e-5-5fold_full.npy,"20-layer GLM pool adapter (lr 5e-5) + train.csv x5 + 20k pool, lr 3e-5"
