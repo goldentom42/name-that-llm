@@ -1,0 +1,26 @@
+== GLM 5-fold mixing: start 2026-11-17 19:14:10
+Loading weights:   0%|          | 0/442 [00:00<?, ?it/s]Loading weights:  87%|████████▋ | 385/442 [00:00<00:00, 3838.49it/s]Loading weights: 100%|██████████| 442/442 [00:00<00:00, 3749.40it/s]
+[transformers] [1mGlmForSequenceClassification LOAD REPORT[0m from: zai-org/glm-4-9b-hf
+Key            | Status     | 
+---------------+------------+-
+lm_head.weight | UNEXPECTED | 
+score.weight   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+fold 0: train rows 2159 x5 + pool 20000 = 30795, 1925 steps
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+{"fold": 0, "stage": "half", "step": 962, "loss": 0.8518, "acc": 0.5815, "pool_only_acc": 0.5648, "mins": 20.2, "base": "zai-org/glm-4-9b-hf", "adapter": "models/glm-4-9b-hf-L20-lora-full-lr5e-5", "repeat": 5, "pool_rows": 20000, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-lr5e-5-5fold", "final": false, "folds": 5, "save_folds": true, "device": "cuda", "only_folds": "", "keep_layers": 20, "max_prompts": 0}
+{"fold": 0, "stage": "full", "step": 1925, "loss": 0.634, "acc": 0.5833, "pool_only_acc": 0.5648, "mins": 40.4, "base": "zai-org/glm-4-9b-hf", "adapter": "models/glm-4-9b-hf-L20-lora-full-lr5e-5", "repeat": 5, "pool_rows": 20000, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-lr5e-5-5fold", "final": false, "folds": 5, "save_folds": true, "device": "cuda", "only_folds": "", "keep_layers": 20, "max_prompts": 0}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/442 [00:00<?, ?it/s]Loading weights:  78%|███████▊  | 345/442 [00:00<00:00, 3435.96it/s]Loading weights: 100%|██████████| 442/442 [00:00<00:00, 3327.10it/s]
+[transformers] [1mGlmForSequenceClassification LOAD REPORT[0m from: zai-org/glm-4-9b-hf
+Key            | Status     | 
+---------------+------------+-
+lm_head.weight | UNEXPECTED | 
+score.weight   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
