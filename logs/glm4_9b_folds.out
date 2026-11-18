@@ -1,0 +1,60 @@
+== GLM 5-fold mixing: start 2026-11-18 06:55:17
+fold 0: already finished, predictions loaded from models/glm-4-9b-hf-L20-lora-mix-lr5e-5-5fold-fold0/oof.npz
+Loading weights:   0%|          | 0/442 [00:00<?, ?it/s]Loading weights:  44%|████▍     | 194/442 [00:00<00:00, 1926.96it/s]Loading weights:  88%|████████▊ | 387/442 [00:00<00:00, 1668.86it/s]Loading weights: 100%|██████████| 442/442 [00:00<00:00, 1702.13it/s]
+[transformers] [1mGlmForSequenceClassification LOAD REPORT[0m from: zai-org/glm-4-9b-hf
+Key            | Status     | 
+---------------+------------+-
+lm_head.weight | UNEXPECTED | 
+score.weight   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+fold 1: train rows 2159 x5 + pool 20000 = 30795, 1925 steps
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+{"fold": 1, "stage": "half", "step": 962, "loss": 0.8407, "acc": 0.5667, "pool_only_acc": 0.5833, "mins": 20.4, "base": "zai-org/glm-4-9b-hf", "adapter": "models/glm-4-9b-hf-L20-lora-full-lr5e-5", "repeat": 5, "pool_rows": 20000, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-lr5e-5-5fold", "final": false, "folds": 5, "save_folds": true, "device": "cuda", "only_folds": "", "keep_layers": 20, "max_prompts": 0}
+{"fold": 1, "stage": "full", "step": 1925, "loss": 0.6419, "acc": 0.5815, "pool_only_acc": 0.5833, "mins": 40.5, "base": "zai-org/glm-4-9b-hf", "adapter": "models/glm-4-9b-hf-L20-lora-full-lr5e-5", "repeat": 5, "pool_rows": 20000, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-lr5e-5-5fold", "final": false, "folds": 5, "save_folds": true, "device": "cuda", "only_folds": "", "keep_layers": 20, "max_prompts": 0}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/442 [00:00<?, ?it/s]Loading weights:  83%|████████▎ | 366/442 [00:00<00:00, 3656.27it/s]Loading weights: 100%|██████████| 442/442 [00:00<00:00, 3579.31it/s]
+[transformers] [1mGlmForSequenceClassification LOAD REPORT[0m from: zai-org/glm-4-9b-hf
+Key            | Status     | 
+---------------+------------+-
+lm_head.weight | UNEXPECTED | 
+score.weight   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+fold 2: train rows 2159 x5 + pool 20000 = 30795, 1925 steps
+{"fold": 2, "stage": "half", "step": 962, "loss": 0.8594, "acc": 0.6241, "pool_only_acc": 0.6259, "mins": 60.9, "base": "zai-org/glm-4-9b-hf", "adapter": "models/glm-4-9b-hf-L20-lora-full-lr5e-5", "repeat": 5, "pool_rows": 20000, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-lr5e-5-5fold", "final": false, "folds": 5, "save_folds": true, "device": "cuda", "only_folds": "", "keep_layers": 20, "max_prompts": 0}
+{"fold": 2, "stage": "full", "step": 1925, "loss": 0.6335, "acc": 0.6222, "pool_only_acc": 0.6259, "mins": 81.0, "base": "zai-org/glm-4-9b-hf", "adapter": "models/glm-4-9b-hf-L20-lora-full-lr5e-5", "repeat": 5, "pool_rows": 20000, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-lr5e-5-5fold", "final": false, "folds": 5, "save_folds": true, "device": "cuda", "only_folds": "", "keep_layers": 20, "max_prompts": 0}
+Loading weights:   0%|          | 0/442 [00:00<?, ?it/s]Loading weights:  77%|███████▋  | 339/442 [00:00<00:00, 3375.14it/s]Loading weights: 100%|██████████| 442/442 [00:00<00:00, 3298.78it/s]
+[transformers] [1mGlmForSequenceClassification LOAD REPORT[0m from: zai-org/glm-4-9b-hf
+Key            | Status     | 
+---------------+------------+-
+lm_head.weight | UNEXPECTED | 
+score.weight   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+fold 3: train rows 2159 x5 + pool 20000 = 30795, 1925 steps
+{"fold": 3, "stage": "half", "step": 962, "loss": 0.8647, "acc": 0.5796, "pool_only_acc": 0.5796, "mins": 101.3, "base": "zai-org/glm-4-9b-hf", "adapter": "models/glm-4-9b-hf-L20-lora-full-lr5e-5", "repeat": 5, "pool_rows": 20000, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-lr5e-5-5fold", "final": false, "folds": 5, "save_folds": true, "device": "cuda", "only_folds": "", "keep_layers": 20, "max_prompts": 0}
+{"fold": 3, "stage": "full", "step": 1925, "loss": 0.6254, "acc": 0.6093, "pool_only_acc": 0.5796, "mins": 121.5, "base": "zai-org/glm-4-9b-hf", "adapter": "models/glm-4-9b-hf-L20-lora-full-lr5e-5", "repeat": 5, "pool_rows": 20000, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-lr5e-5-5fold", "final": false, "folds": 5, "save_folds": true, "device": "cuda", "only_folds": "", "keep_layers": 20, "max_prompts": 0}
+Loading weights:   0%|          | 0/442 [00:00<?, ?it/s]Loading weights:  82%|████████▏ | 361/442 [00:00<00:00, 3603.85it/s]Loading weights: 100%|██████████| 442/442 [00:00<00:00, 3510.13it/s]
+[transformers] [1mGlmForSequenceClassification LOAD REPORT[0m from: zai-org/glm-4-9b-hf
+Key            | Status     | 
+---------------+------------+-
+lm_head.weight | UNEXPECTED | 
+score.weight   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+fold 4: train rows 2160 x5 + pool 20000 = 30800, 1925 steps
+{"fold": 4, "stage": "half", "step": 962, "loss": 0.8535, "acc": 0.5751, "pool_only_acc": 0.5974, "mins": 141.5, "base": "zai-org/glm-4-9b-hf", "adapter": "models/glm-4-9b-hf-L20-lora-full-lr5e-5", "repeat": 5, "pool_rows": 20000, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-lr5e-5-5fold", "final": false, "folds": 5, "save_folds": true, "device": "cuda", "only_folds": "", "keep_layers": 20, "max_prompts": 0}
+{"fold": 4, "stage": "full", "step": 1925, "loss": 0.6253, "acc": 0.5974, "pool_only_acc": 0.5974, "mins": 162.0, "base": "zai-org/glm-4-9b-hf", "adapter": "models/glm-4-9b-hf-L20-lora-full-lr5e-5", "repeat": 5, "pool_rows": 20000, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-lr5e-5-5fold", "final": false, "folds": 5, "save_folds": true, "device": "cuda", "only_folds": "", "keep_layers": 20, "max_prompts": 0}
+{"fold": "all", "stage": "half", "select": 0.5975, "holdout": 0.537, "all": 0.5854, "base": "zai-org/glm-4-9b-hf", "adapter": "models/glm-4-9b-hf-L20-lora-full-lr5e-5", "repeat": 5, "pool_rows": 20000, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-lr5e-5-5fold", "final": false, "folds": 5, "save_folds": true, "device": "cuda", "only_folds": "", "keep_layers": 20, "max_prompts": 0}
+{"fold": "all", "stage": "full", "select": 0.6063, "holdout": 0.5685, "all": 0.5987, "base": "zai-org/glm-4-9b-hf", "adapter": "models/glm-4-9b-hf-L20-lora-full-lr5e-5", "repeat": 5, "pool_rows": 20000, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-lr5e-5-5fold", "final": false, "folds": 5, "save_folds": true, "device": "cuda", "only_folds": "", "keep_layers": 20, "max_prompts": 0}
+pool only: select 0.5952 holdout 0.5704 all 0.5902; 162 min
+== GLM 5-fold mixing: all done 2026-11-18 09:37:27
