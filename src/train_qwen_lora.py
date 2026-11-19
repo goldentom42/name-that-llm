@@ -15,10 +15,21 @@ models/<name>-resume.pt every N steps; rerun the same command with --resume to c
 import argparse, json, os, sys, time
 import numpy as np, pandas as pd, torch
 import torch.nn.functional as F
-from peft import LoraConfig, PeftModel, get_peft_model
+from peft import LoraConfig, PeftModel, get_peft_model, get_peft_model_state_dict
+from safetensors.torch import load_file
 from transformers import AutoModelForSequenceClassification, AutoTokenizer, get_cosine_schedule_with_warmup
 sys.path.insert(0, os.path.dirname(__file__))
 from train_pool import bucketed_batches, sample_weights, split_prompts
+
+
+def check_loaded(model, adapter_dir):
+    """Stop unless every LoRA and score-head tensor of the model equals the one in the adapter file."""
+    saved = load_file(os.path.join(adapter_dir, 'adapter_model.safetensors'))
+    have = {k: v for k, v in get_peft_model_state_dict(model).items()}
+    assert set(have) == set(saved), f'{adapter_dir}: {len(set(saved) - set(have))} saved tensors not in the model, {len(set(have) - set(saved))} model tensors not saved'
+    worst = max(((have[k].float().cpu() - saved[k].float()).abs().max() / saved[k].float().abs().max().clamp_min(1e-12)).item() for k in saved)
+    assert worst < 1e-2, f'{adapter_dir}: loaded weights differ from the file (worst relative difference {worst:.3g})'
+    print(f'adapter {adapter_dir} loaded: {len(saved)} tensors match the file (worst relative difference {worst:.2g})', flush=True)
 
 
 def build(base, labels, r, device, keep=0, init=None):
@@ -43,6 +54,7 @@ def build(base, labels, r, device, keep=0, init=None):
                      target_modules=targets,
                      modules_to_save=['score'])
     model = PeftModel.from_pretrained(model, init, is_trainable=True) if init else get_peft_model(model, cfg)
+    if init: check_loaded(model, init)
     for p in model.parameters():  # frozen base stays bf16; trainable LoRA + head in fp32 for AdamW
         if p.requires_grad: p.data = p.data.float()
     return tok, model.to(device)

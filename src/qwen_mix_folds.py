@@ -23,6 +23,7 @@ from sklearn.model_selection import GroupKFold
 from transformers import AutoModelForSequenceClassification, AutoTokenizer, get_cosine_schedule_with_warmup
 sys.path.insert(0, os.path.dirname(__file__))
 from train_pool import bucketed_batches, sample_weights, split_prompts
+from train_qwen_lora import check_loaded
 
 DEFAULT_BASE = 'Qwen/Qwen2.5-1.5B'
 
@@ -51,6 +52,7 @@ def load(labels, BASE, ADAPTER, device, keep=0):
     assert n == len(inner.layers), f'{ADAPTER} covers {n} layers, the model has {len(inner.layers)}: set --keep_layers {n}'
     m.gradient_checkpointing_enable(gradient_checkpointing_kwargs={'use_reentrant': False})
     m = PeftModel.from_pretrained(m, ADAPTER, is_trainable=True)
+    check_loaded(m, ADAPTER)
     for p in m.parameters():
         if p.requires_grad: p.data = p.data.float()
     return tok, m.to(device)
