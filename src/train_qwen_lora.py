@@ -1,10 +1,12 @@
 """LoRA fine-tune of a Qwen2.5 decoder as an 18-way classifier (last-token pooling) on the open pool.
 
 Pilot:  python src/train_qwen_lora.py Qwen/Qwen2.5-1.5B --rows 50000 --epochs 1
+--init_adapter continues a saved adapter (e.g. a second pool epoch, with another --seed for a new batch order).
 Evaluates on train.csv several times per epoch; checkpoint selection uses the 120 selection prompts,
 the 30-prompt holdout is report-only (split_prompts in train_pool.py). Outputs:
     models/<name>/           best LoRA adapter + trained score head (peft save_pretrained)
     val_<name>.npy           softmax probs of the best evaluation, aligned to train.csv rows
+    val_<name>_step<n>.npy   the same at every evaluation
     logs/<name>.jsonl        one record per evaluation
 With --ckpt_every N, the trainable weights, optimizer, scheduler and RNG states are saved to
 models/<name>-resume.pt every N steps; rerun the same command with --resume to continue after a crash
@@ -13,14 +15,15 @@ models/<name>-resume.pt every N steps; rerun the same command with --resume to c
 import argparse, json, os, sys, time
 import numpy as np, pandas as pd, torch
 import torch.nn.functional as F
-from peft import LoraConfig, get_peft_model
+from peft import LoraConfig, PeftModel, get_peft_model
 from transformers import AutoModelForSequenceClassification, AutoTokenizer, get_cosine_schedule_with_warmup
 sys.path.insert(0, os.path.dirname(__file__))
 from train_pool import bucketed_batches, sample_weights, split_prompts
 
 
-def build(base, labels, r, device, keep=0):
-    """keep > 0: only the first `keep` decoder layers are kept (dropped before the model goes to the GPU)."""
+def build(base, labels, r, device, keep=0, init=None):
+    """keep > 0: only the first `keep` decoder layers are kept (dropped before the model goes to the GPU).
+    init: a saved adapter folder to continue from (its LoRA and score head) instead of a fresh LoRA."""
     tok = AutoTokenizer.from_pretrained(base)
     if tok.pad_token is None: tok.pad_token = tok.eos_token
     tok.padding_side = 'right'
@@ -39,7 +42,7 @@ def build(base, labels, r, device, keep=0):
     cfg = LoraConfig(r=r, lora_alpha=2 * r, lora_dropout=0.05, task_type='SEQ_CLS',
                      target_modules=targets,
                      modules_to_save=['score'])
-    model = get_peft_model(model, cfg)
+    model = PeftModel.from_pretrained(model, init, is_trainable=True) if init else get_peft_model(model, cfg)
     for p in model.parameters():  # frozen base stays bf16; trainable LoRA + head in fp32 for AdamW
         if p.requires_grad: p.data = p.data.float()
     return tok, model.to(device)
@@ -60,6 +63,7 @@ def main():
     ap.add_argument('--tag', default='')
     ap.add_argument('--keep_layers', type=int, default=0, help='keep only the first N decoder layers (0 = all); adds -L<N> to the name')
     ap.add_argument('--ckpt_every', type=int, default=0, help='save a resume checkpoint every N steps (0 = never)')
+    ap.add_argument('--init_adapter', default='', help='continue from this saved adapter (e.g. a second pool epoch) instead of a fresh LoRA')
     ap.add_argument('--resume', action='store_true', help='continue from models/<name>-resume.pt if it exists')
     a = ap.parse_args()
 
@@ -72,7 +76,7 @@ def main():
     y_pool, y_val = pool.model.map(l2i).values, train.model.map(l2i).values
     w = sample_weights(pool, y_pool, len(labels), a.clip); held = split_prompts(train.prompt_id.values)
 
-    tok, model = build(a.base, labels, a.r, 'cuda', a.keep_layers)
+    tok, model = build(a.base, labels, a.r, 'cuda', a.keep_layers, a.init_adapter or None)
     n_train = sum(p.numel() for p in model.parameters() if p.requires_grad)
     enc = lambda s: tok(list(s), truncation=True, max_length=a.maxlen)['input_ids']
     ids_pool, ids_val = enc(pool.text), enc(train.text)
@@ -139,6 +143,7 @@ def main():
                          select=round(ok[~held].mean(), 4), holdout=round(ok[held].mean(), 4), all=round(ok.mean(), 4),
                          min_class_preds=int(np.bincount(pred, minlength=len(labels)).min()),
                          max_class_preds=int(np.bincount(pred, minlength=len(labels)).max()), mins=round((time.time() - T) / 60, 1))
+                np.save(f'val_{name}_step{n}.npy', P)  # every evaluation kept, to study the curve and blends later
                 saved = r['select'] > best
                 if saved:
                     best = r['select']; model.save_pretrained(out_dir); tok.save_pretrained(out_dir); np.save(f'val_{name}.npy', P)
