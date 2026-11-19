@@ -34,10 +34,14 @@ SVM folds: .474 .513 .539 .524 .547. 4B + 8B + SVM, nested weights: **64.05%** (
    eval 5, same batches; block 5 composition ordinary except a little more gemini-3.7-flash weight). 5-fold mixing from
    the 5e-5 adapter: 59.87% (folds .583 .581 .622 .609 .597), agreement with the 8B 67.5% (4B: 72.3%). Nested blends
    (log-probabilities, grid to 3): 8B + GLM 63.46%, 8B + 4B 61.16%, **8B + GLM + SVM 64.42%** (folds .624 .631 .659
-   .656 .651); the 4B gets weight 0 once GLM is in. Left: full-train fit (`src/qwen_mix_folds.py --base
-   zai-org/glm-4-9b-hf --keep_layers 20 --adapter models/glm-4-9b-hf-L20-lora-full-lr5e-5 --final --repeat 5
-   --pool_rows 20000 --lr 3e-5 --tag=-lr5e-5-final`, ~50 min), Kaggle upload of the 20-layer base + adapter, Kaggle
-   script, hill-climbing blend script.
+   .656 .651); the 4B gets weight 0 once GLM is in. Done 2026-11-18: full-train fit
+   (`scripts/run_glm4_9b_final.sh`, 44 min) -> models/glm-4-9b-hf-L20-lora-mix-lr5e-5-final; 20-layer base built
+   (`src/build_truncated_base.py`, hidden states identical to the cut-at-load model) and uploaded as the private
+   dataset "GLM-4-9B first 20 layers NTL base" (ogrellier/ntl-glm4-9b-l20-base). 2026-11-19: adapter uploaded as "GLM-4-9B L20 NTL
+   mix final LoRA" (ogrellier/ntl-glm4-9b-l20-mix-final); Kaggle script `src/latest_predict_8b_glm_svm.py` (8B + GLM +
+   SVM full-train fits, log-prob weights 1 / 0.8 / 2.6 = mean of per-fold grid weights, input check up front). **Not yet
+   run anywhere** (the GLM fp16 path is untested). **Attach the open pool at its pre-2026-11-18 version** (212,623 rows,
+   the one all CV used); the current version has 224k rows. Left: submit, hill-climbing blend script.
 2. **Clean the pool**: drop refusals, chat preambles, cut-off and multi-paragraph text, near-copies of train passages;
    audit kimi-k3 labels by source (kimi-k3 recall is 0.48 in our 4B OOF).
 3. **Multi-depth readout**: hidden states at 8 depths with a plain and a prompt-centred head, instead of last token of
