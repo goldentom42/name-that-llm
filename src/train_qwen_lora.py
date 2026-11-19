@@ -32,14 +32,22 @@ def check_loaded(model, adapter_dir):
     print(f'adapter {adapter_dir} loaded: {len(saved)} tensors match the file (worst relative difference {worst:.2g})', flush=True)
 
 
-def build(base, labels, r, device, keep=0, init=None):
+def build(base, labels, r, device, keep=0, init=None, nf4=False):
     """keep > 0: only the first `keep` decoder layers are kept (dropped before the model goes to the GPU).
-    init: a saved adapter folder to continue from (its LoRA and score head) instead of a fresh LoRA."""
+    init: a saved adapter folder to continue from (its LoRA and score head) instead of a fresh LoRA.
+    nf4: the frozen base linear layers are loaded in 4-bit NF4 (QLoRA, bitsandbytes, bf16 compute); the score head,
+    embeddings and norms stay bf16, the LoRA and score head train in fp32 as usual."""
     tok = AutoTokenizer.from_pretrained(base)
     if tok.pad_token is None: tok.pad_token = tok.eos_token
     tok.padding_side = 'right'
+    q = {}
+    if nf4:
+        from transformers import BitsAndBytesConfig
+        q = dict(device_map={'': device}, quantization_config=BitsAndBytesConfig(
+            load_in_4bit=True, bnb_4bit_quant_type='nf4', bnb_4bit_use_double_quant=True,
+            bnb_4bit_compute_dtype=torch.bfloat16, llm_int8_skip_modules=['score']))
     model = AutoModelForSequenceClassification.from_pretrained(
-        base, num_labels=len(labels), dtype=torch.bfloat16,
+        base, num_labels=len(labels), dtype=torch.bfloat16, **q,
         id2label=dict(enumerate(labels)), label2id={l: i for i, l in enumerate(labels)})
     model.config.pad_token_id = tok.pad_token_id
     if keep:
@@ -57,6 +65,13 @@ def build(base, labels, r, device, keep=0, init=None):
     if init: check_loaded(model, init)
     for p in model.parameters():  # frozen base stays bf16; trainable LoRA + head in fp32 for AdamW
         if p.requires_grad: p.data = p.data.float()
+    if nf4:  # already on the GPU (device_map); check the base really is 4-bit and the head is not
+        import bitsandbytes as bnb
+        n4 = sum(isinstance(mod, bnb.nn.Linear4bit) for mod in model.modules())
+        assert n4 > 0, 'nf4 requested but no 4-bit linear layer in the model'
+        assert not any(isinstance(mod, bnb.nn.Linear4bit) for n, mod in model.named_modules() if n.endswith('score') or '.score.' in n), 'score head was quantized'
+        print(f'nf4: {n4} linear layers in 4-bit, {torch.cuda.memory_allocated() / 2**30:.1f} GiB on the GPU', flush=True)
+        return tok, model
     return tok, model.to(device)
 
 
@@ -76,6 +91,7 @@ def main():
     ap.add_argument('--keep_layers', type=int, default=0, help='keep only the first N decoder layers (0 = all); adds -L<N> to the name')
     ap.add_argument('--ckpt_every', type=int, default=0, help='save a resume checkpoint every N steps (0 = never)')
     ap.add_argument('--init_adapter', default='', help='continue from this saved adapter (e.g. a second pool epoch) instead of a fresh LoRA')
+    ap.add_argument('--nf4', action='store_true', help='load the frozen base in 4-bit NF4 (QLoRA) to fit bigger models on 24 GB')
     ap.add_argument('--resume', action='store_true', help='continue from models/<name>-resume.pt if it exists')
     a = ap.parse_args()
 
@@ -88,7 +104,7 @@ def main():
     y_pool, y_val = pool.model.map(l2i).values, train.model.map(l2i).values
     w = sample_weights(pool, y_pool, len(labels), a.clip); held = split_prompts(train.prompt_id.values)
 
-    tok, model = build(a.base, labels, a.r, 'cuda', a.keep_layers, a.init_adapter or None)
+    tok, model = build(a.base, labels, a.r, 'cuda', a.keep_layers, a.init_adapter or None, a.nf4)
     n_train = sum(p.numel() for p in model.parameters() if p.requires_grad)
     enc = lambda s: tok(list(s), truncation=True, max_length=a.maxlen)['input_ids']
     ids_pool, ids_val = enc(pool.text), enc(train.text)
