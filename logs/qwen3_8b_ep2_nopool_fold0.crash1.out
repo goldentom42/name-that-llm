@@ -1,0 +1,22 @@
+== Qwen3-8B epoch-2 mixing, no pool rows, fold 0: start 2026-11-20 15:35:16
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:  96%|█████████▌| 383/398 [00:00<00:00, 3812.85it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 3832.86it/s]
+[transformers] [1mQwen3ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen3-8B-Base
+Key            | Status     | 
+---------------+------------+-
+lm_head.weight | UNEXPECTED | 
+score.weight   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+adapter models/Qwen3-8B-Base-lora-full-ep2 loaded: 505 tensors match the file (worst relative difference 0.0026)
+fold 0: train rows 2159 x5 + pool 0 = 10795, 675 steps
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+Traceback (most recent call last):
+  File "/home/goldentom/py-repos/name-that-llm/src/qwen_mix_folds.py", line 165, in <module>
+    main()
+  File "/home/goldentom/py-repos/name-that-llm/src/qwen_mix_folds.py", line 135, in main
+    loss = (F.cross_entropy(lg.float(), torch.tensor(y[idx], device=a.device), reduction='none')
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: can't convert np.ndarray of type numpy.object_. The only supported types are: float64, float32, float16, complex64, complex128, int64, int32, int16, int8, uint64, uint32, uint16, uint8, and bool.

@@ -26,3 +26,5 @@ date,name,kind,fold0,fold1,fold2,fold3,fold4,mean,std,file,note
 2026-11-20,Qwen3-8B-ep2-mix,5-fold-oof,0.6037,0.6111,0.6333,0.6167,0.6007,0.6131,0.0116,oof_mix_Qwen3-8B-Base-ep2-5fold_full.npy,"second-pool-epoch 8B adapter + train.csv x5 + 20k pool, lr 3e-5"
 2026-11-20,Qwen3-8B-ep2-mix-half,5-fold-oof,0.5889,0.6111,0.6222,0.6296,0.5986,0.6101,0.0149,oof_mix_Qwen3-8B-Base-ep2-5fold_half.npy,"same run, halfway checkpoint"
 2026-11-20,Qwen3-8B-pool-ep2,pool-only,0.613,0.6093,0.6352,0.6185,0.6118,0.6175,0.0093,val_Qwen3-8B-Base-lora-full-ep2.npy,"second pool epoch (lr 5e-5, seed 1) from the epoch-1 adapter; last evaluation = best"
+2026-11-20,Qwen3-8B-ep2-mix-nopool,5-fold-oof,0.6241,0.613,0.6278,0.6519,0.6082,0.625,0.0152,oof_mix_Qwen3-8B-Base-ep2-nopool_full.npy,"second-pool-epoch 8B adapter + train.csv x5, no pool rows, lr 3e-5"
+2026-11-20,Qwen3-8B-ep2-mix-nopool-half,5-fold-oof,0.6259,0.6241,0.6407,0.6352,0.6085,0.6269,0.011,oof_mix_Qwen3-8B-Base-ep2-nopool_half.npy,"same run, halfway checkpoint (train.csv x2.5)"

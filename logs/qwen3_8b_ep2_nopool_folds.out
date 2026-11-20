@@ -1,0 +1,64 @@
+== Qwen3-8B epoch-2 mixing, no pool rows, 5 folds: start 2026-11-20 17:33:17
+fold 0: already finished, predictions loaded from models/Qwen3-8B-Base-lora-mix-ep2-nopool-fold0/oof.npz
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:  95%|█████████▍| 377/398 [00:00<00:00, 3767.69it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 3765.85it/s]
+[transformers] [1mQwen3ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen3-8B-Base
+Key            | Status     | 
+---------------+------------+-
+lm_head.weight | UNEXPECTED | 
+score.weight   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+adapter models/Qwen3-8B-Base-lora-full-ep2 loaded: 505 tensors match the file (worst relative difference 0.0026)
+fold 1: train rows 2159 x5 + pool 0 = 10795, 675 steps
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+{"fold": 1, "stage": "half", "step": 337, "loss": 0.7857, "acc": 0.6241, "pool_only_acc": 0.6093, "mins": 13.0, "base": "Qwen/Qwen3-8B-Base", "adapter": "models/Qwen3-8B-Base-lora-full-ep2", "repeat": 5, "pool_rows": 0, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-ep2-nopool", "final": false, "folds": 5, "save_folds": true, "device": "cuda", "only_folds": "", "keep_layers": 0, "max_prompts": 0}
+{"fold": 1, "stage": "full", "step": 675, "loss": 0.3371, "acc": 0.613, "pool_only_acc": 0.6093, "mins": 26.8, "base": "Qwen/Qwen3-8B-Base", "adapter": "models/Qwen3-8B-Base-lora-full-ep2", "repeat": 5, "pool_rows": 0, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-ep2-nopool", "final": false, "folds": 5, "save_folds": true, "device": "cuda", "only_folds": "", "keep_layers": 0, "max_prompts": 0}
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:  83%|████████▎ | 331/398 [00:00<00:00, 3275.67it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 3309.94it/s]
+[transformers] [1mQwen3ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen3-8B-Base
+Key            | Status     | 
+---------------+------------+-
+lm_head.weight | UNEXPECTED | 
+score.weight   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+adapter models/Qwen3-8B-Base-lora-full-ep2 loaded: 505 tensors match the file (worst relative difference 0.0026)
+fold 2: train rows 2159 x5 + pool 0 = 10795, 675 steps
+{"fold": 2, "stage": "half", "step": 337, "loss": 0.7899, "acc": 0.6407, "pool_only_acc": 0.6352, "mins": 40.0, "base": "Qwen/Qwen3-8B-Base", "adapter": "models/Qwen3-8B-Base-lora-full-ep2", "repeat": 5, "pool_rows": 0, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-ep2-nopool", "final": false, "folds": 5, "save_folds": true, "device": "cuda", "only_folds": "", "keep_layers": 0, "max_prompts": 0}
+{"fold": 2, "stage": "full", "step": 675, "loss": 0.439, "acc": 0.6278, "pool_only_acc": 0.6352, "mins": 53.6, "base": "Qwen/Qwen3-8B-Base", "adapter": "models/Qwen3-8B-Base-lora-full-ep2", "repeat": 5, "pool_rows": 0, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-ep2-nopool", "final": false, "folds": 5, "save_folds": true, "device": "cuda", "only_folds": "", "keep_layers": 0, "max_prompts": 0}
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:  77%|███████▋  | 308/398 [00:00<00:00, 3061.86it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 3037.08it/s]
+[transformers] [1mQwen3ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen3-8B-Base
+Key            | Status     | 
+---------------+------------+-
+lm_head.weight | UNEXPECTED | 
+score.weight   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+adapter models/Qwen3-8B-Base-lora-full-ep2 loaded: 505 tensors match the file (worst relative difference 0.0026)
+fold 3: train rows 2159 x5 + pool 0 = 10795, 675 steps
+{"fold": 3, "stage": "half", "step": 337, "loss": 0.7829, "acc": 0.6352, "pool_only_acc": 0.6185, "mins": 67.3, "base": "Qwen/Qwen3-8B-Base", "adapter": "models/Qwen3-8B-Base-lora-full-ep2", "repeat": 5, "pool_rows": 0, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-ep2-nopool", "final": false, "folds": 5, "save_folds": true, "device": "cuda", "only_folds": "", "keep_layers": 0, "max_prompts": 0}
+{"fold": 3, "stage": "full", "step": 675, "loss": 0.417, "acc": 0.6519, "pool_only_acc": 0.6185, "mins": 80.4, "base": "Qwen/Qwen3-8B-Base", "adapter": "models/Qwen3-8B-Base-lora-full-ep2", "repeat": 5, "pool_rows": 0, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-ep2-nopool", "final": false, "folds": 5, "save_folds": true, "device": "cuda", "only_folds": "", "keep_layers": 0, "max_prompts": 0}
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:  75%|███████▍  | 298/398 [00:00<00:00, 2974.75it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 2875.28it/s]
+[transformers] [1mQwen3ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen3-8B-Base
+Key            | Status     | 
+---------------+------------+-
+lm_head.weight | UNEXPECTED | 
+score.weight   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+adapter models/Qwen3-8B-Base-lora-full-ep2 loaded: 505 tensors match the file (worst relative difference 0.0026)
+fold 4: train rows 2160 x5 + pool 0 = 10800, 675 steps
+{"fold": 4, "stage": "half", "step": 337, "loss": 0.7779, "acc": 0.6085, "pool_only_acc": 0.6122, "mins": 93.8, "base": "Qwen/Qwen3-8B-Base", "adapter": "models/Qwen3-8B-Base-lora-full-ep2", "repeat": 5, "pool_rows": 0, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-ep2-nopool", "final": false, "folds": 5, "save_folds": true, "device": "cuda", "only_folds": "", "keep_layers": 0, "max_prompts": 0}
+{"fold": 4, "stage": "full", "step": 675, "loss": 0.3991, "acc": 0.6085, "pool_only_acc": 0.6122, "mins": 107.1, "base": "Qwen/Qwen3-8B-Base", "adapter": "models/Qwen3-8B-Base-lora-full-ep2", "repeat": 5, "pool_rows": 0, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-ep2-nopool", "final": false, "folds": 5, "save_folds": true, "device": "cuda", "only_folds": "", "keep_layers": 0, "max_prompts": 0}
+{"fold": "all", "stage": "half", "select": 0.6262, "holdout": 0.6296, "all": 0.6269, "base": "Qwen/Qwen3-8B-Base", "adapter": "models/Qwen3-8B-Base-lora-full-ep2", "repeat": 5, "pool_rows": 0, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-ep2-nopool", "final": false, "folds": 5, "save_folds": true, "device": "cuda", "only_folds": "", "keep_layers": 0, "max_prompts": 0}
+{"fold": "all", "stage": "full", "select": 0.623, "holdout": 0.6333, "all": 0.625, "base": "Qwen/Qwen3-8B-Base", "adapter": "models/Qwen3-8B-Base-lora-full-ep2", "repeat": 5, "pool_rows": 0, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-ep2-nopool", "final": false, "folds": 5, "save_folds": true, "device": "cuda", "only_folds": "", "keep_layers": 0, "max_prompts": 0}
+pool only: select 0.6202 holdout 0.6074 all 0.6176; 107 min
+== done 2026-11-20 19:20:33

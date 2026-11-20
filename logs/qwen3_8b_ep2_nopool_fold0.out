@@ -1,0 +1,19 @@
+== Qwen3-8B epoch-2 mixing, no pool rows, fold 0: start 2026-11-20 17:04:15
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:  93%|█████████▎| 370/398 [00:00<00:00, 3684.09it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 3685.29it/s]
+[transformers] [1mQwen3ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen3-8B-Base
+Key            | Status     | 
+---------------+------------+-
+lm_head.weight | UNEXPECTED | 
+score.weight   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+adapter models/Qwen3-8B-Base-lora-full-ep2 loaded: 505 tensors match the file (worst relative difference 0.0026)
+fold 0: train rows 2159 x5 + pool 0 = 10795, 675 steps
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+{"fold": 0, "stage": "half", "step": 337, "loss": 0.7811, "acc": 0.6259, "pool_only_acc": 0.613, "mins": 13.0, "base": "Qwen/Qwen3-8B-Base", "adapter": "models/Qwen3-8B-Base-lora-full-ep2", "repeat": 5, "pool_rows": 0, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-ep2-nopool", "final": false, "folds": 5, "save_folds": true, "device": "cuda", "only_folds": "0", "keep_layers": 0, "max_prompts": 0}
+{"fold": 0, "stage": "full", "step": 675, "loss": 0.3723, "acc": 0.6241, "pool_only_acc": 0.613, "mins": 26.8, "base": "Qwen/Qwen3-8B-Base", "adapter": "models/Qwen3-8B-Base-lora-full-ep2", "repeat": 5, "pool_rows": 0, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-ep2-nopool", "final": false, "folds": 5, "save_folds": true, "device": "cuda", "only_folds": "0", "keep_layers": 0, "max_prompts": 0}
+folds [0] done, 27 min
+== done 2026-11-20 17:31:12
