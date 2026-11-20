@@ -1,0 +1,36 @@
+== download Qwen/Qwen3-14B-Base: start 2026-11-19 16:17:02
+Hint: The `hf-cli` skill is not installed. Run `hf skills add -g` to teach your AI agents how to use the `hf` CLI.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+path=/home/goldentom/.cache/huggingface/hub/models--Qwen--Qwen3-14B-Base/snapshots/0b0bd3732e2c374d483664439ea334928b65f304
+== download done 2026-11-19 16:20:47
+== Qwen3-14B nf4 pilot: start 2026-11-19 16:20:47
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/442 [00:00<?, ?it/s]Loading weights:   0%|          | 1/442 [00:00<01:38,  4.46it/s]Loading weights:   1%|          | 4/442 [00:00<00:32, 13.62it/s]Loading weights:   3%|▎         | 15/442 [00:00<00:09, 46.13it/s]Loading weights:   6%|▌         | 26/442 [00:00<00:06, 65.98it/s]Loading weights:   8%|▊         | 37/442 [00:00<00:05, 78.65it/s]Loading weights:  11%|█         | 48/442 [00:00<00:04, 87.25it/s]Loading weights:  13%|█▎        | 59/442 [00:00<00:04, 93.58it/s]Loading weights:  16%|█▌        | 70/442 [00:00<00:03, 97.99it/s]Loading weights:  18%|█▊        | 81/442 [00:01<00:03, 100.35it/s]Loading weights:  21%|██        | 92/442 [00:01<00:03, 102.50it/s]Loading weights:  23%|██▎       | 103/442 [00:01<00:03, 103.44it/s]Loading weights:  26%|██▌       | 114/442 [00:01<00:03, 105.00it/s]Loading weights:  28%|██▊       | 125/442 [00:01<00:03, 105.63it/s]Loading weights:  31%|███       | 136/442 [00:01<00:02, 106.10it/s]Loading weights:  33%|███▎      | 147/442 [00:01<00:02, 106.27it/s]Loading weights:  36%|███▌      | 158/442 [00:01<00:02, 106.51it/s]Loading weights:  38%|███▊      | 169/442 [00:01<00:02, 106.71it/s]Loading weights:  41%|████      | 180/442 [00:01<00:02, 107.24it/s]Loading weights:  43%|████▎     | 191/442 [00:02<00:02, 107.14it/s]Loading weights:  46%|████▌     | 202/442 [00:02<00:02, 106.98it/s]Loading weights:  48%|████▊     | 213/442 [00:02<00:02, 107.01it/s]Loading weights:  51%|█████     | 224/442 [00:02<00:02, 107.55it/s]Loading weights:  53%|█████▎    | 235/442 [00:02<00:01, 107.58it/s]Loading weights:  56%|█████▌    | 246/442 [00:02<00:01, 107.72it/s]Loading weights:  58%|█████▊    | 257/442 [00:02<00:01, 107.56it/s]Loading weights:  61%|██████    | 268/442 [00:02<00:01, 107.57it/s]Loading weights:  63%|██████▎   | 279/442 [00:02<00:01, 107.53it/s]Loading weights:  66%|██████▌   | 290/442 [00:03<00:01, 107.13it/s]Loading weights:  68%|██████▊   | 301/442 [00:03<00:01, 107.10it/s]Loading weights:  71%|███████   | 312/442 [00:03<00:01, 106.95it/s]Loading weights:  73%|███████▎  | 323/442 [00:03<00:01, 107.20it/s]Loading weights:  76%|███████▌  | 334/442 [00:03<00:01, 106.37it/s]Loading weights:  78%|███████▊  | 345/442 [00:03<00:00, 106.48it/s]Loading weights:  81%|████████  | 356/442 [00:03<00:00, 106.43it/s]Loading weights:  83%|████████▎ | 367/442 [00:03<00:00, 106.61it/s]Loading weights:  86%|████████▌ | 378/442 [00:03<00:00, 106.84it/s]Loading weights:  88%|████████▊ | 389/442 [00:03<00:00, 107.29it/s]Loading weights:  90%|█████████ | 400/442 [00:04<00:00, 107.19it/s]Loading weights:  93%|█████████▎| 411/442 [00:04<00:00, 107.44it/s]Loading weights:  95%|█████████▌| 422/442 [00:04<00:00, 106.28it/s]Loading weights:  98%|█████████▊| 433/442 [00:04<00:00, 105.27it/s]Loading weights: 100%|██████████| 442/442 [00:04<00:00, 100.32it/s]
+[transformers] [1mQwen3ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen3-14B-Base
+Key            | Status     | 
+---------------+------------+-
+lm_head.weight | UNEXPECTED | 
+score.weight   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+nf4: 280 linear layers in 4-bit, 8.1 GiB on the GPU
+pool 50000 trainable 64.3M tokens mean 144 max 384
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+longest batch ok, peak 13.0 GiB
+--resume: no models/Qwen3-14B-Base-lora-nf4-pilot-resume.pt, starting from scratch
+speed 4.3 rows/s -> 192 min for this run
+resume checkpoint at step 500, 31 min
+{"step": 781, "ep": 0.25, "loss": 2.3938, "select": 0.3687, "holdout": 0.3722, "all": 0.3694, "min_class_preds": 12, "max_class_preds": 372, "mins": 52.0} *
+resume checkpoint at step 1000, 66 min
+resume checkpoint at step 1500, 96 min
+{"step": 1562, "ep": 0.5, "loss": 1.5438, "select": 0.4623, "holdout": 0.4222, "all": 0.4542, "min_class_preds": 3, "max_class_preds": 360, "mins": 103.2} *
+resume checkpoint at step 2000, 131 min
+{"step": 2343, "ep": 0.75, "loss": 1.2893, "select": 0.5243, "holdout": 0.4722, "all": 0.5139, "min_class_preds": 21, "max_class_preds": 237, "mins": 155.9} *
+resume checkpoint at step 2500, 165 min
+resume checkpoint at step 3000, 197 min
+{"step": 3124, "ep": 1.0, "loss": 1.195, "select": 0.5433, "holdout": 0.5093, "all": 0.5365, "min_class_preds": 34, "max_class_preds": 283, "mins": 207.5} *
+{"step": 3125, "ep": 1.0, "loss": 1.0349, "select": 0.5433, "holdout": 0.5093, "all": 0.5365, "min_class_preds": 34, "max_class_preds": 283, "mins": 210.7}
+done, best select 0.5433, 211 min
+== Qwen3-14B nf4 pilot: done 2026-11-19 19:52:06
