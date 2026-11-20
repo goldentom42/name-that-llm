@@ -86,7 +86,8 @@ def main():
     pool = pd.read_parquet('data/open_pool/ntl_open_pool.parquet', columns=['text', 'model', 'match_weight'])
     # A fresh random sample (every pool row was already seen once in the first epoch).
     pool = pool.sample(a.pool_rows, random_state=a.seed + 1).reset_index(drop=True)
-    y_p = pool.model.map(l2i).values; w_p = sample_weights(pool, y_p, len(labels), 5.0)
+    y_p = pool.model.map(l2i).values.astype(np.int64)  # --pool_rows 0: train.csv rows only (an empty map is dtype object)
+    w_p = sample_weights(pool, y_p, len(labels), 5.0) if len(pool) else np.zeros(0, np.float32)
     base_name = a.base.rstrip('/').split('/')[-1] + (f'-L{a.keep_layers}' if a.keep_layers else '')
     oof_prefix = 'oof_qwen_mix' if a.base == DEFAULT_BASE else f'oof_mix_{base_name}'  # keep the 1.5B file names
     base = np.load(f"val_{os.path.basename(a.adapter.rstrip('/'))}.npy")[keep]
@@ -106,7 +107,7 @@ def main():
         torch.manual_seed(a.seed); rng = np.random.RandomState(a.seed + f)
         tok, model = load(labels, a.base, a.adapter, a.device, a.keep_layers)
         enc = lambda s: tok(list(s), truncation=True, max_length=a.maxlen)['input_ids']
-        ids_t, ids_p = enc(t.text), enc(pool.text)
+        ids_t, ids_p = enc(t.text), (enc(pool.text) if len(pool) else [])
         # Mixed training set: pool rows (class-balanced weights, mean 1) + in-fold train rows x repeat (weight 1).
         ids = ids_p + [ids_t[i] for i in np.tile(tr, a.repeat)]
         y = np.concatenate([y_p, np.tile(y_t[tr], a.repeat)])
