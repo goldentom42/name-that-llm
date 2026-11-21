@@ -1,0 +1,61 @@
+== Qwen3-8B L24 last-token pilot: start 2026-11-21 07:52:16
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:  88%|████████▊ | 351/398 [00:00<00:00, 3506.62it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 3474.74it/s]
+[transformers] [1mQwen3ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen3-8B-Base
+Key            | Status     | 
+---------------+------------+-
+lm_head.weight | UNEXPECTED | 
+score.weight   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+pool 50000 trainable 29.2M tokens mean 144 max 384
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+longest batch ok, peak 13.5 GiB
+--resume: no models/Qwen3-8B-Base-L24-lora-pilot-resume.pt, starting from scratch
+speed 10.8 rows/s -> 77 min for this run
+resume checkpoint at step 500, 12 min
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+{"step": 781, "ep": 0.25, "loss": 2.4604, "select": 0.3854, "holdout": 0.3685, "all": 0.382, "min_class_preds": 23, "max_class_preds": 410, "mins": 20.8} *
+resume checkpoint at step 1000, 26 min
+resume checkpoint at step 1500, 39 min
+{"step": 1562, "ep": 0.5, "loss": 1.6094, "select": 0.4335, "holdout": 0.3926, "all": 0.4253, "min_class_preds": 5, "max_class_preds": 370, "mins": 41.3} *
+resume checkpoint at step 2000, 53 min
+{"step": 2343, "ep": 0.75, "loss": 1.3743, "select": 0.4965, "holdout": 0.4741, "all": 0.492, "min_class_preds": 13, "max_class_preds": 295, "mins": 62.5} *
+resume checkpoint at step 2500, 66 min
+resume checkpoint at step 3000, 79 min
+{"step": 3124, "ep": 1.0, "loss": 1.2769, "select": 0.5248, "holdout": 0.4926, "all": 0.5183, "min_class_preds": 41, "max_class_preds": 288, "mins": 83.2} *
+{"step": 3125, "ep": 1.0, "loss": 0.9229, "select": 0.5248, "holdout": 0.4926, "all": 0.5183, "min_class_preds": 41, "max_class_preds": 288, "mins": 84.5}
+done, best select 0.5248, 84 min
+== Qwen3-8B L24 last-token pilot: done 2026-11-21 09:17:16
+== Qwen3-8B L24 multi-depth pilot: start 2026-11-21 09:17:16
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:  86%|████████▌ | 342/398 [00:00<00:00, 3415.75it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 3307.74it/s]
+[transformers] [1mQwen3ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen3-8B-Base
+Key            | Status     | 
+---------------+------------+-
+lm_head.weight | UNEXPECTED | 
+score.weight   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+multi-depth head on depths [2, 4, 6, 8, 12, 16, 20, 24]: 0.66M trainable parameters
+pool 50000 trainable 29.8M tokens mean 144 max 384
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+longest batch ok, peak 13.9 GiB
+--resume: no models/Qwen3-8B-Base-L24-lora-md-pilot-resume.pt, starting from scratch
+speed 10.8 rows/s -> 77 min for this run
+resume checkpoint at step 500, 13 min
+{"step": 781, "ep": 0.25, "loss": 2.1436, "select": 0.3613, "holdout": 0.3407, "all": 0.3572, "min_class_preds": 1, "max_class_preds": 400, "mins": 20.9} *
+resume checkpoint at step 1000, 26 min
+resume checkpoint at step 1500, 39 min
+{"step": 1562, "ep": 0.5, "loss": 1.6088, "select": 0.4377, "holdout": 0.4074, "all": 0.4316, "min_class_preds": 4, "max_class_preds": 364, "mins": 41.5} *
+resume checkpoint at step 2000, 53 min
+{"step": 2343, "ep": 0.75, "loss": 1.3669, "select": 0.4956, "holdout": 0.4667, "all": 0.4898, "min_class_preds": 11, "max_class_preds": 287, "mins": 62.7} *
+resume checkpoint at step 2500, 66 min
+resume checkpoint at step 3000, 79 min
+{"step": 3124, "ep": 1.0, "loss": 1.2615, "select": 0.5183, "holdout": 0.4926, "all": 0.5132, "min_class_preds": 44, "max_class_preds": 277, "mins": 83.5} *
+{"step": 3125, "ep": 1.0, "loss": 0.919, "select": 0.5183, "holdout": 0.4926, "all": 0.5132, "min_class_preds": 44, "max_class_preds": 277, "mins": 84.8}
+done, best select 0.5183, 85 min
+== Qwen3-8B L24 multi-depth pilot: done 2026-11-21 10:42:31

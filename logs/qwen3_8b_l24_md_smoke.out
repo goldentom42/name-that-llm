@@ -1,0 +1,31 @@
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:  75%|███████▌  | 299/398 [00:00<00:00, 2964.96it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 2943.84it/s]
+[transformers] [1mQwen3ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen3-8B-Base
+Key            | Status     | 
+---------------+------------+-
+lm_head.weight | UNEXPECTED | 
+score.weight   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+multi-depth head on depths [2, 4, 6, 8, 12, 16, 20, 24]: 0.66M trainable parameters
+pool 320 trainable 29.8M tokens mean 146 max 324
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+longest batch ok, peak 13.3 GiB
+{"step": 20, "ep": 1.0, "loss": 3.0393, "select": 0.0838, "holdout": 0.0907, "all": 0.0852, "min_class_preds": 0, "max_class_preds": 993, "mins": 1.7} *
+done, best select 0.0838, 2 min
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:  92%|█████████▏| 368/398 [00:00<00:00, 3678.71it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 3627.90it/s]
+[transformers] [1mQwen3ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen3-8B-Base
+Key            | Status     | 
+---------------+------------+-
+lm_head.weight | UNEXPECTED | 
+score.weight   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+adapter models/Qwen3-8B-Base-L24-lora-md-smoke loaded: 355 tensors match the file (worst relative difference 0)
+reload check: 68 rows, max prob difference 0.0004, argmax agreement 1.000, head trainable params 655378
+RELOAD OK

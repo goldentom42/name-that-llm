@@ -44,6 +44,14 @@ the user's go.
    Llama-3.1-8B 24 layers) instead of the last token of the last layer. Truncation also lets a 14B fit the T4s
    without 4-bit and cuts training time. First test: the 8B at 24 layers with the multi-depth head on the 50k-row
    pilot, against the 8B pilot (52.20%).
+   **Done 2026-11-21** (`scripts/run_qwen3_8b_l24_pilots.sh`, 50k pool rows, 84 min each vs 133 for 36 layers),
+   balanced accuracy on train.csv, never trained on it: 36 layers last-token 52.20% (folds .515 .524 .515 .543 .513),
+   **24 layers last-token 51.83%** (.511 .520 .517 .500 .543), 24 layers multi-depth 51.31% (.478 .509 .507 .515
+   .556). The cut costs nothing measurable and trains 1.6x faster; the multi-depth head (`--depths`, mean over tokens
+   at 8 depths, LayerNorm per depth, one linear layer) brings no gain at pilot scale. Agreement 24-last vs 36-last
+   73.6% (equal blend 53.79%), 24-md vs 24-last 70.0% (52.79%), all three 54.09%; with the GLM pilot: 36-last 54.61%,
+   24-last 54.35%, 24-md 54.01%. Not pursued as is; the 24-layer cut is the useful result (cheaper pool epochs, and
+   a 14B cut the same way could fit the T4s without 4-bit).
 2. **Centring inside test-time prompt clusters.** The stack embeds the test texts, clusters them into pseudo-prompts
    (similarity 0.70, at most 18 per cluster) and adds centred heads for rows in clusters of 2 or more. Their board
    results: plain heads 0.560, clusters + centred heads 0.567, "twin" rule (plain + 1.5 x centred) 0.588; Hungarian
