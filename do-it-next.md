@@ -52,6 +52,11 @@ the user's go.
    73.6% (equal blend 53.79%), 24-md vs 24-last 70.0% (52.79%), all three 54.09%; with the GLM pilot: 36-last 54.61%,
    24-last 54.35%, 24-md 54.01%. Not pursued as is; the 24-layer cut is the useful result (cheaper pool epochs, and
    a 14B cut the same way could fit the T4s without 4-bit).
+   **Qwen3-14B cut to 24 of 40 layers, full precision, same pilot** (`scripts/run_qwen3_14b_l24_pilot.sh`, 7.0
+   rows/s, ~2h10, peak 21.1 GiB; 27 layers do not fit the 3090 at bs 16; needs `--eval_bs 16`): **52.91%** (folds .519
+   .522 .533 .513 .558) vs 53.64% for the 40-layer 4-bit pilot and 52.20% for the 8B. Agreement with the 8B pilot
+   68.3%, with the GLM pilot 66.1%. Equal blends of pilots: 8B + GLM 54.61%, 14B-L24 + 8B + GLM 55.61%, 14B-4bit +
+   8B + GLM 55.83%. A full pool epoch would take ~9 h.
 2. **Centring inside test-time prompt clusters.** The stack embeds the test texts, clusters them into pseudo-prompts
    (similarity 0.70, at most 18 per cluster) and adds centred heads for rows in clusters of 2 or more. Their board
    results: plain heads 0.560, clusters + centred heads 0.567, "twin" rule (plain + 1.5 x centred) 0.588; Hungarian

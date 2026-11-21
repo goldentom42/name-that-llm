@@ -134,6 +134,7 @@ def main():
     ap.add_argument('--maxlen', type=int, default=384)
     ap.add_argument('--clip', type=float, default=5.0)
     ap.add_argument('--evals', type=int, default=4)
+    ap.add_argument('--eval_bs', type=int, default=64, help='batch size of the evaluations on train.csv (lower it when the model nearly fills the GPU)')
     ap.add_argument('--seed', type=int, default=0)
     ap.add_argument('--tag', default='')
     ap.add_argument('--keep_layers', type=int, default=0, help='keep only the first N decoder layers (0 = all); adds -L<N> to the name')
@@ -179,8 +180,9 @@ def main():
     @torch.no_grad()
     def evaluate():
         model.eval(); out = np.zeros((len(train), len(labels)), np.float32); order = np.argsort(len_val)
-        for s in range(0, len(order), 64):
-            idx = order[s:s + 64]
+        torch.cuda.empty_cache()  # hand the training step's cached blocks back before the larger evaluation batches
+        for s in range(0, len(order), a.eval_bs):
+            idx = order[s:s + a.eval_bs]
             out[idx] = logits_of(model, pad(ids_val, idx)).softmax(-1).cpu().numpy()
         model.train(); return out
 

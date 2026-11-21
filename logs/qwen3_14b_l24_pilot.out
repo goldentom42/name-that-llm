@@ -1,0 +1,33 @@
+== Qwen3-14B L24 pilot: start 2026-11-21 16:51:44
+Loading weights:   0%|          | 0/442 [00:00<?, ?it/s]Loading weights:  84%|████████▍ | 373/442 [00:00<00:00, 3727.67it/s]Loading weights: 100%|██████████| 442/442 [00:00<00:00, 3689.33it/s]
+[transformers] [1mQwen3ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen3-14B-Base
+Key            | Status     | 
+---------------+------------+-
+lm_head.weight | UNEXPECTED | 
+score.weight   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+pool 50000 trainable 38.6M tokens mean 144 max 384
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+longest batch ok, peak 21.1 GiB
+resumed from step 500 of 3125, best select so far -1.0000
+speed 7.0 rows/s -> 100 min for this run
+{"step": 781, "ep": 0.25, "loss": 1.7659, "select": 0.3918, "holdout": 0.3352, "all": 0.3805, "min_class_preds": 4, "max_class_preds": 350, "mins": 12.9} *
+resume checkpoint at step 1000, 21 min
+resume checkpoint at step 1500, 40 min
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+{"step": 1562, "ep": 0.5, "loss": 1.5416, "select": 0.4567, "holdout": 0.4352, "all": 0.4524, "min_class_preds": 3, "max_class_preds": 306, "mins": 44.4} *
+resume checkpoint at step 2000, 62 min
+{"step": 2343, "ep": 0.75, "loss": 1.3045, "select": 0.5118, "holdout": 0.487, "all": 0.5069, "min_class_preds": 18, "max_class_preds": 256, "mins": 76.8} *
+resume checkpoint at step 2500, 82 min
+resume checkpoint at step 3000, 102 min
+/home/goldentom/py-repos/name-that-llm/.venv/lib/python3.12/site-packages/peft/utils/other.py:1508: UserWarning: Unable to fetch remote file due to the following error [Errno -3] Temporary failure in name resolution - silently ignoring the lookup for the file config.json in Qwen/Qwen3-14B-Base.
+  warnings.warn(
+/home/goldentom/py-repos/name-that-llm/.venv/lib/python3.12/site-packages/peft/utils/save_and_load.py:313: UserWarning: Could not find a config file in Qwen/Qwen3-14B-Base - will assume that the vocabulary was not modified.
+  warnings.warn(
+{"step": 3124, "ep": 1.0, "loss": 1.2285, "select": 0.5336, "holdout": 0.5111, "all": 0.5291, "min_class_preds": 38, "max_class_preds": 253, "mins": 108.5} *
+{"step": 3125, "ep": 1.0, "loss": 0.9844, "select": 0.5336, "holdout": 0.5111, "all": 0.5291, "min_class_preds": 38, "max_class_preds": 253, "mins": 110.6}
+done, best select 0.5336, 111 min
+== Qwen3-14B L24 pilot: done 2026-11-21 18:42:50
