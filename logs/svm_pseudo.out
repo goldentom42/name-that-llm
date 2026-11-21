@@ -1,0 +1,68 @@
+== start 2026-11-21 13:01:47
+== variant all: start 2026-11-21 13:01:47
+fold 0 all: blend weights 0.188 0.186 0.626, 540 pseudo rows (weight 1), pseudo-label accuracy 0.6574 on them (0.6574 on the whole fold); fit 410 s on 215322 rows; SVM balanced accuracy 0.6500, SVM = pseudo-label on 0.980 of the added rows and nan of the others
+fold 3 all: blend weights 0.184 0.204 0.612, 540 pseudo rows (weight 1), pseudo-label accuracy 0.6667 on them (0.6667 on the whole fold); fit 417 s on 215322 rows; SVM balanced accuracy 0.6667, SVM = pseudo-label on 0.976 of the added rows and nan of the others
+fold 1 all: blend weights 0.332 0.332 0.336, 540 pseudo rows (weight 1), pseudo-label accuracy 0.6241 on them (0.6241 on the whole fold); fit 417 s on 215322 rows; SVM balanced accuracy 0.6093, SVM = pseudo-label on 0.956 of the added rows and nan of the others
+fold 2 all: blend weights 0.208 0.187 0.604, 540 pseudo rows (weight 1), pseudo-label accuracy 0.6852 on them (0.6852 on the whole fold); fit 421 s on 215322 rows; SVM balanced accuracy 0.6796, SVM = pseudo-label on 0.965 of the added rows and nan of the others
+fold 4 all: blend weights 0.184 0.204 0.612, 539 pseudo rows (weight 1), pseudo-label accuracy 0.6438 on them (0.6438 on the whole fold); fit 424 s on 215322 rows; SVM balanced accuracy 0.6470, SVM = pseudo-label on 0.980 of the added rows and nan of the others
+ngram-svm-pl-all: 5-fold mean 0.6505 +/- 0.0238 | 0.650 0.609 0.680 0.667 0.647 -> oof_ngram_svm-pl-all.npy
+== variant half: start 2026-11-21 13:09:13
+fold 0 half: blend weights 0.188 0.186 0.626, 270 pseudo rows (weight 1), pseudo-label accuracy 0.8333 on them (0.6574 on the whole fold); fit 406 s on 215052 rows; SVM balanced accuracy 0.5519, SVM = pseudo-label on 0.996 of the added rows and 0.419 of the others
+fold 2 half: blend weights 0.208 0.187 0.604, 270 pseudo rows (weight 1), pseudo-label accuracy 0.8926 on them (0.6852 on the whole fold); fit 406 s on 215052 rows; SVM balanced accuracy 0.5889, SVM = pseudo-label on 0.985 of the added rows and 0.385 of the others
+fold 4 half: blend weights 0.184 0.204 0.612, 270 pseudo rows (weight 1), pseudo-label accuracy 0.8556 on them (0.6438 on the whole fold); fit 408 s on 215053 rows; SVM balanced accuracy 0.6077, SVM = pseudo-label on 0.993 of the added rows and 0.428 of the others
+fold 3 half: blend weights 0.184 0.204 0.612, 270 pseudo rows (weight 1), pseudo-label accuracy 0.8556 on them (0.6667 on the whole fold); fit 408 s on 215052 rows; SVM balanced accuracy 0.6037, SVM = pseudo-label on 0.993 of the added rows and 0.474 of the others
+fold 1 half: blend weights 0.332 0.332 0.336, 270 pseudo rows (weight 1), pseudo-label accuracy 0.8556 on them (0.6241 on the whole fold); fit 410 s on 215052 rows; SVM balanced accuracy 0.5519, SVM = pseudo-label on 0.981 of the added rows and 0.330 of the others
+ngram-svm-pl-half: 5-fold mean 0.5808 +/- 0.0245 | 0.552 0.552 0.589 0.604 0.608 -> oof_ngram_svm-pl-half.npy
+== variant half3: start 2026-11-21 13:16:22
+fold 4 half3: blend weights 0.184 0.204 0.612, 270 pseudo rows (weight 3), pseudo-label accuracy 0.8556 on them (0.6438 on the whole fold); fit 405 s on 215053 rows; SVM balanced accuracy 0.5985, SVM = pseudo-label on 1.000 of the added rows and 0.416 of the others
+fold 3 half3: blend weights 0.184 0.204 0.612, 270 pseudo rows (weight 3), pseudo-label accuracy 0.8556 on them (0.6667 on the whole fold); fit 406 s on 215052 rows; SVM balanced accuracy 0.6000, SVM = pseudo-label on 1.000 of the added rows and 0.474 of the others
+fold 0 half3: blend weights 0.188 0.186 0.626, 270 pseudo rows (weight 3), pseudo-label accuracy 0.8333 on them (0.6574 on the whole fold); fit 406 s on 215052 rows; SVM balanced accuracy 0.5444, SVM = pseudo-label on 1.000 of the added rows and 0.404 of the others
+fold 2 half3: blend weights 0.208 0.187 0.604, 270 pseudo rows (weight 3), pseudo-label accuracy 0.8926 on them (0.6852 on the whole fold); fit 408 s on 215052 rows; SVM balanced accuracy 0.5926, SVM = pseudo-label on 1.000 of the added rows and 0.389 of the others
+fold 1 half3: blend weights 0.332 0.332 0.336, 270 pseudo rows (weight 3), pseudo-label accuracy 0.8556 on them (0.6241 on the whole fold); fit 411 s on 215052 rows; SVM balanced accuracy 0.5481, SVM = pseudo-label on 1.000 of the added rows and 0.326 of the others
+ngram-svm-pl-half3: 5-fold mean 0.5767 +/- 0.0250 | 0.544 0.548 0.593 0.600 0.598 -> oof_ngram_svm-pl-half3.npy
+== blends 2026-11-21 13:23:31
+-- oof_ngram_svm-C0.1.npy
+oof_mix_Qwen3-8B-Base-ep2-nopool_full              alone 0.6250
+oof_mix_glm-4-9b-hf-L20-lr5e-5-5fold_full          alone 0.5987
+oof_ngram_svm-C0.1                                 alone 0.5193
+fold 0: TRN 0.6622 VAL 0.6574  weights +0.188 +0.186 +0.626
+fold 1: TRN 0.6599 VAL 0.6241  weights +0.332 +0.332 +0.336
+fold 2: TRN 0.6534 VAL 0.6852  weights +0.208 +0.187 +0.604
+fold 3: TRN 0.6590 VAL 0.6667  weights +0.184 +0.204 +0.612
+fold 4: TRN 0.6648 VAL 0.6433  weights +0.184 +0.204 +0.612
+stack: TRN 0.6599 +/- 0.0038  VAL OOF 0.6554  VAL 0.6553 +/- 0.0207  folds 0.657 0.624 0.685 0.667 0.643
+mean weights (submission): oof_mix_Qwen3-8B-Base-ep2-nopool_full +0.219, oof_mix_glm-4-9b-hf-L20-lr5e-5-5fold_full +0.223, oof_ngram_svm-C0.1 +0.558
+-- oof_ngram_svm-pl-all.npy
+oof_mix_Qwen3-8B-Base-ep2-nopool_full              alone 0.6250
+oof_mix_glm-4-9b-hf-L20-lr5e-5-5fold_full          alone 0.5987
+oof_ngram_svm-pl-all                               alone 0.6505
+fold 0: TRN 0.6558 VAL 0.6574  weights +0.256 +0.231 +0.513
+fold 1: TRN 0.6641 VAL 0.6241  weights +0.256 +0.231 +0.513
+fold 2: TRN 0.6488 VAL 0.6833  weights +0.268 +0.244 +0.488
+fold 3: TRN 0.6530 VAL 0.6685  weights +0.256 +0.231 +0.513
+fold 4: TRN 0.6588 VAL 0.6433  weights +0.250 +0.250 +0.500
+stack: TRN 0.6561 +/- 0.0052  VAL OOF 0.6554  VAL 0.6553 +/- 0.0204  folds 0.657 0.624 0.683 0.669 0.643
+mean weights (submission): oof_mix_Qwen3-8B-Base-ep2-nopool_full +0.258, oof_mix_glm-4-9b-hf-L20-lr5e-5-5fold_full +0.237, oof_ngram_svm-pl-all +0.505
+-- oof_ngram_svm-pl-half.npy
+oof_mix_Qwen3-8B-Base-ep2-nopool_full              alone 0.6250
+oof_mix_glm-4-9b-hf-L20-lr5e-5-5fold_full          alone 0.5987
+oof_ngram_svm-pl-half                              alone 0.5808
+fold 0: TRN 0.6595 VAL 0.6556  weights +0.196 +0.216 +0.588
+fold 1: TRN 0.6599 VAL 0.6222  weights +0.318 +0.325 +0.357
+fold 2: TRN 0.6460 VAL 0.6759  weights +0.333 +0.333 +0.333
+fold 3: TRN 0.6498 VAL 0.6611  weights +0.333 +0.333 +0.333
+fold 4: TRN 0.6556 VAL 0.6379  weights +0.336 +0.332 +0.332
+stack: TRN 0.6542 +/- 0.0055  VAL OOF 0.6505  VAL 0.6505 +/- 0.0187  folds 0.656 0.622 0.676 0.661 0.638
+mean weights (submission): oof_mix_Qwen3-8B-Base-ep2-nopool_full +0.303, oof_mix_glm-4-9b-hf-L20-lr5e-5-5fold_full +0.308, oof_ngram_svm-pl-half +0.389
+-- oof_ngram_svm-pl-half3.npy
+oof_mix_Qwen3-8B-Base-ep2-nopool_full              alone 0.6250
+oof_mix_glm-4-9b-hf-L20-lr5e-5-5fold_full          alone 0.5987
+oof_ngram_svm-pl-half3                             alone 0.5767
+fold 0: TRN 0.6502 VAL 0.6537  weights +0.323 +0.323 +0.355
+fold 1: TRN 0.6572 VAL 0.6259  weights +0.323 +0.323 +0.355
+fold 2: TRN 0.6511 VAL 0.6685  weights +0.202 +0.184 +0.613
+fold 3: TRN 0.6484 VAL 0.6611  weights +0.323 +0.323 +0.355
+fold 4: TRN 0.6537 VAL 0.6397  weights +0.323 +0.323 +0.355
+stack: TRN 0.6521 +/- 0.0031  VAL OOF 0.6498  VAL 0.6498 +/- 0.0153  folds 0.654 0.626 0.669 0.661 0.640
+mean weights (submission): oof_mix_Qwen3-8B-Base-ep2-nopool_full +0.299, oof_mix_glm-4-9b-hf-L20-lr5e-5-5fold_full +0.295, oof_ngram_svm-pl-half3 +0.407
+== done 2026-11-21 13:23:36

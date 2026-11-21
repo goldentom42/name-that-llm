@@ -58,6 +58,9 @@ the user's go.
    assignment lost every time (-0.009 to -0.017, as we found). **Score it on 2 passages per prompt**, not 18: their
    blend had 68.65% nested CV with full groups and 0.56 on the board; a forum comment (GoPain, discussion 753177)
    reports that 2-per-prompt OOF tracks the board (correlation 0.91 vs 0.13).
+   **Set aside 2026-11-21**: we tried centred features early on (`src/center_sim.py`, Qwen2.5-1.5B features centred
+   within the true prompts, all 18 passages) and it brought nothing (user's recollection; no log kept), so the
+   weaker few-passages-per-prompt case is not worth testing.
 3. **Llama-3.1-8B as a third family** (24 layers, same recipe as GLM). The base is a public Kaggle model
    (alexchilton/llama-3-1-8b-base); gated on HF for the local download.
 4. **GLM second pool epoch, then mixing without pool rows**: the recipe that took the 8B from 61.09% to 62.50%.
@@ -66,6 +69,14 @@ the user's go.
    most of the 9 h unused). Start with the SVM (CPU, minutes; it lost 7.5 points from CV to board and carries 0.56 of
    the blend): per fold, pseudo-label the held-out fold with the blend, refit, score. If it holds, a short 8B mixing
    pass on the T4s (estimated 3-4 h, not measured).
+   **SVM test done 2026-11-21, no gain** (`src/svm_pseudo_folds.py`, `scripts/run_svm_pseudo.sh`, 22 min on 5 cores;
+   pseudo-labels of fold k = the 3-member blend with weights fitted on the 4 other folds). Stacked OOF of 8B no-pool
+   + GLM + SVM: plain SVM **65.54%** (folds .657 .624 .685 .667 .643); all fold rows added 65.54% (.657 .624 .683
+   .669 .643); confident half 65.05% (.656 .622 .676 .661 .638); confident half at weight 3 64.98% (.654 .626 .669
+   .661 .640). The refitted SVM repeats its pseudo-labels on 96-99.6% of the added rows (its own score, 65.05% /
+   58.08% / 57.67%, is the blend's echo), and on the 1,349 fold rows it did not train on it is worse than the plain
+   SVM: 31.1% (weight 1) and 29.5% (weight 3) vs 33.8%. Limit: 540 rows per fold, the test has ~4,000.
+   The LLM version is untested.
 6. **Real GLM-5.3 likelihood** for our two worst classes (glm-5.3 recall 0.28, glm-5.3-flash 0.35). GLM-5.3 and
    GLM-5.3-Flash have open weights; the stack runs them 3-bit quantised (IQ3_XXS GGUF segments, llama.cpp runner
    `ntl-segrun`) on the 15% of test texts with the most GLM probability and feeds likelihood features (mean log-prob,
