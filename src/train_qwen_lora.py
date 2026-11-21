@@ -2,6 +2,7 @@
 
 Pilot:  python src/train_qwen_lora.py Qwen/Qwen2.5-1.5B --rows 50000 --epochs 1
 --init_adapter continues a saved adapter (e.g. a second pool epoch, with another --seed for a new batch order).
+--depths 2,4,6,8,12,16,20,24 replaces the last-token head by a multi-depth head (MultiDepthHead below).
 Evaluates on train.csv several times per epoch; checkpoint selection uses the 120 selection prompts,
 the 30-prompt holdout is report-only (split_prompts in train_pool.py). Outputs:
     models/<name>/           best LoRA adapter + trained score head (peft save_pretrained)
@@ -32,8 +33,46 @@ def check_loaded(model, adapter_dir):
     print(f'adapter {adapter_dir} loaded: {len(saved)} tensors match the file (worst relative difference {worst:.2g})', flush=True)
 
 
-def build(base, labels, r, device, keep=0, init=None, nf4=False):
-    """keep > 0: only the first `keep` decoder layers are kept (dropped before the model goes to the GPU).
+class MultiDepthHead(torch.nn.Module):
+    """Classifier on several depths of the decoder instead of the last token of the last layer: at each depth the
+    hidden states are averaged over the real tokens (padding and position 0 excluded), passed through that depth's
+    LayerNorm, and the concatenation goes to one linear layer. depths index `hidden_states` (0 = embeddings, d = the
+    output of layer d; the last one is after the model's final norm)."""
+    def __init__(self, hidden, depths, n_labels):
+        super().__init__()
+        self.depths = list(depths)
+        self.norms = torch.nn.ModuleList(torch.nn.LayerNorm(hidden) for _ in self.depths)
+        self.out = torch.nn.Linear(hidden * len(self.depths), n_labels)
+
+    def forward(self, hidden_states, attention_mask):
+        m = attention_mask.float().clone(); m[:, 0] = 0
+        assert (m.sum(1) > 0).all(), 'a text with fewer than 2 tokens has nothing to pool'
+        parts = []
+        for d, norm in zip(self.depths, self.norms):
+            h = hidden_states[d].float(); mm = m.to(h.device).unsqueeze(-1)
+            parts.append(norm(((h * mm).sum(1) / mm.sum(1)).to(self.out.weight.device)))
+        return self.out(torch.cat(parts, -1))
+
+
+def md_head(model):
+    """The multi-depth head of a PEFT model built with depths, or None. It is PEFT's wrapper: it holds the frozen
+    original and the trainable copy saved with the adapter, and calls the trainable one."""
+    hits = [mod for n, mod in model.named_modules() if n.endswith('md_head')]
+    return hits[0] if hits else None
+
+
+def logits_of(model, batch):
+    """Class logits (fp32) of a tokenized batch, through the multi-depth head when the model has one."""
+    head = md_head(model)
+    with torch.autocast('cuda', dtype=torch.bfloat16):
+        out = model(**batch, output_hidden_states=head is not None)
+    return out.logits.float() if head is None else head(out.hidden_states, batch['attention_mask'])
+
+
+def build(base, labels, r, device, keep=0, init=None, nf4=False, depths=None):
+    """depths: attach a MultiDepthHead on these hidden-state depths (trained and saved with the adapter as `md_head`;
+    the model's own `score` head is then unused and stays at its initial values).
+    keep > 0: only the first `keep` decoder layers are kept (dropped before the model goes to the GPU).
     init: a saved adapter folder to continue from (its LoRA and score head) instead of a fresh LoRA.
     nf4: the frozen base linear layers are loaded in 4-bit NF4 (QLoRA, bitsandbytes, bf16 compute); the score head,
     embeddings and norms stay bf16, the LoRA and score head train in fp32 as usual."""
@@ -58,11 +97,20 @@ def build(base, labels, r, device, keep=0, init=None, nf4=False):
     model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={'use_reentrant': False})
     linear = {n.split('.')[-1] for n, mod in model.named_modules() if isinstance(mod, torch.nn.Linear)}
     targets = [t for t in ('q_proj', 'k_proj', 'v_proj', 'o_proj', 'gate_proj', 'up_proj', 'gate_up_proj', 'down_proj') if t in linear]
+    if depths:
+        n_layers = len(model.base_model.layers)
+        assert all(0 < d <= n_layers for d in depths) and list(depths) == sorted(set(depths)), f'depths {depths} vs {n_layers} layers'
+        model.md_head = MultiDepthHead(model.config.hidden_size, depths, len(labels))
     cfg = LoraConfig(r=r, lora_alpha=2 * r, lora_dropout=0.05, task_type='SEQ_CLS',
                      target_modules=targets,
-                     modules_to_save=['score'])
+                     modules_to_save=['score'] + (['md_head'] if depths else []))
     model = PeftModel.from_pretrained(model, init, is_trainable=True) if init else get_peft_model(model, cfg)
     if init: check_loaded(model, init)
+    if depths:
+        head = md_head(model); assert head is not None, 'multi-depth head missing'
+        live = [p for n, p in head.named_parameters() if 'modules_to_save' in n]
+        assert len(live) == 2 * len(depths) + 2 and all(p.requires_grad for p in live), 'multi-depth head: trainable copy missing or frozen'
+        assert any('md_head' in k for k in get_peft_model_state_dict(model)), 'multi-depth head would not be saved with the adapter'
     for p in model.parameters():  # frozen base stays bf16; trainable LoRA + head in fp32 for AdamW
         if p.requires_grad: p.data = p.data.float()
     if nf4:  # already on the GPU (device_map); check the base really is 4-bit and the head is not
@@ -92,6 +140,7 @@ def main():
     ap.add_argument('--ckpt_every', type=int, default=0, help='save a resume checkpoint every N steps (0 = never)')
     ap.add_argument('--init_adapter', default='', help='continue from this saved adapter (e.g. a second pool epoch) instead of a fresh LoRA')
     ap.add_argument('--nf4', action='store_true', help='load the frozen base in 4-bit NF4 (QLoRA) to fit bigger models on 24 GB')
+    ap.add_argument('--depths', default='', help='comma-separated hidden-state depths for the multi-depth head, e.g. 2,4,6,8,12,16,20,24 (default: last-token head)')
     ap.add_argument('--resume', action='store_true', help='continue from models/<name>-resume.pt if it exists')
     a = ap.parse_args()
 
@@ -104,7 +153,9 @@ def main():
     y_pool, y_val = pool.model.map(l2i).values, train.model.map(l2i).values
     w = sample_weights(pool, y_pool, len(labels), a.clip); held = split_prompts(train.prompt_id.values)
 
-    tok, model = build(a.base, labels, a.r, 'cuda', a.keep_layers, a.init_adapter or None, a.nf4)
+    depths = [int(d) for d in a.depths.split(',')] if a.depths else None
+    tok, model = build(a.base, labels, a.r, 'cuda', a.keep_layers, a.init_adapter or None, a.nf4, depths)
+    if depths: print(f'multi-depth head on depths {depths}: {sum(p.numel() for p in md_head(model).parameters() if p.requires_grad) / 1e6:.2f}M trainable parameters', flush=True)
     n_train = sum(p.numel() for p in model.parameters() if p.requires_grad)
     enc = lambda s: tok(list(s), truncation=True, max_length=a.maxlen)['input_ids']
     ids_pool, ids_val = enc(pool.text), enc(train.text)
@@ -117,9 +168,8 @@ def main():
     pad = lambda ids_all, idx: tok.pad({'input_ids': [ids_all[i] for i in idx]}, return_tensors='pt').to('cuda')
 
     def step(idx):
-        with torch.autocast('cuda', dtype=torch.bfloat16):
-            lg = model(**pad(ids_pool, idx)).logits
-        loss = (F.cross_entropy(lg.float(), torch.tensor(y_pool[idx], device='cuda'), reduction='none')
+        lg = logits_of(model, pad(ids_pool, idx))
+        loss = (F.cross_entropy(lg, torch.tensor(y_pool[idx], device='cuda'), reduction='none')
                 * torch.tensor(w[idx], device='cuda', dtype=torch.float32)).mean()
         if not torch.isfinite(loss): raise RuntimeError('non-finite loss')
         loss.backward(); torch.nn.utils.clip_grad_norm_([p for p in model.parameters() if p.requires_grad], 1.0)
@@ -131,8 +181,7 @@ def main():
         model.eval(); out = np.zeros((len(train), len(labels)), np.float32); order = np.argsort(len_val)
         for s in range(0, len(order), 64):
             idx = order[s:s + 64]
-            with torch.autocast('cuda', dtype=torch.bfloat16):
-                out[idx] = model(**pad(ids_val, idx)).logits.float().softmax(-1).cpu().numpy()
+            out[idx] = logits_of(model, pad(ids_val, idx)).softmax(-1).cpu().numpy()
         model.train(); return out
 
     # Memory probe: the longest batch first, so an OOM shows up in seconds rather than mid-run.
@@ -175,6 +224,7 @@ def main():
                 saved = r['select'] > best
                 if saved:
                     best = r['select']; model.save_pretrained(out_dir); tok.save_pretrained(out_dir); np.save(f'val_{name}.npy', P)
+                    if depths: json.dump(dict(depths=depths, pooling='mean over real tokens without position 0, LayerNorm per depth, concat, linear'), open(f'{out_dir}/md_head.json', 'w'))
                 print(json.dumps(r) + (' *' if saved else ''), flush=True); log.write(json.dumps(r) + '\n'); log.flush(); os.fsync(log.fileno())
                 run_loss = []
             if a.ckpt_every and n % a.ckpt_every == 0 and n < steps:
