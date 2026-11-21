@@ -33,5 +33,5 @@ cat > $OUT/dataset-metadata.json <<'JSON'
 }
 JSON
 echo "== upload: start $(date '+%F %T')"
-.venv/bin/kaggle datasets create -p $OUT
+.venv/bin/kaggle datasets create -p $OUT --dir-mode zip
 echo "== upload done $(date '+%F %T')"
