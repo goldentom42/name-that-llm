@@ -3,11 +3,13 @@
 Rules: choose on local 5-fold CV (GroupKFold by prompt_id, same splits everywhere, `logs/cv_scores.csv`), never on
 data a model has seen, never on the public LB. Each new member must bring its OOF predictions for the blend.
 
-## Where we stand (2026-11-13)
+## Where we stand (2026-11-21)
 
 | Model | 5-fold CV | Public LB |
 |---|---|---|
+| 8B epoch-2 no-pool mix + GLM L20 mix + n-gram SVM, full-train fits, hill-climbing weights 0.219 / 0.223 / 0.558 (`src/latest_predict_8b_nopool_glm_svm.py`) | **65.54%** (stacked OOF) | to submit |
 | 8B mix + GLM L20 mix + n-gram SVM, full-train fits, log-prob weights 1 / 0.8 / 2.6 | 64.42% (nested) | **0.613** |
+| Qwen3-8B, mixing from the 2nd-epoch adapter without pool rows, 5-fold | **62.50%** | |
 | Qwen3-8B, mixing, 5-fold average | **61.09%** | **0.593** |
 | Qwen3-8B, mixing, full-train fit | | 0.591 |
 | Qwen3-4B, mixing, 5-fold average | 60.35% | 0.578 |
@@ -31,7 +33,44 @@ SVM folds: .474 .513 .539 .524 .547. 4B + 8B + SVM, nested weights: **64.05%** (
    for a Kaggle fold average (needs a fold-average 8B script: folds run one after another on the model split over 2 T4s).
    Fold adapters in models/Qwen3-8B-Base-lora-mix-5fold-fold{0..4}, OOF in oof_mix_Qwen3-8B-Base-5fold_full.npy.
 
-## Next, cheapest first (ideas from the public 0.678 notebook, mathleteutd/0-678-embedding-expert-lora-pool)
+## Plan (2026-11-21), in this order
+
+From our own history and from reading the public 0.702 stack (alexchilton/name-that-llm-0-702-all-public-what-failed,
+in `ext_kernels/alexchilton-0702/`; read for ideas, not forked). Each step is judged on 5-fold CV and starts only on
+the user's go.
+
+1. **Multi-depth readout on truncated backbones.** Every strong reader in the 0.702 stack reads hidden states at 8
+   depths (layers 2, 4, 6, 8, 12, 16, 20, 24) of a truncated model (Qwen3-8B 24 layers, Qwen3-14B 27 layers,
+   Llama-3.1-8B 24 layers) instead of the last token of the last layer. Truncation also lets a 14B fit the T4s
+   without 4-bit and cuts training time. First test: the 8B at 24 layers with the multi-depth head on the 50k-row
+   pilot, against the 8B pilot (52.20%).
+2. **Centring inside test-time prompt clusters.** The stack embeds the test texts, clusters them into pseudo-prompts
+   (similarity 0.70, at most 18 per cluster) and adds centred heads for rows in clusters of 2 or more. Their board
+   results: plain heads 0.560, clusters + centred heads 0.567, "twin" rule (plain + 1.5 x centred) 0.588; Hungarian
+   assignment lost every time (-0.009 to -0.017, as we found). **Score it on 2 passages per prompt**, not 18: their
+   blend had 68.65% nested CV with full groups and 0.56 on the board; a forum comment (GoPain, discussion 753177)
+   reports that 2-per-prompt OOF tracks the board (correlation 0.91 vs 0.13).
+3. **Llama-3.1-8B as a third family** (24 layers, same recipe as GLM). The base is a public Kaggle model
+   (alexchilton/llama-3-1-8b-base); gated on HF for the local download.
+4. **GLM second pool epoch, then mixing without pool rows**: the recipe that took the 8B from 61.09% to 62.50%.
+   About a night on the 3090.
+5. **Pseudo-labelling the test set inside the notebook** (~4,000 in-domain rows vs 2,699 in train.csv; the run leaves
+   most of the 9 h unused). Start with the SVM (CPU, minutes; it lost 7.5 points from CV to board and carries 0.56 of
+   the blend): per fold, pseudo-label the held-out fold with the blend, refit, score. If it holds, a short 8B mixing
+   pass on the T4s (estimated 3-4 h, not measured).
+6. **Real GLM-5.3 likelihood** for our two worst classes (glm-5.3 recall 0.28, glm-5.3-flash 0.35). GLM-5.3 and
+   GLM-5.3-Flash have open weights; the stack runs them 3-bit quantised (IQ3_XXS GGUF segments, llama.cpp runner
+   `ntl-segrun`) on the 15% of test texts with the most GLM probability and feeds likelihood features (mean log-prob,
+   entropy, Fast-DetectGPT curvature, token ranks) to a small classifier; that lineage moved from 0.684 to about 0.69.
+   Heaviest to build: the runner plus GLM-5.3 run locally over the training texts.
+
+Not doing: the 14B in 4-bit, more Qwen variants (4B and Embedding-8B add nothing once GLM is in; in the 0.702 stack
+extra LoRA members moved the board by at most 0.004), hard-class specialists, and the stack's typography rules (spaced
+em dash only from claude-opus-4-6 / claude-opus-5 / GLM, curly apostrophe never from Claude or GLM, em dash never
+from Gemini): they hold in train.csv but change 1 of 2,699 rows of our blend OOF (65.91% -> 65.87%), our models
+already learned them. Identical code spread over 0.012 on the board in their resubmissions (0.682 to 0.694).
+
+## Earlier list (2026-11-13 to 11-19; kept for the details, order replaced by the plan above)
 
 1. **GLM-4-9B, first 20 layers: finish it.** Pool runs at peak lr 1e-4 and 5e-5 both 59.02% on train.csv (both dip at
    eval 5, same batches; block 5 composition ordinary except a little more gemini-3.7-flash weight). 5-fold mixing from
@@ -74,6 +113,13 @@ SVM folds: .474 .513 .539 .524 .547. 4B + 8B + SVM, nested weights: **64.05%** (
   epoch-2 pool **65.24%** (weights 0.20 / 0.20 / 0.60), epoch-1 mix 64.65%, epoch-2 mix 64.79%; the ranking changes with
   the method (grid and an earlier climber put the epoch-2 mix first), gaps 0.1-0.6 within fold std ~1.6. All 14 models
   together: 65.31%, no better.
+- **Qwen3-8B epoch-2 mixing without pool rows** (`scripts/run_qwen3_8b_ep2_nopool_folds.sh`, `--pool_rows 0`): **62.50%**
+  (folds .624 .613 .628 .652 .608; halfway checkpoint 62.69%) vs 61.31% with 20k pool rows: best single model.
+  Hill-climbing blend with GLM mix + SVM: stacked OOF **65.54%** (folds .657 .624 .685 .667 .643), mean weights
+  0.219 / 0.223 / 0.558. Full-train fit (`scripts/run_qwen3_8b_ep2_nopool_final.sh`, 32 min, last-500 loss 0.344)
+  uploaded 2026-11-20 as the private dataset "NTL Qwen3-8B ep2 nopool final LoRA"
+  (ogrellier/ntl-qwen3-8b-ep2-nopool-final). Kaggle script `src/latest_predict_8b_nopool_glm_svm.py` (input check
+  requires the 212,623-row pool, Version 15): to submit.
 
 ## Later
 
