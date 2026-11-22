@@ -1,0 +1,6 @@
+end-to-end run of src/latest_predict_8b_glm_svm_center.py, fold-0 adapters, 540 fold-0 rows + 3,700 pool rows as the test set
+8B: script fp16 probabilities vs the OOF saved at training: same argmax 0.9944, mean abs difference 0.00089, balanced accuracy 0.6204 (OOF 0.6241)
+GLM: script fp16 probabilities vs the OOF saved at training: same argmax 0.9889, mean abs difference 0.00089, balanced accuracy 0.5741 (OOF 0.5833)
+fold-0 rows paired 0.472, with a passage of their own prompt 0.470; head alone on its paired fold-0 rows 0.4039
+8B + GLM (the run, no SVM): 0.6444 -> with the head 0.6648
+8B + GLM + SVM OOF: 0.6556 -> with the head 0.6630

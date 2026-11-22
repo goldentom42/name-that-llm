@@ -1,0 +1,73 @@
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:  96%|█████████▌| 383/398 [00:00<00:00, 3816.97it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 3850.29it/s]
+[transformers] [1mQwen3ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen3-8B-Base
+Key            | Status     | 
+---------------+------------+-
+lm_head.weight | UNEXPECTED | 
+score.weight   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+adapter models/Qwen3-8B-Base-lora-full-ep2 loaded: 505 tensors match the file (worst relative difference 0.0026)
+Qwen3-8B-Base-lora-full-ep2: 3700 distractor rows in 153 s -> models/center_probe/Qwen3-8B-Base-lora-full-ep2-distr.npz
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:  91%|█████████ | 361/398 [00:00<00:00, 3607.30it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 3583.08it/s]
+[transformers] [1mQwen3ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen3-8B-Base
+Key            | Status     | 
+---------------+------------+-
+lm_head.weight | UNEXPECTED | 
+score.weight   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+adapter models/Qwen3-8B-Base-lora-mix-ep2-nopool-fold0 loaded: 505 tensors match the file (worst relative difference 0.0026)
+Qwen3-8B-Base-lora-mix-ep2-nopool-fold0: 3700 distractor rows in 155 s -> models/center_probe/Qwen3-8B-Base-lora-mix-ep2-nopool-fold0-distr.npz
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:  90%|████████▉ | 358/398 [00:00<00:00, 3554.20it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 3563.66it/s]
+[transformers] [1mQwen3ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen3-8B-Base
+Key            | Status     | 
+---------------+------------+-
+lm_head.weight | UNEXPECTED | 
+score.weight   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+adapter models/Qwen3-8B-Base-lora-mix-ep2-nopool-fold1 loaded: 505 tensors match the file (worst relative difference 0.0025)
+Qwen3-8B-Base-lora-mix-ep2-nopool-fold1: 3700 distractor rows in 155 s -> models/center_probe/Qwen3-8B-Base-lora-mix-ep2-nopool-fold1-distr.npz
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:  78%|███████▊  | 309/398 [00:00<00:00, 3082.21it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 3018.42it/s]
+[transformers] [1mQwen3ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen3-8B-Base
+Key            | Status     | 
+---------------+------------+-
+lm_head.weight | UNEXPECTED | 
+score.weight   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+adapter models/Qwen3-8B-Base-lora-mix-ep2-nopool-fold2 loaded: 505 tensors match the file (worst relative difference 0.0026)
+Qwen3-8B-Base-lora-mix-ep2-nopool-fold2: 3700 distractor rows in 155 s -> models/center_probe/Qwen3-8B-Base-lora-mix-ep2-nopool-fold2-distr.npz
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:  84%|████████▍ | 336/398 [00:00<00:00, 3332.18it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 3281.19it/s]
+[transformers] [1mQwen3ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen3-8B-Base
+Key            | Status     | 
+---------------+------------+-
+lm_head.weight | UNEXPECTED | 
+score.weight   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+adapter models/Qwen3-8B-Base-lora-mix-ep2-nopool-fold3 loaded: 505 tensors match the file (worst relative difference 0.0025)
+Qwen3-8B-Base-lora-mix-ep2-nopool-fold3: 3700 distractor rows in 155 s -> models/center_probe/Qwen3-8B-Base-lora-mix-ep2-nopool-fold3-distr.npz
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:  89%|████████▉ | 356/398 [00:00<00:00, 3542.52it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 3503.19it/s]
+[transformers] [1mQwen3ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen3-8B-Base
+Key            | Status     | 
+---------------+------------+-
+lm_head.weight | UNEXPECTED | 
+score.weight   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+adapter models/Qwen3-8B-Base-lora-mix-ep2-nopool-fold4 loaded: 505 tensors match the file (worst relative difference 0.0026)
+Qwen3-8B-Base-lora-mix-ep2-nopool-fold4: 3700 distractor rows in 155 s -> models/center_probe/Qwen3-8B-Base-lora-mix-ep2-nopool-fold4-distr.npz

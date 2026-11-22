@@ -66,6 +66,85 @@ the user's go.
    **Set aside 2026-11-21**: we tried centred features early on (`src/center_sim.py`, Qwen2.5-1.5B features centred
    within the true prompts, all 18 passages) and it brought nothing (user's recollection; no log kept), so the
    weaker few-passages-per-prompt case is not worth testing.
+   **Probe 2026-11-22, positive** (`src/center_probe_extract.py`, `src/center_probe.py`, `logs/center_probe.out`;
+   12 min of GPU for the features, 1 min for the heads). Features of the existing 8B no-pool fold adapters (mean
+   pooling at depths 8/16/24/30/36 + last token, 24,576 values), L2 logistic regression fitted on 4 prompt folds, its
+   log-probabilities added to a base with a weight; L2 and weight chosen on the 4 other folds. Features taken from
+   the adapter that did not train on the row ("heldout"):
+   | head input | 8B alone 62.50% | 3-member blend 65.53% (.657 .624 .685 .667 .643) |
+   |---|---|---|
+   | raw features (control) | 62.87% (+0.37) | 65.38% (-0.15) |
+   | centred in true pairs (2 per prompt) | 65.10% (+2.61) | **67.35% (+1.82)** (.672 .656 .702 .673 .663) |
+   | centred in the full prompt (17-18) | 67.54% (+5.04) | 70.17% (+4.63) (.702 .681 .730 .694 .701) |
+   With each fold's own adapter for its training rows the figures are the same within 0.25 (pairs: 64.96% / 67.58%).
+   Limits: the pairs are the true prompt-mates (the notebook must find them by clustering, and test rows without a
+   partner get nothing); for the 8B alone the chosen weight and L2 sit at the edge of the grid (2.5, 1e-4), so the
+   grid is too narrow there.
+   **Clustering test 2026-11-22: most of the gain survives** (`src/center_probe_cluster.py`,
+   `logs/center_probe_cluster.out`, 92 s after 16 min of feature extraction for the distractors). Simulated test sets
+   of ~4,000 passages, 2 per prompt: ~300 train.csv rows + 3,700 pool passages (1,850 prompt groups x 2), 9 sets
+   covering train.csv once, 2 random splits. Pairs = mutual nearest neighbours; the head is applied with the partner
+   found, right or wrong. Blend, nested, base 65.53%:
+   | pairing | right | wrong | unpaired | blend |
+   |---|---|---|---|---|
+   | true partner | 100% | 0 | 0 | 67.28% (+1.74) (.668 .650 .696 .681 .669) |
+   | TF-IDF (words + word pairs), no threshold | 81.8% | 2.0% | 16.2% | **66.89% (+1.36)** (.667 .646 .693 .679 .660) |
+   | 8B features, depth 16, no threshold | 76.8% | 3.8% | 19.5% | 66.92% (+1.39) (.675 .650 .691 .676 .655) |
+   | 8B features, depth 8 | 54.2% | 5.3% | 40.5% | 66.57% (+1.04) |
+   | 8B features, depth 24 | 43.2% | 10.2% | 46.6% | 65.53% (+0.00) |
+   A similarity threshold only removes right pairs here (TF-IDF at 0.2: 47.5% right, +0.52). Limits: every simulated
+   passage but one has a partner in its set, so the cost of pairing passages that have none is not measured (if the
+   test set has many, a threshold will be needed); the distractor prompts come from the pool, test prompts may be
+   closer to one another.
+   **Singleton test 2026-11-22: the gain shrinks with the share of passages that have a prompt-mate, and never turns
+   negative with TF-IDF pairing** (same script, scenarios added, `logs/center_probe_cluster_singletons.out`, 193 s).
+   Blend, nested, base 65.53%; split-to-split noise about 0.2:
+   | test set | true partner | TF-IDF, no threshold | TF-IDF, sim >= 0.1 | TF-IDF, margin 0.02 | lone rows wrongly paired (none / margin) |
+   |---|---|---|---|---|---|
+   | 2 per prompt | 67.11% (+1.58) | 66.92% (+1.39) | 66.79% (+1.26) | 66.72% (+1.19) | - |
+   | half of the passages alone | 66.25% (+0.72) | 65.92% (+0.39) | 65.99% (+0.46) | 66.05% (+0.52) | 22% / 10% |
+   | 80% alone | 65.96% (+0.43) | 65.76% (+0.22) | 65.76% (+0.22) | 66.20% (+0.67) | 33% / 16% |
+   | 3 per prompt, paired two by two | 66.70% (+1.17) | 66.35% (+0.82) | 66.35% (+0.82) | 66.00% (+0.47) | - |
+   (margin = each row's similarity to its partner exceeds the one to its second neighbour by 0.02.) With 3 per prompt
+   the pair head on 8B depth-16 similarity gives 66.78% (+1.24). What we do not know is the share of test passages
+   with a prompt-mate: it decides whether this is worth +1.4 or +0.3.
+   **Pairwise head on the same features 2026-11-22: no gain over the linear head** (`src/center_probe_pairhead.py`,
+   `logs/center_probe_pairhead.out`, 94 s). Blend, nested, base 65.53%, 2 per prompt, TF-IDF pairs: linear head on
+   the difference 66.92%; the same on 256 PCA components 67.16%; MLP on the difference 67.15%; MLP on both passages
+   and their difference 65.29% (the best alone on paired rows, 58.5% vs 55.5%, but it repeats what the blend already
+   has). Half of the passages alone: 65.92% / 66.11% / 65.83% / 65.74%. All within the 0.2 split-to-split noise
+   except the two-passage MLP, which is worse. More from pairs would need a reader that sees both texts
+   (cross-encoder: 50k-pair pilot ~3-3.5 h on the 24-layer 8B, full run 2-3 days; not started).
+   **Pairwise reader pilot on Qwen2.5-1.5B 2026-11-22: +1.2 over the single-passage pilot, not the several-fold
+   gain that would justify days on the 8B** (`src/train_qwen_pair.py`, `scripts/run_qwen15_pair_pilot.sh`,
+   `logs/qwen15_pair_pilot.out`, `logs/Qwen2.5-1.5B-lora-pair-pilot.jsonl`; 65 min, 14.0 rows/s, same 50,000 pool
+   rows and settings as the single pilot, input = partner passage of the prompt group + separator + target, 90.2% of
+   rows with a partner). Balanced accuracy on train.csv: with a true partner of the prompt **49.08%** (.476 .476 .502
+   .494 .506); the same model on rows alone 43.14% (.437 .411 .435 .433 .440); single-passage pilot 47.87% (.489
+   .456 .474 .483 .492). Equal log blend of the single pilot and the pair mode 50.16%. For scale, the linear centred
+   head adds 2.6 to the 8B alone with true pairs, at no training cost. Not tested: longer training (both pilots are
+   far from converged), a 50/50 mix of paired and lone rows.
+   **Label spreading among test passages 2026-11-22: no gain** (`src/label_spread_probe.py`,
+   `logs/label_spread_probe.out`, 25 s, CPU; the idea behind a "same LLM or not" model: use the test set's own
+   structure). Predicted probabilities spread over a k-nearest-neighbour graph of the 8B features (same-prompt
+   neighbours excluded), configuration chosen on the 4 other folds. Each held-out fold on its own: 8B alone 62.50% ->
+   62.28%, blend 65.53% -> 65.90% (.656 .630 .689 .669 .653); all 2,699 passages at once: 8B 62.50% -> 61.72%, blend
+   65.53% -> 65.68%. The more it spreads the worse it gets (alpha 0.8: -1 to -3 points). Reason: only 37-48% of a
+   passage's 10 nearest neighbours have its label, against 62-66% for its own prediction. A trained same-LLM model
+   is not worth a pilot on this evidence.
+   **End-to-end local run 2026-11-22: the script works** (`logs/center_e2e_fold0.out`,
+   `logs/center_e2e_fold0_score.out`; fold-0 adapters, test set = 540 fold-0 rows + 3,700 pool rows, SVM skipped,
+   5.8 min, fp16, no row redone in bf16). The 8B and GLM probabilities match their OOF (same argmax 99.4% / 98.9%);
+   pairing and head give the same figures as on the saved bf16 features (47.2% of fold-0 rows paired, 18 per prompt
+   here). Fold 0: 8B + GLM .644 -> .665 with the head; with the SVM OOF added .656 -> .663. Not tested locally: the
+   memory of the hidden-state pass on two T4s. Next: the Kaggle run.
+   **Kaggle script written 2026-11-22**: `src/latest_predict_8b_glm_svm_center.py` = the
+   0.613 script + the head (same inputs, no new dataset; the 8B pass also covers train.csv for the head's features;
+   TF-IDF mutual nearest neighbours without threshold, L2 1e-4, weight 0.5; `NTL_CENTER=0` turns it off; the log
+   prints the share of test texts paired). Its `find_pairs` and `centred_head` were run on the saved fold-0 features
+   (`logs/center_script_functions_fold0.out`: fold-0 blend .656 -> .665). Not tested: the hidden-state pooling inside
+   the fp16 forward pass (`pooled`, `fill`) and its memory on the T4s. To do: a local end-to-end run with the fold-0
+   adapters (about 10 min of GPU), then the Kaggle run.
 3. **Llama-3.1-8B as a third family** (24 layers, same recipe as GLM). The base is a public Kaggle model
    (alexchilton/llama-3-1-8b-base); gated on HF for the local download.
 4. **GLM second pool epoch, then mixing without pool rows**: the recipe that took the 8B from 61.09% to 62.50%.

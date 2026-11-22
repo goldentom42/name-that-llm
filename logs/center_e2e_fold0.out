@@ -1,0 +1,37 @@
+data=/tmp/claude-1000/-home-goldentom-py-repos-name-that-llm/cab0046a-5dbb-4bdf-b97f-322bbabb4770/scratchpad/e2e/data gpus=1 batch=16 out=/tmp/claude-1000/-home-goldentom-py-repos-name-that-llm/cab0046a-5dbb-4bdf-b97f-322bbabb4770/scratchpad/e2e/submission.parquet weights={'qwen8b': 0.219, 'glm': 0.223, 'svm': 0.558} centred head: a=0.5 l2=0.0001
+inputs:
+  qwen8b: base /home/goldentom/.cache/huggingface/hub/models--Qwen--Qwen3-8B-Base/snapshots/49e3418fbbbca6ecbdf9608b4d22e5a407081db4, adapter /tmp/claude-1000/-home-goldentom-py-repos-name-that-llm/cab0046a-5dbb-4bdf-b97f-322bbabb4770/scratchpad/e2e/tf/Qwen3-8B-Base-lora-mix-ep2-nopool-final
+  glm: base upload/ntl-glm4-9b-l20-base, adapter /tmp/claude-1000/-home-goldentom-py-repos-name-that-llm/cab0046a-5dbb-4bdf-b97f-322bbabb4770/scratchpad/e2e/tf/glm-4-9b-hf-L20-lora-mix-lr5e-5-final
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:   0%|          | 1/398 [00:00<04:44,  1.40it/s]Loading weights:  17%|█▋        | 69/398 [00:00<00:02, 110.42it/s]Loading weights:  26%|██▌       | 103/398 [00:01<00:02, 110.29it/s]Loading weights:  32%|███▏      | 127/398 [00:01<00:02, 123.27it/s]Loading weights:  37%|███▋      | 148/398 [00:01<00:02, 122.15it/s]Loading weights:  42%|████▏     | 168/398 [00:01<00:01, 125.90it/s]Loading weights:  46%|████▋     | 185/398 [00:01<00:01, 131.61it/s]Loading weights:  51%|█████     | 201/398 [00:01<00:01, 124.77it/s]Loading weights:  54%|█████▍    | 216/398 [00:01<00:01, 124.92it/s]Loading weights:  59%|█████▉    | 234/398 [00:02<00:01, 129.33it/s]Loading weights:  62%|██████▏   | 248/398 [00:02<00:01, 125.91it/s]Loading weights:  67%|██████▋   | 267/398 [00:02<00:01, 121.05it/s]Loading weights:  70%|███████   | 280/398 [00:02<00:00, 122.20it/s]Loading weights:  75%|███████▌  | 300/398 [00:02<00:00, 134.16it/s]Loading weights:  79%|███████▉  | 314/398 [00:02<00:00, 131.46it/s]Loading weights:  84%|████████▎ | 333/398 [00:02<00:00, 125.15it/s]Loading weights:  87%|████████▋ | 346/398 [00:03<00:00, 125.27it/s]Loading weights:  91%|█████████ | 363/398 [00:03<00:00, 130.04it/s]Loading weights:  95%|█████████▍| 377/398 [00:03<00:00, 122.67it/s]Loading weights:  99%|█████████▉| 396/398 [00:03<00:00, 139.25it/s]Loading weights: 100%|██████████| 398/398 [00:03<00:00, 118.29it/s]
+[transformers] [1mQwen3ForSequenceClassification LOAD REPORT[0m from: /home/goldentom/.cache/huggingface/hub/models--Qwen--Qwen3-8B-Base/snapshots/49e3418fbbbca6ecbdf9608b4d22e5a407081db4
+Key            | Status     | 
+---------------+------------+-
+lm_head.weight | UNEXPECTED | 
+score.weight   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+qwen8b: /home/goldentom/.cache/huggingface/hub/models--Qwen--Qwen3-8B-Base/snapshots/49e3418fbbbca6ecbdf9608b4d22e5a407081db4 + /tmp/claude-1000/-home-goldentom-py-repos-name-that-llm/cab0046a-5dbb-4bdf-b97f-322bbabb4770/scratchpad/e2e/tf/Qwen3-8B-Base-lora-mix-ep2-nopool-final loaded in 0.1 min
+qwen8b: 6399 texts, 4.2 min, 0 rows redone in bf16
+qwen8b: accuracy on train.csv (seen in training) 0.956
+Loading weights:   0%|          | 0/223 [00:00<?, ?it/s]Loading weights:   0%|          | 1/223 [00:03<12:19,  3.33s/it]Loading weights:  41%|████▏     | 92/223 [00:03<00:03, 35.90it/s]Loading weights:  52%|█████▏    | 116/223 [00:04<00:03, 34.83it/s]Loading weights:  59%|█████▊    | 131/223 [00:04<00:02, 38.87it/s]Loading weights:  64%|██████▍   | 143/223 [00:04<00:02, 37.42it/s]Loading weights:  68%|██████▊   | 152/223 [00:05<00:01, 37.00it/s]Loading weights:  71%|███████▏  | 159/223 [00:05<00:01, 34.48it/s]Loading weights:  76%|███████▌  | 169/223 [00:05<00:01, 34.34it/s]Loading weights:  81%|████████  | 180/223 [00:05<00:01, 35.77it/s]Loading weights:  86%|████████▌ | 191/223 [00:06<00:00, 38.82it/s]Loading weights:  91%|█████████ | 202/223 [00:06<00:00, 35.40it/s]Loading weights: 100%|██████████| 223/223 [00:06<00:00, 33.60it/s]
+glm: upload/ntl-glm4-9b-l20-base + /tmp/claude-1000/-home-goldentom-py-repos-name-that-llm/cab0046a-5dbb-4bdf-b97f-322bbabb4770/scratchpad/e2e/tf/glm-4-9b-hf-L20-lora-mix-lr5e-5-final loaded in 0.1 min
+glm: 4240 texts, 1.6 min, 0 rows redone in bf16
+pairs: 0.808 of 4240 test texts paired; similarity quantiles 10/25/50/75/90%: pairs 0.19 0.25 0.33 0.43 0.52, unpaired texts to their nearest 0.14 0.19 0.25 0.32 0.39; pairs kept at similarity >= 0.1 / 0.15 / 0.2: 0.808 / 0.777 / 0.717; with a 0.02 margin over the second neighbour on both sides: 0.731
+centred head: fitted on 8636 centred train rows (24576 features, accuracy on them 0.961), applied to 3426 paired test rows, 2 s
+centred head: changes the prediction of 0.103 of test rows (0.127 of the paired ones); alone it agrees with the plain blend on 0.488 of the paired rows
+qwen8b: agrees with the blend on 0.838 of test rows
+glm: agrees with the blend on 0.756 of test rows
+done in 5.8 min; predictions per class [297, 261, 274, 179, 295, 342, 469, 162, 465, 164, 199, 198, 226, 180, 167, 139, 105, 118]
+          id            model
+ntlop_035170    claude-opus-5
+87906f663688  claude-sonnet-5
+29a16c36badc  claude-opus-4-8
+ntlop_112346   claude-fable-5
+ntlop_140537          gpt-5.5
+ntlop_279737     gpt-5.6-luna
+ntlop_010694    claude-opus-5
+ntlop_121254          glm-5.3
+21ef429c2448 gemini-3.8-flash
+fcadf900e6c2 gemini-3.7-flash

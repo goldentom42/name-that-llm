@@ -1,0 +1,79 @@
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:  94%|█████████▍| 374/398 [00:00<00:00, 3733.01it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 3713.39it/s]
+[transformers] [1mQwen3ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen3-8B-Base
+Key            | Status     | 
+---------------+------------+-
+lm_head.weight | UNEXPECTED | 
+score.weight   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+adapter models/Qwen3-8B-Base-lora-full-ep2 loaded: 505 tensors match the file (worst relative difference 0.0026)
+Qwen3-8B-Base-lora-full-ep2: 2699 rows vs saved predictions: same argmax on 0.9893, mean abs prob difference 0.00074, accuracy 0.6150
+Qwen3-8B-Base-lora-full-ep2: 2699 rows in 120 s, peak 19.4 GiB -> models/center_probe/Qwen3-8B-Base-lora-full-ep2.npz
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:  88%|████████▊ | 350/398 [00:00<00:00, 3479.08it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 3412.59it/s]
+[transformers] [1mQwen3ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen3-8B-Base
+Key            | Status     | 
+---------------+------------+-
+lm_head.weight | UNEXPECTED | 
+score.weight   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+adapter models/Qwen3-8B-Base-lora-mix-ep2-nopool-fold0 loaded: 505 tensors match the file (worst relative difference 0.0026)
+Qwen3-8B-Base-lora-mix-ep2-nopool-fold0: 540 rows vs saved predictions: same argmax on 0.9833, mean abs prob difference 0.00103, accuracy 0.6167
+Qwen3-8B-Base-lora-mix-ep2-nopool-fold0: 2699 rows in 121 s, peak 19.4 GiB -> models/center_probe/Qwen3-8B-Base-lora-mix-ep2-nopool-fold0.npz
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:  85%|████████▍ | 338/398 [00:00<00:00, 3379.43it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 3294.69it/s]
+[transformers] [1mQwen3ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen3-8B-Base
+Key            | Status     | 
+---------------+------------+-
+lm_head.weight | UNEXPECTED | 
+score.weight   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+adapter models/Qwen3-8B-Base-lora-mix-ep2-nopool-fold1 loaded: 505 tensors match the file (worst relative difference 0.0025)
+Qwen3-8B-Base-lora-mix-ep2-nopool-fold1: 540 rows vs saved predictions: same argmax on 0.9907, mean abs prob difference 0.00102, accuracy 0.6167
+Qwen3-8B-Base-lora-mix-ep2-nopool-fold1: 2699 rows in 121 s, peak 19.4 GiB -> models/center_probe/Qwen3-8B-Base-lora-mix-ep2-nopool-fold1.npz
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:  88%|████████▊ | 351/398 [00:00<00:00, 3506.69it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 3470.57it/s]
+[transformers] [1mQwen3ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen3-8B-Base
+Key            | Status     | 
+---------------+------------+-
+lm_head.weight | UNEXPECTED | 
+score.weight   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+adapter models/Qwen3-8B-Base-lora-mix-ep2-nopool-fold2 loaded: 505 tensors match the file (worst relative difference 0.0026)
+Qwen3-8B-Base-lora-mix-ep2-nopool-fold2: 540 rows vs saved predictions: same argmax on 0.9907, mean abs prob difference 0.00102, accuracy 0.6296
+Qwen3-8B-Base-lora-mix-ep2-nopool-fold2: 2699 rows in 121 s, peak 19.4 GiB -> models/center_probe/Qwen3-8B-Base-lora-mix-ep2-nopool-fold2.npz
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:  77%|███████▋  | 308/398 [00:00<00:00, 3076.13it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 3068.50it/s]
+[transformers] [1mQwen3ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen3-8B-Base
+Key            | Status     | 
+---------------+------------+-
+lm_head.weight | UNEXPECTED | 
+score.weight   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+adapter models/Qwen3-8B-Base-lora-mix-ep2-nopool-fold3 loaded: 505 tensors match the file (worst relative difference 0.0025)
+Qwen3-8B-Base-lora-mix-ep2-nopool-fold3: 540 rows vs saved predictions: same argmax on 0.9815, mean abs prob difference 0.00085, accuracy 0.6407
+Qwen3-8B-Base-lora-mix-ep2-nopool-fold3: 2699 rows in 122 s, peak 19.4 GiB -> models/center_probe/Qwen3-8B-Base-lora-mix-ep2-nopool-fold3.npz
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:  86%|████████▌ | 343/398 [00:00<00:00, 3417.17it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 3379.16it/s]
+[transformers] [1mQwen3ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen3-8B-Base
+Key            | Status     | 
+---------------+------------+-
+lm_head.weight | UNEXPECTED | 
+score.weight   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+adapter models/Qwen3-8B-Base-lora-mix-ep2-nopool-fold4 loaded: 505 tensors match the file (worst relative difference 0.0026)
+Qwen3-8B-Base-lora-mix-ep2-nopool-fold4: 539 rows vs saved predictions: same argmax on 0.9889, mean abs prob difference 0.00101, accuracy 0.6048
+Qwen3-8B-Base-lora-mix-ep2-nopool-fold4: 2699 rows in 121 s, peak 19.4 GiB -> models/center_probe/Qwen3-8B-Base-lora-mix-ep2-nopool-fold4.npz

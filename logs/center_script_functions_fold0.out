@@ -1,0 +1,4 @@
+functions of src/latest_predict_8b_glm_svm_center.py (find_pairs, centred_head) on saved fold-0 features, CPU
+test set: 540 fold-0 rows (18 per prompt) + 3700 pool rows; fold-0 rows paired 0.472, with a passage of their prompt 0.470
+centred head: fitted on 8636 centred train rows (24576 features, accuracy on them 0.960), applied to 3426 paired test rows, 13 s
+fold 0, balanced accuracy: blend 0.6556 -> with the centred head (a=0.5) 0.6648; 8B alone 0.6241 -> 0.6241; head alone on its paired rows 0.4039
