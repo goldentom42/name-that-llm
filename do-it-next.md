@@ -171,6 +171,49 @@ the user's go.
    entropy, Fast-DetectGPT curvature, token ranks) to a small classifier; that lineage moved from 0.684 to about 0.69.
    Heaviest to build: the runner plus GLM-5.3 run locally over the training texts.
 
+7. **More in-domain data.** The 0.70 public stacks attach text datasets beyond the open pool.
+   **Inventory 2026-11-22** (downloads in `data/ext/`, open pool Version 18 in `data/open_pool_v18/`; rows compared
+   by normalised text with our pool, Version 15, 212,623 rows, and with train.csv):
+   | dataset | rows | already in our pool | new |
+   |---|---|---|---|
+   | seyitkaangunes/ntl-extra-api-passages | 4,998 | 4,886 | 112 |
+   | abdullah1afify/ntl-generations (3 files) | 14,763 | 14,314 | 449 |
+   | dophuchung/ntl-proxy-generations | 1,029 | 963 | 66 |
+   | lucasboesen/ntl-free-proxy-generations | 7,906 | 6,779 | 1,127 |
+   | dhruvtibarewal/nlm-matched-clean, `nlm_pool_v5.parquet` | 119,899 | 97,598 | 22,301 (17,030 neither in pool Version 18 nor in prvsiyan) |
+   | prvsiyan/prvsiyans-extended-name-that-llm-dataset, `passages.csv` | 15,226 | 969 | 14,257 |
+   | open pool Version 18 | 231,036 | 212,339 | 18,697 (14,779 through the Kaggle Benchmarks proxy) |
+   The first four are in the pool already (the pool lists 62 source datasets); what is left of them is what the
+   pool's filters removed. Three sources are new:
+   - **prvsiyan, splits `train_regen` (2,700 rows: the 150 train prompts as reconstructed by the community, answered
+     once by each of the 18 LLMs) and `train_regen_w1` (1,726 rows, 135 of those prompts, direct APIs / OpenRouter,
+     all pass the author's quality filter).** `source_prompt_id` is the train.csv `prompt_id` (all 150 match), so
+     each row can be put in its prompt's fold. No pool version has them (the pool drops rows near train prompts). In
+     `train_regen` 1,200 rows went through the Kaggle proxy and 444 have markdown (77% pass the filter).
+   - **prvsiyan, splits `new` (5,400 rows, 300 prompts x 18 LLMs, 99% pass) and `new2` (4,210 rows, 300 prompts in
+     the register of the train prompts, 82% pass)**: complete 18-model prompt blocks; the pool holds 266 of them.
+   - **dhruvtibarewal `nlm_pool_v5`**: 17,030 rows found nowhere else, mostly maniceet/name-that-llm-openrouter-
+     openai-generations (7,548) and weighted towards our weak classes (gemini-3.7-flash 3,499, glm-5.3-flash 2,911,
+     glm-5.3 1,990, GPT-5.6 luna/sol/terra 4,240). Caution: the open pool removed 10,838 gemini-3.7 rows as "route
+     unverified" and 7,492 rows as "tested, no gain"; these may be the same rows (the pool's removed list has ids
+     only, so it cannot be checked by text).
+   **SVM test 2026-11-22: no gain** (`src/svm_extra_folds.py`, `scripts/run_svm_extra.sh`, `logs/svm_extra.out`; 7
+   min of preparation + 8.5 min for the 5 fits). All 47,711 extra rows added at once (regenerations 3,883 at weight
+   1, used only for folds that do not hold their prompt; prompt blocks 8,514, dhruvtibarewal 16,617, pool Version
+   18 rows 18,697 at weight 0.5; no other extra row is within cosine 0.3 of a train.csv passage). SVM alone 51.93%
+   (.474 .513 .539 .524 .547) -> **52.30%** (.493 .507 .524 .541 .550); stacked OOF of 8B no-pool + GLM + SVM
+   **65.54%** (.657 .624 .685 .667 .643) -> **65.50%** (.652 .626 .698 .663 .636). 22% more rows for the SVM and
+   nothing for the blend. Not run: the four single-source variants (script arguments `regen`, `blocks`, `dhruv`,
+   `v18`; the prepared features are in `cache/ngram_svm/*_extra.npz`), and the LLM readers, which may use the rows
+   differently from a bag of n-grams.
+   **Decided 2026-11-22 (user): use the new data when training the Llama-3.1-8B reader (step 3), planned for
+   2026-11-23.** To settle before that run: (a) the regenerations of the train prompts cannot go in the pool stage
+   (the pool adapter is shared by the 5 folds, so it would have read answers to every held-out prompt); they belong
+   in the fold-aware mixing stage, each row only in folds that do not hold its prompt; (b) the other 43,828 rows
+   (prompt blocks, dhruvtibarewal, pool Version 18) can join the pool stage, with a `match_weight` to choose since
+   only the Version 18 rows have one. No with/without comparison of the data (user): Llama is judged on what it
+   brings to the blend.
+
 Not doing: the 14B in 4-bit, more Qwen variants (4B and Embedding-8B add nothing once GLM is in; in the 0.702 stack
 extra LoRA members moved the board by at most 0.004), hard-class specialists, and the stack's typography rules (spaced
 em dash only from claude-opus-4-6 / claude-opus-5 / GLM, curly apostrophe never from Claude or GLM, em dash never
