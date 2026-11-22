@@ -7,7 +7,8 @@ data a model has seen, never on the public LB. Each new member must bring its OO
 
 | Model | 5-fold CV | Public LB |
 |---|---|---|
-| 8B epoch-2 no-pool mix + GLM L20 mix + n-gram SVM, full-train fits, hill-climbing weights 0.219 / 0.223 / 0.558 (`src/latest_predict_8b_nopool_glm_svm.py`) | **65.54%** (stacked OOF) | to submit |
+| The same + pair-centred head on the 8B features, TF-IDF pairs, weight 0.5 (`src/latest_predict_8b_glm_svm_center.py`) | 66.9% if 2 passages per prompt, 65.8% if 80% are alone (simulated test sets, nested) | **0.624** (2026-11-22) |
+| 8B epoch-2 no-pool mix + GLM L20 mix + n-gram SVM, full-train fits, hill-climbing weights 0.219 / 0.223 / 0.558 (`src/latest_predict_8b_nopool_glm_svm.py`) | **65.54%** (stacked OOF) | **0.613** |
 | 8B mix + GLM L20 mix + n-gram SVM, full-train fits, log-prob weights 1 / 0.8 / 2.6 | 64.42% (nested) | **0.613** |
 | Qwen3-8B, mixing from the 2nd-epoch adapter without pool rows, 5-fold | **62.50%** | |
 | Qwen3-8B, mixing, 5-fold average | **61.09%** | **0.593** |
@@ -137,7 +138,10 @@ the user's go.
    5.8 min, fp16, no row redone in bf16). The 8B and GLM probabilities match their OOF (same argmax 99.4% / 98.9%);
    pairing and head give the same figures as on the saved bf16 features (47.2% of fold-0 rows paired, 18 per prompt
    here). Fold 0: 8B + GLM .644 -> .665 with the head; with the SVM OOF added .656 -> .663. Not tested locally: the
-   memory of the hidden-state pass on two T4s. Next: the Kaggle run.
+   memory of the hidden-state pass on two T4s.
+   **Submitted 2026-11-22: public LB 0.624** (0.613 without the head): +0.011, just above the +/-0.009 resubmission
+   noise, in the range the simulations gave (+0.2 to +1.4 points depending on how many test passages have a
+   prompt-mate). The run fits the two T4s and the time limit.
    **Kaggle script written 2026-11-22**: `src/latest_predict_8b_glm_svm_center.py` = the
    0.613 script + the head (same inputs, no new dataset; the 8B pass also covers train.csv for the head's features;
    TF-IDF mutual nearest neighbours without threshold, L2 1e-4, weight 0.5; `NTL_CENTER=0` turns it off; the log
