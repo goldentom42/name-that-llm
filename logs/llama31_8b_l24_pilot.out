@@ -1,0 +1,29 @@
+== Llama-3.1-8B L24 pilot: start 2026-11-22 17:49:37
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 3975.89it/s]
+[transformers] [1mLlamaForSequenceClassification LOAD REPORT[0m from: models/Llama-3.1-8B
+Key            | Status     | 
+---------------+------------+-
+lm_head.weight | UNEXPECTED | 
+score.weight   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+pool 50000 trainable 31.5M tokens mean 144 max 384
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+longest batch ok, peak 14.6 GiB
+--resume: no models/Llama-3.1-8B-L24-lora-pilot-resume.pt, starting from scratch
+speed 10.3 rows/s -> 81 min for this run
+resume checkpoint at step 500, 13 min
+{"step": 781, "ep": 0.25, "loss": 2.2466, "select": 0.3539, "holdout": 0.3278, "all": 0.3486, "min_class_preds": 5, "max_class_preds": 524, "mins": 22.1} *
+resume checkpoint at step 1000, 28 min
+resume checkpoint at step 1500, 41 min
+{"step": 1562, "ep": 0.5, "loss": 1.6081, "select": 0.4335, "holdout": 0.4204, "all": 0.4309, "min_class_preds": 8, "max_class_preds": 450, "mins": 44.0} *
+resume checkpoint at step 2000, 56 min
+{"step": 2343, "ep": 0.75, "loss": 1.3444, "select": 0.5201, "holdout": 0.4815, "all": 0.5124, "min_class_preds": 35, "max_class_preds": 260, "mins": 66.4} *
+resume checkpoint at step 2500, 70 min
+resume checkpoint at step 3000, 84 min
+{"step": 3124, "ep": 1.0, "loss": 1.2337, "select": 0.5433, "holdout": 0.5204, "all": 0.5387, "min_class_preds": 54, "max_class_preds": 267, "mins": 88.4} *
+{"step": 3125, "ep": 1.0, "loss": 0.7926, "select": 0.5433, "holdout": 0.5204, "all": 0.5387, "min_class_preds": 54, "max_class_preds": 267, "mins": 89.8}
+done, best select 0.5433, 90 min
+== Llama-3.1-8B L24 pilot: done 2026-11-22 19:19:57

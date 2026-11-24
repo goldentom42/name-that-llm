@@ -1,0 +1,60 @@
+== Danube3-4B pool epoch with extra rows: start 2026-11-23 14:26:36
+extra rows added to the 212623 pool rows: blocks 8514, dhruv 16617, v18 18697; match_weight mean 1.00 (pool 1.00)
+Loading weights:   0%|          | 0/218 [00:00<?, ?it/s]Loading weights: 100%|██████████| 218/218 [00:00<00:00, 3921.02it/s]
+[transformers] [1mLlamaForSequenceClassification LOAD REPORT[0m from: models/h2o-danube3-4b-base
+Key            | Status     | 
+---------------+------------+-
+lm_head.weight | UNEXPECTED | 
+score.weight   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+pool 256451 trainable 25.9M tokens mean 165 max 384
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+longest batch ok, peak 10.4 GiB
+--resume: no models/h2o-danube3-4b-base-lora-full-x-resume.pt, starting from scratch
+speed 11.0 rows/s -> 389 min for this run
+resume checkpoint at step 500, 12 min
+resume checkpoint at step 1000, 24 min
+resume checkpoint at step 1500, 36 min
+resume checkpoint at step 2000, 48 min
+{"step": 2003, "ep": 0.12, "loss": 1.9009, "select": 0.4233, "holdout": 0.4167, "all": 0.422, "min_class_preds": 7, "max_class_preds": 672, "mins": 49.5} *
+resume checkpoint at step 2500, 61 min
+resume checkpoint at step 3000, 73 min
+resume checkpoint at step 3500, 85 min
+resume checkpoint at step 4000, 97 min
+{"step": 4006, "ep": 0.25, "loss": 1.4078, "select": 0.4595, "holdout": 0.4759, "all": 0.4628, "min_class_preds": 42, "max_class_preds": 346, "mins": 98.2} *
+resume checkpoint at step 4500, 110 min
+resume checkpoint at step 5000, 122 min
+resume checkpoint at step 5500, 133 min
+resume checkpoint at step 6000, 145 min
+{"step": 6009, "ep": 0.37, "loss": 1.2812, "select": 0.4947, "holdout": 0.4833, "all": 0.4924, "min_class_preds": 25, "max_class_preds": 461, "mins": 146.9} *
+resume checkpoint at step 6500, 158 min
+resume checkpoint at step 7000, 170 min
+resume checkpoint at step 7500, 182 min
+resume checkpoint at step 8000, 194 min
+{"step": 8012, "ep": 0.5, "loss": 1.2002, "select": 0.5475, "holdout": 0.5426, "all": 0.5465, "min_class_preds": 58, "max_class_preds": 336, "mins": 195.5} *
+resume checkpoint at step 8500, 207 min
+resume checkpoint at step 9000, 219 min
+resume checkpoint at step 9500, 231 min
+resume checkpoint at step 10000, 242 min
+{"step": 10015, "ep": 0.62, "loss": 1.1276, "select": 0.5818, "holdout": 0.5611, "all": 0.5776, "min_class_preds": 42, "max_class_preds": 247, "mins": 243.9} *
+resume checkpoint at step 10500, 256 min
+resume checkpoint at step 11000, 267 min
+resume checkpoint at step 11500, 279 min
+resume checkpoint at step 12000, 291 min
+{"step": 12018, "ep": 0.75, "loss": 1.0716, "select": 0.5836, "holdout": 0.5574, "all": 0.5784, "min_class_preds": 51, "max_class_preds": 244, "mins": 292.3} *
+resume checkpoint at step 12500, 304 min
+resume checkpoint at step 13000, 316 min
+resume checkpoint at step 13500, 327 min
+resume checkpoint at step 14000, 339 min
+{"step": 14021, "ep": 0.87, "loss": 1.0194, "select": 0.6086, "holdout": 0.5889, "all": 0.6047, "min_class_preds": 76, "max_class_preds": 254, "mins": 340.9} *
+resume checkpoint at step 14500, 352 min
+resume checkpoint at step 15000, 364 min
+resume checkpoint at step 15500, 376 min
+resume checkpoint at step 16000, 388 min
+{"step": 16024, "ep": 1.0, "loss": 0.9891, "select": 0.6054, "holdout": 0.5889, "all": 0.6021, "min_class_preds": 76, "max_class_preds": 249, "mins": 390.0}
+{"step": 16029, "ep": 1.0, "loss": 1.058, "select": 0.6054, "holdout": 0.5889, "all": 0.6021, "min_class_preds": 76, "max_class_preds": 249, "mins": 391.3}
+done, best select 0.6086, 391 min
+== Danube3-4B pool epoch with extra rows: done 2026-11-23 20:59:05

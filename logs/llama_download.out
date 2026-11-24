@@ -1,0 +1,17 @@
+models/Llama-3.1-8B/llama-3-1-8b-base.tar.gz== download exit 0 17:48:41
+total 15693184
+drwxrwxr-x  2 goldentom goldentom       4096 nov.  22 17:48 .
+drwxrwxr-x 72 goldentom goldentom       4096 nov.  22 17:41 ..
+-rwx------  1 goldentom goldentom        826 oct.  26 21:28 config.json
+-rwx------  1 goldentom goldentom        185 oct.  26 21:28 generation_config.json
+-rwx------  1 goldentom goldentom       7627 oct.  26 21:28 LICENSE
+-rwx------  1 goldentom goldentom 4976698672 oct.  26 22:09 model-00001-of-00004.safetensors
+-rwx------  1 goldentom goldentom 4999802720 oct.  27 07:28 model-00002-of-00004.safetensors
+-rwx------  1 goldentom goldentom 4915916176 oct.  27 12:07 model-00003-of-00004.safetensors
+-rwx------  1 goldentom goldentom 1168138808 oct.  27 16:31 model-00004-of-00004.safetensors
+-rwx------  1 goldentom goldentom      23950 oct.  27 17:27 model.safetensors.index.json
+-rwx------  1 goldentom goldentom      40883 oct.  26 21:28 README.md
+-rwx------  1 goldentom goldentom         73 oct.  27 17:27 special_tokens_map.json
+-rwx------  1 goldentom goldentom      50500 oct.  27 17:28 tokenizer_config.json
+-rwx------  1 goldentom goldentom    9085658 oct.  27 17:27 tokenizer.json
+-rwx------  1 goldentom goldentom       4691 oct.  26 21:28 USE_POLICY.md

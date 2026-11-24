@@ -1,0 +1,7 @@
+== check 2026-11-23 20:15:41
+['.gitattributes', 'README.md', 'config.json', 'generation_config.json', 'model-00001-of-00008.safetensors', 'model-00002-of-00008.safetensors', 'model-00003-of-00008.safetensors', 'model-00004-of-00008.safetensors', 'model-00005-of-00008.safetensors', 'model-00006-of-00008.safetensors', 'model-00007-of-00008.safetensors', 'model-00008-of-00008.safetensors', 'model.safetensors.index.json', 'special_tokens_map.json', 'tokenizer.json', 'tokenizer.model', 'tokenizer_config.json', 'transformers']
+index total_size 36966823936 tensors 464 shards 8 on disk 36966878040
+{'model_type': 'gemma2', 'num_hidden_layers': 42, 'hidden_size': 3584, 'intermediate_size': 14336, 'num_attention_heads': 16, 'num_key_value_heads': 8, 'head_dim': 256, 'vocab_size': 256000, 'torch_dtype': 'float32', 'attn_logit_softcapping': 50.0, 'pad_token_id': 0}
+GemmaTokenizer vocab 256000 pad <pad> 0 bos 2 eos 1 first/last ids [2, 4115, 476] [8995, 235265]
+tokens per train.csv passage: mean 142, 95% 273, max 355, over 384: 0.00% | passages containing the pad id: 0
+== check exit 0 2026-11-23 20:15:45

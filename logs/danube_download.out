@@ -1,0 +1,16 @@
+== download start 2026-11-23 13:15:23
+Fetching 11 files:   0%|          | 0/11 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 11 files:   9%|▉         | 1/11 [00:00<00:04,  2.45it/s]Fetching 11 files:  27%|██▋       | 3/11 [00:00<00:01,  4.00it/s]Fetching 11 files:  45%|████▌     | 5/11 [01:00<01:32, 15.42s/it]Fetching 11 files:  55%|█████▍    | 6/11 [01:00<00:56, 11.40s/it]Fetching 11 files:  64%|██████▎   | 7/11 [01:01<00:33,  8.34s/it]Fetching 11 files:  73%|███████▎  | 8/11 [01:01<00:18,  6.10s/it]Fetching 11 files:  82%|████████▏ | 9/11 [01:02<00:09,  4.56s/it]Fetching 11 files:  91%|█████████ | 10/11 [01:02<00:03,  3.27s/it]Fetching 11 files: 100%|██████████| 11/11 [01:02<00:00,  2.38s/it]Fetching 11 files: 100%|██████████| 11/11 [01:02<00:00,  5.70s/it]
+/home/goldentom/py-repos/name-that-llm/models/h2o-danube3-4b-base
+== download exit 0 2026-11-23 13:16:26
+total 7740288
+-rw-rw-r-- 1 goldentom goldentom        637 nov.  23 13:15 config.json
+-rw-rw-r-- 1 goldentom goldentom        132 nov.  23 13:15 generation_config.json
+-rw-rw-r-- 1 goldentom goldentom 4964598616 nov.  23 13:16 model-00001-of-00002.safetensors
+-rw-rw-r-- 1 goldentom goldentom 2959105472 nov.  23 13:16 model-00002-of-00002.safetensors
+-rw-rw-r-- 1 goldentom goldentom      18005 nov.  23 13:16 model.safetensors.index.json
+-rw-rw-r-- 1 goldentom goldentom       6596 nov.  23 13:15 README.md
+-rw-rw-r-- 1 goldentom goldentom        414 nov.  23 13:16 special_tokens_map.json
+-rw-rw-r-- 1 goldentom goldentom        969 nov.  23 13:16 tokenizer_config.json
+-rw-rw-r-- 1 goldentom goldentom    1794871 nov.  23 13:16 tokenizer.json
+-rw-rw-r-- 1 goldentom goldentom     493443 nov.  23 13:16 tokenizer.model

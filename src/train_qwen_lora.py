@@ -143,6 +143,7 @@ def main():
     ap.add_argument('--nf4', action='store_true', help='load the frozen base in 4-bit NF4 (QLoRA) to fit bigger models on 24 GB')
     ap.add_argument('--depths', default='', help='comma-separated hidden-state depths for the multi-depth head, e.g. 2,4,6,8,12,16,20,24 (default: last-token head)')
     ap.add_argument('--resume', action='store_true', help='continue from models/<name>-resume.pt if it exists')
+    ap.add_argument('--extra', default='', help='comma-separated groups of data/ext/extra_rows.parquet (src/svm_extra_folds.py prep) added to the pool, e.g. blocks,dhruv,v18; never regen (train.csv prompts)')
     a = ap.parse_args()
 
     name = a.base.split('/')[-1] + (f'-L{a.keep_layers}' if a.keep_layers else '') + f'-lora{a.tag}'
@@ -150,6 +151,15 @@ def main():
     torch.manual_seed(a.seed); rng = np.random.RandomState(a.seed)
     train = pd.read_csv('train.csv'); labels = sorted(train.model.unique()); l2i = {l: i for i, l in enumerate(labels)}
     pool = pd.read_parquet('data/open_pool/ntl_open_pool.parquet', columns=['text', 'model', 'match_weight'])
+    if a.extra:
+        # Public passages the pool (Version 15) does not have. match_weight: the open pool's own (Version 18) for v18 rows, 1.0 otherwise.
+        groups = a.extra.split(','); assert 'regen' not in groups, 'regen rows answer train.csv prompts: mixing stage only, by fold'
+        e = pd.read_parquet('data/ext/extra_rows.parquet'); assert set(groups) <= set(e.group), f'unknown group in {groups}'
+        e = e[e.group.isin(groups)]; assert (e.prompt == '').all() and e.model.isin(labels).all() and not e.text.isin(set(pool.text)).any()
+        v18 = pd.read_parquet('data/open_pool_v18/ntl_open_pool.parquet', columns=['text', 'match_weight']).drop_duplicates('text').set_index('text').match_weight
+        mw = e.text.map(v18).where((e.group == 'v18').values, 1.0); assert mw.notna().all()
+        n0 = len(pool); pool = pd.concat([pool, pd.DataFrame(dict(text=e.text.values, model=e.model.values, match_weight=mw.values))], ignore_index=True)
+        print(f'extra rows added to the {n0} pool rows: ' + ', '.join(f'{g} {(e.group == g).sum()}' for g in groups) + f'; match_weight mean {mw.mean():.2f} (pool {pool.match_weight[:n0].mean():.2f})', flush=True)
     if a.rows: pool = pool.sample(a.rows, random_state=a.seed).reset_index(drop=True)
     y_pool, y_val = pool.model.map(l2i).values, train.model.map(l2i).values
     w = sample_weights(pool, y_pool, len(labels), a.clip); held = split_prompts(train.prompt_id.values)

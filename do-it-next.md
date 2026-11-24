@@ -151,6 +151,55 @@ the user's go.
    adapters (about 10 min of GPU), then the Kaggle run.
 3. **Llama-3.1-8B as a third family** (24 layers, same recipe as GLM). The base is a public Kaggle model
    (alexchilton/llama-3-1-8b-base); gated on HF for the local download.
+   **Pilot done 2026-11-22: the best pilot so far** (`scripts/run_llama31_8b_l24_pilot.sh`,
+   `logs/llama31_8b_l24_pilot.out`, `logs/Llama-3.1-8B-L24-lora-pilot.jsonl`; base downloaded from the public Kaggle
+   model into `models/Llama-3.1-8B` with the kaggle CLI, no HF token needed; 291 tensors checked, load report clean;
+   10.3 rows/s, 90 min, peak 14.6 GiB). Same 50,000 pool rows and settings as the other pilots, train.csv never
+   trained on: **53.87%** (folds .524 .515 .543 .546 .566) vs Qwen3-8B 36 layers 52.20%, Qwen3-8B 24 layers 51.83%,
+   Qwen3-14B 24 layers 52.91%, GLM 51.79%. Agreement with the 8B pilot 65.1% (the lowest of all pairs; GLM 67.8%,
+   14B-L24 65.6%). Equal log blends of pilots: 8B + GLM 54.60%, **Llama + 8B + GLM 55.94%** (.550 .543 .554 .570
+   .580), 14B-L24 + 8B + GLM 55.61%, all four 56.05%. Weak classes as elsewhere (gemini-3.7-flash 0.17, glm-5.3
+   0.18, glm-5.3-flash 0.32 recall). Next: the full pool epoch (212,623 rows: about 5h45 at this speed; about 7 h
+   with the 43,828 extra rows of step 7), then the 5-fold mixing with the regenerations.
+   **Pool epoch launched 2026-11-23 06:52** (`scripts/run_llama31_8b_l24_full.sh`, `logs/llama31_8b_l24_full.out`;
+   `train_qwen_lora.py --extra blocks,dhruv,v18`): 212,623 pool rows + 43,828 extra rows = 256,451, match_weight 1.0
+   for the prvsiyan and dhruvtibarewal rows, the open pool's own for the Version 18 rows; lr 1e-4, 8 evaluations;
+   9.8 rows/s, 438 min projected, end expected about 14:25. Adapter: models/Llama-3.1-8B-L24-lora-full-x.
+   On train.csv during the epoch: 40.61% (12%), 50.91% (25%), 49.43% (37%), 53.46% (50%), 57.98% (62%), 60.21% (75%).
+   Hill-climbing blend with the 75% checkpoint (Llama has not seen train.csv): mixed 8B + mixed GLM + SVM 65.54% ->
+   **66.43%** (.654 .646 .698 .659 .664, Llama weight 0.191); pool-only 8B (ep2) + pool-only GLM + SVM 64.20% ->
+   65.32% (.637 .635 .674 .648 .671). Earlier checkpoints (12% to 62%) gave no gain.
+   **H2O Danube3-4B prepared as a further family (2026-11-23), not launched**: base in models/h2o-danube3-4b-base
+   (public Hugging Face repository h2oai/h2o-danube3-4b-base, Apache 2.0; Llama-style block, 24 layers, hidden 3840,
+   32k Mistral tokenizer, trained from scratch by H2O.ai). `scripts/run_danube3_4b_full.sh`: all 24 layers, same
+   pool + extra rows, seed and recipe as the Llama pool epoch. No pilot: 5-6 h is an estimate. For Kaggle the base
+   would have to be attached (look for a public Kaggle copy, else upload ours as a dataset).
+   **Llama pool epoch done 2026-11-23 14:20** (446 min): 61.62% at the last step; the saved adapter is the 87%
+   checkpoint (step 14,021, 61.69%, best on the selection split). Blend with it: mixed 8B + mixed GLM + SVM 65.54% ->
+   66.17% (.657 .641 .694 .657 .658); pool-only 8B + GLM, + SVM 64.20% -> 65.50% (.637 .637 .683 .648 .669).
+   **Danube pool epoch launched 2026-11-23 14:26** (11.0 rows/s, 389 min, end about 21:05; no public Kaggle copy of
+   the 4B base found). On train.csv: 42.20% (12%), 46.28% (25%), 49.24% (37%), 54.65% (50%), 57.76% (62%), 57.84%
+   (75%). Blend on top of the four members above, 75% checkpoint: mixed 66.17% -> 66.76% (.657 .635 .698 .674 .673),
+   pool-only 65.50% -> 65.54%; earlier checkpoints no gain.
+   **Danube pool epoch done 2026-11-23 20:59** (391 min): 60.47% at 87% (the saved adapter, step 14,021), 60.21% at
+   the last step. Blend on top of mixed 8B + mixed GLM + SVM + Llama (66.17%): 66.06% with the saved adapter, 66.54%
+   with the last step (.659 .643 .689 .661 .675); pool-only version (65.50%): 65.46% / 65.28%. No reliable gain over
+   eight checkpoints. Same-class agreement on train.csv (pool-only checkpoints): the four LLMs agree with each other
+   on 69-74% (Danube-Llama 74.0%, 8B-GLM 68.9%), the SVM with each LLM on about 53%.
+   **Plan decided 2026-11-23 (user):** the new families stay pool-only (no mixing for now); train Gemma on the pool
+   on 2026-11-24; build a Kaggle script that runs end to end with SVM + 8B + GLM + Llama + Danube + Gemma and the
+   centred head, and submit it to see whether what train.csv shows transfers to the test. Gemma: licence-gated
+   weights (accept on the Kaggle account before the download), 42 layers so a layer cut for the 3090; fp16 check per
+   new model before the Kaggle run; uploads: Llama adapter (base public on Kaggle), Danube adapter + base, Gemma
+   adapter. Estimated notebook time for the six members: about 2 h of the 9 (inference only, one adapter per LLM).
+   **Gemma script prepared 2026-11-23, not tested** (`scripts/run_gemma2_9b_l24_full.sh`: Gemma-2-9B base, first 24
+   of 42 layers, same rows and recipe as Llama and Danube; expects models/gemma-2-9b). Base not downloaded: the
+   Kaggle CLI answers 403 on google/gemma-2 until the licence is accepted on the account. Gemma-2 has no fast
+   attention path in transformers (soft-capped scores): memory and speed to read at the start of the run.
+   Licence accepted on Kaggle 2026-11-23; base downloaded (google/gemma-2/transformers/gemma-2-9b, version 2, 37 GB
+   fp32) and checked (`logs/gemma_check.out`: files match the index; own pad token, start token added, no train.csv
+   passage over 384 tokens). **Pool epoch launched 2026-11-24 06:51**: clean load report, 256,451 rows, longest
+   batch peak 14.5 GiB, 10.0 rows/s, 428 min projected, end about 14:10.
 4. **GLM second pool epoch, then mixing without pool rows**: the recipe that took the 8B from 61.09% to 62.50%.
    About a night on the 3090.
 5. **Pseudo-labelling the test set inside the notebook** (~4,000 in-domain rows vs 2,699 in train.csv; the run leaves
