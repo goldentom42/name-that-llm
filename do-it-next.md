@@ -222,7 +222,7 @@ the user's go.
    - uploads 2026-11-24 15:40 as private datasets: "NTL Llama-3.1-8B L24 pool LoRA" (ogrellier/ntl-llama31-8b-l24-pool),
      "NTL Danube3-4B pool LoRA" (ogrellier/ntl-danube3-4b-pool), "NTL Gemma-2-9B L24 pool LoRA"
      (ogrellier/ntl-gemma2-9b-l24-pool): all three ready. "H2O Danube3-4B base" (ogrellier/ntl-danube3-4b-base,
-     7.4 GB): upload started 15:40, see `logs/kaggle_upload_danube3_4b_base.out`;
+     7.4 GB): uploaded 15:40-15:45, ready, 9 files (`logs/kaggle_upload_danube3_4b_base.out`);
    - on Kaggle: accept the Llama 3.1 licence, attach Llama-3.1-8B (base) and Gemma-2-9B (base) as Models.
 4. **GLM second pool epoch, then mixing without pool rows**: the recipe that took the 8B from 61.09% to 62.50%.
    About a night on the 3090.

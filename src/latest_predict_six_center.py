@@ -50,8 +50,9 @@ Kaggle: GPU T4 x2, internet off. Inputs:
   - dataset crtproduction/name-that-llm-open-pool (ntl_open_pool.parquet), Version 15 (212,623 rows, the one all CV
     used; later versions add and remove rows).
 
-All inputs (data, pool, the five bases with every weight shard, the five adapters and their fit to the bases) are
-checked before anything slow runs; a failure lists every problem at once.
+All inputs (data, pool, the five bases with every weight shard, the five adapters and their fit to the bases, and
+that the installed transformers knows each base's model class and loads its tokenizer) are checked before anything
+slow runs; a failure lists every problem at once.
 
 Env overrides: NTL_DATA_DIR, NTL_POOL, NTL_TF_DIR, NTL_OUT, NTL_BATCH, NTL_BASE_QWEN8B, NTL_BASE_GLM, NTL_BASE_LLAMA,
 NTL_BASE_DANUBE, NTL_BASE_GEMMA, NTL_SKIP_SVM (tests), NTL_ONLY (tests: comma-separated LLM members to run),
@@ -392,6 +393,16 @@ def check_base(kind, base_dir):
         if missing: bad.append(f'{kind}: {len(missing)} of {len(shards)} weight shards missing in {base_dir}: {missing[:3]}')
     elif not glob.glob(os.path.join(base_dir, '*.safetensors')):
         bad.append(f'{kind}: no safetensors weights in {base_dir}')
+    # The installed transformers must know this model: its config class, a sequence classifier for it, its tokenizer.
+    try:
+        c = AutoConfig.from_pretrained(base_dir)
+        AutoModelForSequenceClassification._model_mapping[type(c)]
+    except Exception as e: bad.append(f'{kind}: transformers {transformers.__version__} cannot build a sequence classifier for {base_dir}: {type(e).__name__}: {str(e)[:200]}')
+    try:
+        tok = AutoTokenizer.from_pretrained(base_dir)
+        if not tok('a b', truncation=True, max_length=MAXLEN)['input_ids']: bad.append(f'{kind}: the tokenizer of {base_dir} returns no tokens')
+        if tok.pad_token_id is None and tok.eos_token_id is None: bad.append(f'{kind}: the tokenizer of {base_dir} has neither a pad nor an end token')
+    except Exception as e: bad.append(f'{kind}: transformers {transformers.__version__} cannot load the tokenizer of {base_dir}: {type(e).__name__}: {str(e)[:200]}')
     return bad, cfg
 
 

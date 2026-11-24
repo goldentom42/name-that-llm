@@ -1,0 +1,30 @@
+== ntl-danube3-4b-base 15:40:26
+Starting upload for file README.md
+
+Upload successful: README.md (6KB)
+Starting upload for file model-00001-of-00002.safetensors
+
+Upload successful: model-00001-of-00002.safetensors (5GB)
+Starting upload for file model.safetensors.index.json
+
+Upload successful: model.safetensors.index.json (18KB)
+Starting upload for file special_tokens_map.json
+
+Upload successful: special_tokens_map.json (414B)
+Starting upload for file model-00002-of-00002.safetensors
+
+Upload successful: model-00002-of-00002.safetensors (3GB)
+Starting upload for file tokenizer.model
+
+Upload successful: tokenizer.model (482KB)
+Starting upload for file tokenizer.json
+
+Upload successful: tokenizer.json (2MB)
+Starting upload for file config.json
+
+Upload successful: config.json (637B)
+Starting upload for file tokenizer_config.json
+
+Upload successful: tokenizer_config.json (969B)
+Your private Dataset is being created. Please check progress at https://www.kaggle.com/datasets/ogrellier/ntl-danube3-4b-base
+== done 15:44:50
