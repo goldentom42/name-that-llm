@@ -1,0 +1,78 @@
+data=/tmp/tmp.QqGpOij2JK gpus=1 batch=16 out=/tmp/tmp.QqGpOij2JK/sub.parquet weights={'qwen8b': 0.135, 'glm': 0.113, 'svm': 0.397, 'llama': 0.092, 'danube': 0.092, 'gemma': 0.172} centred head: a=0.5 l2=0.0001
+inputs:
+  llama: base models/Llama-3.1-8B, adapter models/Llama-3.1-8B-L24-lora-full-x
+  danube: base models/h2o-danube3-4b-base, adapter models/h2o-danube3-4b-base-lora-full-x
+  gemma: base models/gemma-2-9b, adapter models/gemma-2-9b-L24-lora-full-x
+Loading weights:   0%|          | 0/218 [00:00<?, ?it/s]Loading weights:   0%|          | 1/218 [00:03<13:15,  3.66s/it]Loading weights:  26%|██▌       | 57/218 [00:03<00:07, 21.24it/s]Loading weights:  41%|████      | 89/218 [00:05<00:06, 21.36it/s]Loading weights:  50%|████▉     | 108/218 [00:06<00:05, 21.58it/s]Loading weights:  55%|█████▌    | 120/218 [00:06<00:04, 20.36it/s]Loading weights:  59%|█████▉    | 129/218 [00:07<00:04, 19.89it/s]Loading weights:  63%|██████▎   | 138/218 [00:07<00:03, 20.59it/s]Loading weights:  67%|██████▋   | 147/218 [00:07<00:03, 22.89it/s]Loading weights:  70%|██████▉   | 152/218 [00:08<00:02, 24.34it/s]Loading weights:  72%|███████▏  | 157/218 [00:08<00:02, 21.09it/s]Loading weights:  76%|███████▌  | 165/218 [00:09<00:02, 18.84it/s]Loading weights:  80%|███████▉  | 174/218 [00:09<00:01, 22.62it/s]Loading weights:  82%|████████▏ | 178/218 [00:09<00:01, 23.60it/s]Loading weights:  84%|████████▍ | 183/218 [00:09<00:01, 21.14it/s]Loading weights:  88%|████████▊ | 192/218 [00:10<00:01, 20.39it/s]Loading weights:  92%|█████████▏| 201/218 [00:10<00:00, 20.97it/s]Loading weights:  94%|█████████▎| 204/218 [00:10<00:00, 21.65it/s]Loading weights:  96%|█████████▋| 210/218 [00:10<00:00, 22.42it/s]Loading weights: 100%|██████████| 218/218 [00:10<00:00, 19.89it/s]
+[transformers] [1mLlamaForSequenceClassification LOAD REPORT[0m from: models/Llama-3.1-8B
+Key                                                                           | Status     | 
+------------------------------------------------------------------------------+------------+-
+model.layers.{24, 25, 26, 27, 28, 29, 30, 31}.mlp.down_proj.weight            | UNEXPECTED | 
+model.layers.{24, 25, 26, 27, 28, 29, 30, 31}.mlp.gate_proj.weight            | UNEXPECTED | 
+model.layers.{24, 25, 26, 27, 28, 29, 30, 31}.mlp.up_proj.weight              | UNEXPECTED | 
+model.layers.{24, 25, 26, 27, 28, 29, 30, 31}.post_attention_layernorm.weight | UNEXPECTED | 
+model.layers.{24, 25, 26, 27, 28, 29, 30, 31}.self_attn.k_proj.weight         | UNEXPECTED | 
+model.layers.{24, 25, 26, 27, 28, 29, 30, 31}.self_attn.v_proj.weight         | UNEXPECTED | 
+model.layers.{24, 25, 26, 27, 28, 29, 30, 31}.self_attn.o_proj.weight         | UNEXPECTED | 
+model.layers.{24, 25, 26, 27, 28, 29, 30, 31}.input_layernorm.weight          | UNEXPECTED | 
+lm_head.weight                                                                | UNEXPECTED | 
+model.layers.{24, 25, 26, 27, 28, 29, 30, 31}.self_attn.q_proj.weight         | UNEXPECTED | 
+score.weight                                                                  | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+llama: models/Llama-3.1-8B (24 layers) + models/Llama-3.1-8B-L24-lora-full-x loaded in 0.2 min
+llama: 2699 texts, 1.5 min, 0 rows redone in bf16
+Loading weights:   0%|          | 0/218 [00:00<?, ?it/s]Loading weights:   0%|          | 1/218 [00:00<03:01,  1.20it/s]Loading weights:  10%|▉         | 21/218 [00:01<00:08, 22.31it/s]Loading weights:  14%|█▍        | 30/218 [00:01<00:07, 24.70it/s]Loading weights:  18%|█▊        | 39/218 [00:01<00:07, 24.36it/s]Loading weights:  22%|██▏       | 48/218 [00:02<00:06, 26.24it/s]Loading weights:  26%|██▌       | 57/218 [00:02<00:05, 28.66it/s]Loading weights:  30%|███       | 66/218 [00:02<00:05, 27.28it/s]Loading weights:  34%|███▍      | 75/218 [00:03<00:05, 26.63it/s]Loading weights:  39%|███▊      | 84/218 [00:03<00:04, 28.29it/s]Loading weights:  43%|████▎     | 93/218 [00:03<00:04, 28.51it/s]Loading weights:  47%|████▋     | 102/218 [00:04<00:04, 28.45it/s]Loading weights:  51%|█████     | 111/218 [00:04<00:03, 27.62it/s]Loading weights:  55%|█████▌    | 120/218 [00:04<00:03, 28.48it/s]Loading weights:  59%|█████▉    | 129/218 [00:04<00:02, 30.11it/s]Loading weights:  63%|██████▎   | 138/218 [00:05<00:02, 27.34it/s]Loading weights:  67%|██████▋   | 147/218 [00:05<00:02, 25.71it/s]Loading weights:  72%|███████▏  | 156/218 [00:06<00:02, 26.71it/s]Loading weights:  76%|███████▌  | 165/218 [00:06<00:01, 28.05it/s]Loading weights:  80%|███████▉  | 174/218 [00:06<00:01, 27.63it/s]Loading weights:  84%|████████▍ | 183/218 [00:06<00:01, 27.89it/s]Loading weights:  88%|████████▊ | 192/218 [00:07<00:00, 27.71it/s]Loading weights:  92%|█████████▏| 201/218 [00:07<00:00, 27.47it/s]Loading weights:  96%|█████████▋| 210/218 [00:07<00:00, 29.09it/s]Loading weights: 100%|██████████| 218/218 [00:07<00:00, 27.43it/s]
+[transformers] [1mLlamaForSequenceClassification LOAD REPORT[0m from: models/h2o-danube3-4b-base
+Key            | Status     | 
+---------------+------------+-
+lm_head.weight | UNEXPECTED | 
+score.weight   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+danube: models/h2o-danube3-4b-base (24 layers) + models/h2o-danube3-4b-base-lora-full-x loaded in 0.2 min
+danube: 2699 texts, 1.2 min, 0 rows redone in bf16
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights:   0%|          | 1/266 [00:01<04:29,  1.02s/it]Loading weights:  38%|███▊      | 102/266 [00:01<00:01, 124.62it/s]Loading weights:  60%|█████▉    | 159/266 [00:01<00:00, 130.04it/s]Loading weights:  74%|███████▎  | 196/266 [00:01<00:00, 138.03it/s]Loading weights:  85%|████████▍ | 225/266 [00:01<00:00, 139.10it/s]Loading weights:  94%|█████████▎| 249/266 [00:02<00:00, 139.06it/s]Loading weights: 100%|██████████| 266/266 [00:02<00:00, 121.36it/s]
+[transformers] [1mGemma2ForSequenceClassification LOAD REPORT[0m from: models/gemma-2-9b
+Key                                                      | Status     | 
+---------------------------------------------------------+------------+-
+model.layers.{24...41}.mlp.down_proj.weight              | UNEXPECTED | 
+model.layers.{24...41}.mlp.gate_proj.weight              | UNEXPECTED | 
+model.layers.{24...41}.self_attn.o_proj.weight           | UNEXPECTED | 
+model.layers.{24...41}.post_attention_layernorm.weight   | UNEXPECTED | 
+model.layers.{24...41}.input_layernorm.weight            | UNEXPECTED | 
+model.layers.{24...41}.mlp.up_proj.weight                | UNEXPECTED | 
+model.layers.{24...41}.pre_feedforward_layernorm.weight  | UNEXPECTED | 
+model.layers.{24...41}.self_attn.v_proj.weight           | UNEXPECTED | 
+model.layers.{24...41}.post_feedforward_layernorm.weight | UNEXPECTED | 
+model.layers.{24...41}.self_attn.q_proj.weight           | UNEXPECTED | 
+model.layers.{24...41}.self_attn.k_proj.weight           | UNEXPECTED | 
+score.weight                                             | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+gemma: models/gemma-2-9b (24 layers) + models/gemma-2-9b-L24-lora-full-x loaded in 0.1 min
+gemma: 2699 texts, 1.3 min, 0 rows redone in bf16
+llama: agrees with the blend on 0.828 of test rows
+danube: agrees with the blend on 0.811 of test rows
+gemma: agrees with the blend on 0.880 of test rows
+done in 4.0 min; predictions per class [150, 173, 143, 148, 138, 126, 161, 68, 255, 132, 151, 133, 136, 144, 186, 145, 155, 155]
+          id                  model
+0018b3765972            qwen3.8-max
+0041ac86ee93        claude-opus-4-8
+005a19083eae       gemini-3.6-flash
+009319596f10          gpt-5.6-terra
+00d3e8c92596                kimi-k3
+00f73c3a3937 gemini-3.1-pro-preview
+010967f56aaf       gemini-3.8-flash
+010b4f492abc        claude-opus-4-6
+013e6e0913db       gemini-3.8-flash
+0149bc156d4e           gpt-5.6-luna
+llama: balanced accuracy 0.6150 here, 0.6169 in training; same argmax on 0.9907 of rows; probability difference mean 0.00055, max 0.0338
+danube: balanced accuracy 0.6039 here, 0.6046 in training; same argmax on 0.9937 of rows; probability difference mean 0.00049, max 0.0265
+gemma: balanced accuracy 0.6220 here, 0.6239 in training; same argmax on 0.9930 of rows; probability difference mean 0.00045, max 0.0231

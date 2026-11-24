@@ -209,6 +209,21 @@ the user's go.
      weight falls to 0.005.
    No reliable blend gain (−0.04 to +0.26, fold spread ±1.3); over the eight checkpoints the five-member blend moved
    between 65.65% and 66.95%.
+   **Six-member Kaggle script prepared 2026-11-24, not run** (`src/latest_predict_six_center.py`, from
+   `src/latest_predict_8b_glm_svm_center.py`): 8B and GLM full-train adapters as before, Llama / Danube / Gemma
+   pool-only adapters, SVM, centred head unchanged (weight 0.5, not re-tuned); Llama and Gemma attached whole and cut
+   to 24 layers at load; weights 8B .135, GLM .113, SVM .397, Llama .092, Danube .092, Gemma .172 (stacked 66.24%).
+   Only the input checks were run locally (CPU). Still to do, in order:
+   - `scripts/check_six_center_local.sh` (GPU, a few minutes per model): the three new members through the script's
+     fp16 hook loader against the training runs' own train.csv predictions; Gemma-2 may overflow in fp16;
+     **Run 2026-11-24 15:37** (`logs/check_six_center_local.out`): clean load reports (only score.weight missing),
+     0 rows redone in bf16 for all three, 1.2-1.5 min per model. Balanced accuracy here / in training, same argmax:
+     Llama 61.50 / 61.69%, 99.07%; Danube 60.39 / 60.46%, 99.37%; Gemma 62.20 / 62.39%, 99.30%;
+   - uploads 2026-11-24 15:40 as private datasets: "NTL Llama-3.1-8B L24 pool LoRA" (ogrellier/ntl-llama31-8b-l24-pool),
+     "NTL Danube3-4B pool LoRA" (ogrellier/ntl-danube3-4b-pool), "NTL Gemma-2-9B L24 pool LoRA"
+     (ogrellier/ntl-gemma2-9b-l24-pool): all three ready. "H2O Danube3-4B base" (ogrellier/ntl-danube3-4b-base,
+     7.4 GB): upload started 15:40, see `logs/kaggle_upload_danube3_4b_base.out`;
+   - on Kaggle: accept the Llama 3.1 licence, attach Llama-3.1-8B (base) and Gemma-2-9B (base) as Models.
 4. **GLM second pool epoch, then mixing without pool rows**: the recipe that took the 8B from 61.09% to 62.50%.
    About a night on the 3090.
 5. **Pseudo-labelling the test set inside the notebook** (~4,000 in-domain rows vs 2,699 in train.csv; the run leaves
