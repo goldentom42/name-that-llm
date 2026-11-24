@@ -200,6 +200,15 @@ the user's go.
    fp32) and checked (`logs/gemma_check.out`: files match the index; own pad token, start token added, no train.csv
    passage over 384 tokens). **Pool epoch launched 2026-11-24 06:51**: clean load report, 256,451 rows, longest
    batch peak 14.5 GiB, 10.0 rows/s, 428 min projected, end about 14:10.
+   **Done 2026-11-24 14:07 (434 min).** On train.csv at 12…100%: 40.35 / 47.68 / 48.57 / 55.39 / 57.76 / 59.13 /
+   61.36 / **62.39%** (saved adapter = last step, 16,029): the best pool-only model so far (8B 61.76%, Llama 61.69%,
+   Danube 60.47%, GLM 59.01%). Blends with the saved adapter (nested hill climbing, 5 folds):
+   - mixed 8B + mixed GLM + SVM + Llama: 66.17% -> 66.13% (.659 .646 .681 .650 .669), Gemma weight 0.142;
+   - the same + Danube (six members): 66.06% -> 66.24% (.661 .648 .687 .650 .666), Gemma weight 0.172;
+   - pool-only 8B + GLM, + SVM + Llama: 65.50% -> 65.76% (.644 .652 .680 .646 .666), Gemma weight 0.143, GLM's
+     weight falls to 0.005.
+   No reliable blend gain (−0.04 to +0.26, fold spread ±1.3); over the eight checkpoints the five-member blend moved
+   between 65.65% and 66.95%.
 4. **GLM second pool epoch, then mixing without pool rows**: the recipe that took the 8B from 61.09% to 62.50%.
    About a night on the 3090.
 5. **Pseudo-labelling the test set inside the notebook** (~4,000 in-domain rows vs 2,699 in train.csv; the run leaves
