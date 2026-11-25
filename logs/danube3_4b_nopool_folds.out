@@ -1,0 +1,86 @@
+== Danube3-4B mixing, no pool rows, 5 folds: start 2026-11-25 13:19:51
+Loading weights:   0%|          | 0/218 [00:00<?, ?it/s]Loading weights:  52%|█████▏    | 113/218 [00:00<00:00, 1101.65it/s]Loading weights: 100%|██████████| 218/218 [00:00<00:00, 1098.69it/s]
+[transformers] [1mLlamaForSequenceClassification LOAD REPORT[0m from: models/h2o-danube3-4b-base
+Key            | Status     | 
+---------------+------------+-
+lm_head.weight | UNEXPECTED | 
+score.weight   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+adapter models/h2o-danube3-4b-base-lora-full-x loaded: 337 tensors match the file (worst relative difference 0.0022)
+fold 0: train rows 2159 x5 + pool 0 = 10795, 675 steps
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+step 50/675: loss 1.1159, 1.34 s/step -> 15 min for this fit, peak 10.6 GiB
+step 200/675: loss 0.7886, 1.37 s/step -> 15 min for this fit, peak 10.6 GiB
+{"fold": 0, "stage": "half", "step": 337, "loss": 0.8678, "acc": 0.587, "pool_only_acc": 0.5704, "mins": 8.2, "base": "models/h2o-danube3-4b-base", "adapter": "models/h2o-danube3-4b-base-lora-full-x", "repeat": 5, "pool_rows": 0, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-x-nopool", "final": false, "folds": 5, "save_folds": true, "device": "cuda", "only_folds": "", "keep_layers": 0, "max_prompts": 0}
+{"fold": 0, "stage": "full", "step": 675, "loss": 0.5169, "acc": 0.6, "pool_only_acc": 0.5704, "mins": 16.7, "base": "models/h2o-danube3-4b-base", "adapter": "models/h2o-danube3-4b-base-lora-full-x", "repeat": 5, "pool_rows": 0, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-x-nopool", "final": false, "folds": 5, "save_folds": true, "device": "cuda", "only_folds": "", "keep_layers": 0, "max_prompts": 0}
+Loading weights:   0%|          | 0/218 [00:00<?, ?it/s]Loading weights: 100%|██████████| 218/218 [00:00<00:00, 3837.94it/s]
+[transformers] [1mLlamaForSequenceClassification LOAD REPORT[0m from: models/h2o-danube3-4b-base
+Key            | Status     | 
+---------------+------------+-
+lm_head.weight | UNEXPECTED | 
+score.weight   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+adapter models/h2o-danube3-4b-base-lora-full-x loaded: 337 tensors match the file (worst relative difference 0.0022)
+fold 1: train rows 2159 x5 + pool 0 = 10795, 675 steps
+step 50/675: loss 1.1006, 1.34 s/step -> 15 min for this fit, peak 11.9 GiB
+step 200/675: loss 0.8402, 1.45 s/step -> 16 min for this fit, peak 11.9 GiB
+{"fold": 1, "stage": "half", "step": 337, "loss": 0.8758, "acc": 0.5889, "pool_only_acc": 0.587, "mins": 24.8, "base": "models/h2o-danube3-4b-base", "adapter": "models/h2o-danube3-4b-base-lora-full-x", "repeat": 5, "pool_rows": 0, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-x-nopool", "final": false, "folds": 5, "save_folds": true, "device": "cuda", "only_folds": "", "keep_layers": 0, "max_prompts": 0}
+{"fold": 1, "stage": "full", "step": 675, "loss": 0.4877, "acc": 0.5833, "pool_only_acc": 0.587, "mins": 33.3, "base": "models/h2o-danube3-4b-base", "adapter": "models/h2o-danube3-4b-base-lora-full-x", "repeat": 5, "pool_rows": 0, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-x-nopool", "final": false, "folds": 5, "save_folds": true, "device": "cuda", "only_folds": "", "keep_layers": 0, "max_prompts": 0}
+Loading weights:   0%|          | 0/218 [00:00<?, ?it/s]Loading weights: 100%|██████████| 218/218 [00:00<00:00, 3970.14it/s]
+[transformers] [1mLlamaForSequenceClassification LOAD REPORT[0m from: models/h2o-danube3-4b-base
+Key            | Status     | 
+---------------+------------+-
+lm_head.weight | UNEXPECTED | 
+score.weight   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+adapter models/h2o-danube3-4b-base-lora-full-x loaded: 337 tensors match the file (worst relative difference 0.0022)
+fold 2: train rows 2159 x5 + pool 0 = 10795, 675 steps
+step 50/675: loss 0.8813, 1.61 s/step -> 18 min for this fit, peak 11.9 GiB
+step 200/675: loss 0.9199, 1.44 s/step -> 16 min for this fit, peak 11.9 GiB
+{"fold": 2, "stage": "half", "step": 337, "loss": 0.88, "acc": 0.6426, "pool_only_acc": 0.6481, "mins": 41.5, "base": "models/h2o-danube3-4b-base", "adapter": "models/h2o-danube3-4b-base-lora-full-x", "repeat": 5, "pool_rows": 0, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-x-nopool", "final": false, "folds": 5, "save_folds": true, "device": "cuda", "only_folds": "", "keep_layers": 0, "max_prompts": 0}
+{"fold": 2, "stage": "full", "step": 675, "loss": 0.6013, "acc": 0.6574, "pool_only_acc": 0.6481, "mins": 50.0, "base": "models/h2o-danube3-4b-base", "adapter": "models/h2o-danube3-4b-base-lora-full-x", "repeat": 5, "pool_rows": 0, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-x-nopool", "final": false, "folds": 5, "save_folds": true, "device": "cuda", "only_folds": "", "keep_layers": 0, "max_prompts": 0}
+Loading weights:   0%|          | 0/218 [00:00<?, ?it/s]Loading weights: 100%|██████████| 218/218 [00:00<00:00, 3668.98it/s]
+[transformers] [1mLlamaForSequenceClassification LOAD REPORT[0m from: models/h2o-danube3-4b-base
+Key            | Status     | 
+---------------+------------+-
+lm_head.weight | UNEXPECTED | 
+score.weight   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+adapter models/h2o-danube3-4b-base-lora-full-x loaded: 337 tensors match the file (worst relative difference 0.0022)
+fold 3: train rows 2159 x5 + pool 0 = 10795, 675 steps
+step 50/675: loss 1.0270, 1.39 s/step -> 16 min for this fit, peak 11.9 GiB
+step 200/675: loss 0.9166, 1.45 s/step -> 16 min for this fit, peak 11.9 GiB
+{"fold": 3, "stage": "half", "step": 337, "loss": 0.8369, "acc": 0.6185, "pool_only_acc": 0.6056, "mins": 58.4, "base": "models/h2o-danube3-4b-base", "adapter": "models/h2o-danube3-4b-base-lora-full-x", "repeat": 5, "pool_rows": 0, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-x-nopool", "final": false, "folds": 5, "save_folds": true, "device": "cuda", "only_folds": "", "keep_layers": 0, "max_prompts": 0}
+{"fold": 3, "stage": "full", "step": 675, "loss": 0.6001, "acc": 0.6093, "pool_only_acc": 0.6056, "mins": 66.6, "base": "models/h2o-danube3-4b-base", "adapter": "models/h2o-danube3-4b-base-lora-full-x", "repeat": 5, "pool_rows": 0, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-x-nopool", "final": false, "folds": 5, "save_folds": true, "device": "cuda", "only_folds": "", "keep_layers": 0, "max_prompts": 0}
+Loading weights:   0%|          | 0/218 [00:00<?, ?it/s]Loading weights: 100%|██████████| 218/218 [00:00<00:00, 4195.36it/s]
+[transformers] [1mLlamaForSequenceClassification LOAD REPORT[0m from: models/h2o-danube3-4b-base
+Key            | Status     | 
+---------------+------------+-
+lm_head.weight | UNEXPECTED | 
+score.weight   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+adapter models/h2o-danube3-4b-base-lora-full-x loaded: 337 tensors match the file (worst relative difference 0.0022)
+fold 4: train rows 2160 x5 + pool 0 = 10800, 675 steps
+step 50/675: loss 1.0472, 1.51 s/step -> 17 min for this fit, peak 11.9 GiB
+step 200/675: loss 0.8065, 1.39 s/step -> 16 min for this fit, peak 11.9 GiB
+{"fold": 4, "stage": "half", "step": 337, "loss": 0.8684, "acc": 0.6382, "pool_only_acc": 0.6122, "mins": 74.9, "base": "models/h2o-danube3-4b-base", "adapter": "models/h2o-danube3-4b-base-lora-full-x", "repeat": 5, "pool_rows": 0, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-x-nopool", "final": false, "folds": 5, "save_folds": true, "device": "cuda", "only_folds": "", "keep_layers": 0, "max_prompts": 0}
+{"fold": 4, "stage": "full", "step": 675, "loss": 0.5412, "acc": 0.6419, "pool_only_acc": 0.6122, "mins": 83.2, "base": "models/h2o-danube3-4b-base", "adapter": "models/h2o-danube3-4b-base-lora-full-x", "repeat": 5, "pool_rows": 0, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-x-nopool", "final": false, "folds": 5, "save_folds": true, "device": "cuda", "only_folds": "", "keep_layers": 0, "max_prompts": 0}
+{"fold": "all", "stage": "half", "select": 0.6211, "holdout": 0.5907, "all": 0.615, "base": "models/h2o-danube3-4b-base", "adapter": "models/h2o-danube3-4b-base-lora-full-x", "repeat": 5, "pool_rows": 0, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-x-nopool", "final": false, "folds": 5, "save_folds": true, "device": "cuda", "only_folds": "", "keep_layers": 0, "max_prompts": 0}
+{"fold": "all", "stage": "full", "select": 0.6285, "holdout": 0.5778, "all": 0.6184, "base": "models/h2o-danube3-4b-base", "adapter": "models/h2o-danube3-4b-base-lora-full-x", "repeat": 5, "pool_rows": 0, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-x-nopool", "final": false, "folds": 5, "save_folds": true, "device": "cuda", "only_folds": "", "keep_layers": 0, "max_prompts": 0}
+pool only: select 0.6086 holdout 0.5889 all 0.6047; 83 min
+== done 2026-11-25 14:43:09

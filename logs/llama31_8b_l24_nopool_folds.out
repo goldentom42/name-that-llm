@@ -1,0 +1,86 @@
+== Llama-3.1-8B L24 mixing, no pool rows, 5 folds: start 2026-11-25 10:23:58
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  37%|███▋      | 107/290 [00:00<00:00, 1051.01it/s]Loading weights:  73%|███████▎  | 213/290 [00:00<00:00, 1045.75it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1071.59it/s]
+[transformers] [1mLlamaForSequenceClassification LOAD REPORT[0m from: models/Llama-3.1-8B
+Key            | Status     | 
+---------------+------------+-
+lm_head.weight | UNEXPECTED | 
+score.weight   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+adapter models/Llama-3.1-8B-L24-lora-full-x loaded: 337 tensors match the file (worst relative difference 0.003)
+fold 0: train rows 2159 x5 + pool 0 = 10795, 675 steps
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+step 50/675: loss 1.0079, 1.53 s/step -> 17 min for this fit, peak 14.3 GiB
+step 200/675: loss 0.7666, 1.56 s/step -> 18 min for this fit, peak 14.3 GiB
+{"fold": 0, "stage": "half", "step": 337, "loss": 0.7983, "acc": 0.6259, "pool_only_acc": 0.5944, "mins": 9.3, "base": "models/Llama-3.1-8B", "adapter": "models/Llama-3.1-8B-L24-lora-full-x", "repeat": 5, "pool_rows": 0, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-x-nopool", "final": false, "folds": 5, "save_folds": true, "device": "cuda", "only_folds": "", "keep_layers": 24, "max_prompts": 0}
+{"fold": 0, "stage": "full", "step": 675, "loss": 0.3838, "acc": 0.6481, "pool_only_acc": 0.5944, "mins": 19.0, "base": "models/Llama-3.1-8B", "adapter": "models/Llama-3.1-8B-L24-lora-full-x", "repeat": 5, "pool_rows": 0, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-x-nopool", "final": false, "folds": 5, "save_folds": true, "device": "cuda", "only_folds": "", "keep_layers": 24, "max_prompts": 0}
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 4036.56it/s]
+[transformers] [1mLlamaForSequenceClassification LOAD REPORT[0m from: models/Llama-3.1-8B
+Key            | Status     | 
+---------------+------------+-
+lm_head.weight | UNEXPECTED | 
+score.weight   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+adapter models/Llama-3.1-8B-L24-lora-full-x loaded: 337 tensors match the file (worst relative difference 0.003)
+fold 1: train rows 2159 x5 + pool 0 = 10795, 675 steps
+step 50/675: loss 1.0101, 1.53 s/step -> 17 min for this fit, peak 15.6 GiB
+step 200/675: loss 0.8529, 1.65 s/step -> 19 min for this fit, peak 15.6 GiB
+{"fold": 1, "stage": "half", "step": 337, "loss": 0.7981, "acc": 0.6315, "pool_only_acc": 0.6074, "mins": 28.3, "base": "models/Llama-3.1-8B", "adapter": "models/Llama-3.1-8B-L24-lora-full-x", "repeat": 5, "pool_rows": 0, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-x-nopool", "final": false, "folds": 5, "save_folds": true, "device": "cuda", "only_folds": "", "keep_layers": 24, "max_prompts": 0}
+{"fold": 1, "stage": "full", "step": 675, "loss": 0.3839, "acc": 0.6333, "pool_only_acc": 0.6074, "mins": 38.0, "base": "models/Llama-3.1-8B", "adapter": "models/Llama-3.1-8B-L24-lora-full-x", "repeat": 5, "pool_rows": 0, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-x-nopool", "final": false, "folds": 5, "save_folds": true, "device": "cuda", "only_folds": "", "keep_layers": 24, "max_prompts": 0}
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 3831.34it/s]
+[transformers] [1mLlamaForSequenceClassification LOAD REPORT[0m from: models/Llama-3.1-8B
+Key            | Status     | 
+---------------+------------+-
+lm_head.weight | UNEXPECTED | 
+score.weight   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+adapter models/Llama-3.1-8B-L24-lora-full-x loaded: 337 tensors match the file (worst relative difference 0.003)
+fold 2: train rows 2159 x5 + pool 0 = 10795, 675 steps
+step 50/675: loss 0.9512, 1.83 s/step -> 21 min for this fit, peak 15.6 GiB
+step 200/675: loss 0.8279, 1.64 s/step -> 18 min for this fit, peak 15.6 GiB
+{"fold": 2, "stage": "half", "step": 337, "loss": 0.8086, "acc": 0.65, "pool_only_acc": 0.6481, "mins": 47.3, "base": "models/Llama-3.1-8B", "adapter": "models/Llama-3.1-8B-L24-lora-full-x", "repeat": 5, "pool_rows": 0, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-x-nopool", "final": false, "folds": 5, "save_folds": true, "device": "cuda", "only_folds": "", "keep_layers": 24, "max_prompts": 0}
+{"fold": 2, "stage": "full", "step": 675, "loss": 0.4421, "acc": 0.6519, "pool_only_acc": 0.6481, "mins": 56.9, "base": "models/Llama-3.1-8B", "adapter": "models/Llama-3.1-8B-L24-lora-full-x", "repeat": 5, "pool_rows": 0, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-x-nopool", "final": false, "folds": 5, "save_folds": true, "device": "cuda", "only_folds": "", "keep_layers": 24, "max_prompts": 0}
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 3443.56it/s]
+[transformers] [1mLlamaForSequenceClassification LOAD REPORT[0m from: models/Llama-3.1-8B
+Key            | Status     | 
+---------------+------------+-
+lm_head.weight | UNEXPECTED | 
+score.weight   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+adapter models/Llama-3.1-8B-L24-lora-full-x loaded: 337 tensors match the file (worst relative difference 0.003)
+fold 3: train rows 2159 x5 + pool 0 = 10795, 675 steps
+step 50/675: loss 1.0191, 1.61 s/step -> 18 min for this fit, peak 15.7 GiB
+step 200/675: loss 0.8940, 1.65 s/step -> 19 min for this fit, peak 15.7 GiB
+{"fold": 3, "stage": "half", "step": 337, "loss": 0.8007, "acc": 0.6056, "pool_only_acc": 0.5963, "mins": 66.6, "base": "models/Llama-3.1-8B", "adapter": "models/Llama-3.1-8B-L24-lora-full-x", "repeat": 5, "pool_rows": 0, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-x-nopool", "final": false, "folds": 5, "save_folds": true, "device": "cuda", "only_folds": "", "keep_layers": 24, "max_prompts": 0}
+{"fold": 3, "stage": "full", "step": 675, "loss": 0.445, "acc": 0.6352, "pool_only_acc": 0.5963, "mins": 75.9, "base": "models/Llama-3.1-8B", "adapter": "models/Llama-3.1-8B-L24-lora-full-x", "repeat": 5, "pool_rows": 0, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-x-nopool", "final": false, "folds": 5, "save_folds": true, "device": "cuda", "only_folds": "", "keep_layers": 24, "max_prompts": 0}
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 3480.80it/s]
+[transformers] [1mLlamaForSequenceClassification LOAD REPORT[0m from: models/Llama-3.1-8B
+Key            | Status     | 
+---------------+------------+-
+lm_head.weight | UNEXPECTED | 
+score.weight   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+adapter models/Llama-3.1-8B-L24-lora-full-x loaded: 337 tensors match the file (worst relative difference 0.003)
+fold 4: train rows 2160 x5 + pool 0 = 10800, 675 steps
+step 50/675: loss 0.9161, 1.73 s/step -> 19 min for this fit, peak 15.7 GiB
+step 200/675: loss 0.7773, 1.59 s/step -> 18 min for this fit, peak 15.7 GiB
+{"fold": 4, "stage": "half", "step": 337, "loss": 0.7973, "acc": 0.6327, "pool_only_acc": 0.6382, "mins": 85.4, "base": "models/Llama-3.1-8B", "adapter": "models/Llama-3.1-8B-L24-lora-full-x", "repeat": 5, "pool_rows": 0, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-x-nopool", "final": false, "folds": 5, "save_folds": true, "device": "cuda", "only_folds": "", "keep_layers": 24, "max_prompts": 0}
+{"fold": 4, "stage": "full", "step": 675, "loss": 0.4165, "acc": 0.6531, "pool_only_acc": 0.6382, "mins": 94.8, "base": "models/Llama-3.1-8B", "adapter": "models/Llama-3.1-8B-L24-lora-full-x", "repeat": 5, "pool_rows": 0, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-x-nopool", "final": false, "folds": 5, "save_folds": true, "device": "cuda", "only_folds": "", "keep_layers": 24, "max_prompts": 0}
+{"fold": "all", "stage": "half", "select": 0.6313, "holdout": 0.6204, "all": 0.6291, "base": "models/Llama-3.1-8B", "adapter": "models/Llama-3.1-8B-L24-lora-full-x", "repeat": 5, "pool_rows": 0, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-x-nopool", "final": false, "folds": 5, "save_folds": true, "device": "cuda", "only_folds": "", "keep_layers": 24, "max_prompts": 0}
+{"fold": "all", "stage": "full", "select": 0.6424, "holdout": 0.6519, "all": 0.6443, "base": "models/Llama-3.1-8B", "adapter": "models/Llama-3.1-8B-L24-lora-full-x", "repeat": 5, "pool_rows": 0, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-x-nopool", "final": false, "folds": 5, "save_folds": true, "device": "cuda", "only_folds": "", "keep_layers": 24, "max_prompts": 0}
+pool only: select 0.6207 holdout 0.6019 all 0.6169; 95 min
+== done 2026-11-25 11:58:52

@@ -7,6 +7,8 @@ data a model has seen, never on the public LB. Each new member must bring its OO
 
 | Model | 5-fold CV | Public LB |
 |---|---|---|
+| Six members, all LLMs fitted on train.csv: the same with the full-train fits of Llama / Danube / Gemma (`src/latest_predict_six_center.py`, FULL_TRAIN_NEW = True) | 66.17% without the head (stacked, all-mixed OOF) | **0.639** (2026-11-25) |
+| Six members: 8B + GLM full-train fits, Llama L24 / Danube / Gemma L24 pool-only adapters, SVM, pair-centred head (`src/latest_predict_six_center.py`) | 66.24% without the head (stacked; three-member blend 65.54%) | **0.633** (2026-11-25, run just under 3 h) |
 | The same + pair-centred head on the 8B features, TF-IDF pairs, weight 0.5 (`src/latest_predict_8b_glm_svm_center.py`) | 66.9% if 2 passages per prompt, 65.8% if 80% are alone (simulated test sets, nested) | **0.624** (2026-11-22) |
 | 8B epoch-2 no-pool mix + GLM L20 mix + n-gram SVM, full-train fits, hill-climbing weights 0.219 / 0.223 / 0.558 (`src/latest_predict_8b_nopool_glm_svm.py`) | **65.54%** (stacked OOF) | **0.613** |
 | 8B mix + GLM L20 mix + n-gram SVM, full-train fits, log-prob weights 1 / 0.8 / 2.6 | 64.42% (nested) | **0.613** |
@@ -224,6 +226,46 @@ the user's go.
      (ogrellier/ntl-gemma2-9b-l24-pool): all three ready. "H2O Danube3-4B base" (ogrellier/ntl-danube3-4b-base,
      7.4 GB): uploaded 15:40-15:45, ready, 9 files (`logs/kaggle_upload_danube3_4b_base.out`);
    - on Kaggle: accept the Llama 3.1 licence, attach Llama-3.1-8B (base) and Gemma-2-9B (base) as Models.
+   **Six-member script submitted: public LB 0.633** (reported 2026-11-25; 0.624 for the three-member blend with the
+   head): +0.009, the size of the resubmission noise, for +0.70 on the 5 folds. The Kaggle run took just under 3 h
+   of the 9 (my estimate was about 2 h). First attempt stopped at the input check: the open pool was attached at
+   its latest version (231,036 rows) instead of Version 15.
+   **Full-train fits run 2026-11-24 16:32-17:37** (Llama 23 min, Danube 20 min, Gemma 22 min; clean load reports,
+   all 337 adapter tensors matched; last-500 train loss 0.38 / 0.53 / 0.34): adapters in
+   models/<name>-lora-mix-x-nopool-final/, upload folders built (ntl-llama31-8b-l24-mix-final,
+   ntl-danube3-4b-mix-final, ntl-gemma2-9b-l24-mix-final), not in any submission. **Uploaded 2026-11-25 08:45** as a new version of the three existing adapter datasets (ntl-llama31-8b-l24-pool, ntl-danube3-4b-pool, ntl-gemma2-9b-l24-pool: each now holds the pool adapter and the full-train one, <name>-lora-mix-x-nopool-final; `logs/kaggle_upload_six_adapters_v2.out`). `src/latest_predict_six_center.py` still names the pool adapters. Preparation notes (`scripts/run_llama31_8b_l24_final.sh`,
+   `scripts/run_danube3_4b_final.sh`, `scripts/run_gemma2_9b_l24_final.sh`): each pool adapter continued on all of
+   train.csv x5 without pool rows, lr 3e-5 (the 8B's recipe, 844 steps, about 30 min each). `src/qwen_mix_folds.py`
+   has never run on these models, and the recipe is not cross-validated for them (5 folds = 5 such fits per model).
+   Each script builds its upload folder but does not upload; the Kaggle script would then need the new adapter
+   names in `LLM_MEMBERS` and weights from OOF files that do not exist yet.
+   **Gemma 5-fold mixing 2026-11-25 08:47-10:19 (92 min)** (`scripts/run_gemma2_9b_l24_nopool_folds.sh`; pool
+   adapter continued on the 4 other folds x5, no pool rows, lr 3e-5): **63.47%** OOF (folds .619 .641 .635 .639 .640;
+   pool-only 62.39%, folds .606 .620 .652 .619 .623; mid-schedule 63.39%), the best single model so far (8B 62.50%).
+   OOF in `oof_mix_gemma-2-9b-L24-x-nopool_full.npy`. Six-member blend with it instead of the pool-only Gemma:
+   66.24% -> 66.46% (.659 .646 .696 .663 .658; weights 8B .139, GLM .041, SVM .328, Llama .213, Danube .132, Gemma
+   .147); five members without Danube 66.72% (.661 .644 .683 .667 .681). Inside the fold spread.
+   **Llama 5-fold mixing 2026-11-25 10:24-11:59 (95 min)** (`scripts/run_llama31_8b_l24_nopool_folds.sh`, same
+   recipe): **64.43%** OOF (folds .648 .633 .652 .635 .653; pool-only 61.69%, folds .594 .607 .648 .596 .638;
+   mid-schedule 62.90%), the best single model. OOF in `oof_mix_Llama-3.1-8B-L24-x-nopool_full.npy`. Blends (8B,
+   GLM, SVM always mixed/fold versions): + mixed Llama 66.32% (pool Llama 66.17%); + mixed Llama + mixed Gemma
+   66.39% (pool Llama + mixed Gemma 66.72%, both pool 66.13%); six members with pool Danube: mixed Llama + mixed
+   Gemma 65.79% (.641 .646 .670 .657 .675), pool Llama + mixed Gemma 66.46%, all pool 66.24%. The single models gain
+   +1.1 and +2.7 from train.csv, the blends do not: all between 65.8% and 66.7%, inside the fold spread.
+   **Second submission 2026-11-25 scored the same 0.633**: the script still named the pool adapters (the datasets'
+   Version 2 holds both); switch FULL_TRAIN_NEW added to `src/latest_predict_six_center.py` afterwards.
+   **Danube 5-fold mixing 2026-11-25 13:20-14:43 (83 min)** (`scripts/run_danube3_4b_nopool_folds.sh`): **61.83%**
+   OOF (folds .600 .583 .657 .609 .642; pool-only 60.46%, folds .570 .587 .648 .606 .612; mid-schedule 61.50%). OOF
+   in `oof_mix_h2o-danube3-4b-base-x-nopool_full.npy`. Six-member blend with Llama, Danube and Gemma all mixed:
+   **66.17%** (.656 .639 .683 .659 .671; weights 8B .121, GLM .105, SVM .457, Llama .116, Danube .093, Gemma .108)
+   against 66.24% all pool-only; pool Llama + mixed Danube + pool Gemma 67.02% (.659 .646 .696 .665 .684). All inside
+   the fold spread. `src/latest_predict_six_center.py`: FULL_TRAIN_NEW = True now also selects the all-mixed weights.
+   **Submitted with the full-train fits of Llama, Danube and Gemma: public LB 0.639** (2026-11-25; 0.633 with the
+   pool-only adapters, 0.624 for the three-member blend): +0.006 over the pool-only version, inside the +/-0.009
+   resubmission noise, for -0.07 on the 5 folds; +0.015 over the three-member blend, above the noise. That run
+   used the pool-fitted weights (SVM .397; read from the notebook source and log, kernel ogrellier/model-blend-6-centered):
+   the all-mixed weights (SVM .457) have not been submitted. In its 77 min save run, 25 min went to loading the GLM
+   base and 29 min to the Danube base (both attached as datasets); the Kaggle Models loaded in under a minute.
 4. **GLM second pool epoch, then mixing without pool rows**: the recipe that took the 8B from 61.09% to 62.50%.
    About a night on the 3090.
 5. **Pseudo-labelling the test set inside the notebook** (~4,000 in-domain rows vs 2,699 in train.csv; the run leaves

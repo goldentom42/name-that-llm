@@ -69,12 +69,19 @@ from sklearn.svm import LinearSVC
 from transformers import AutoConfig, AutoModelForSequenceClassification, AutoTokenizer
 
 ON_KAGGLE = os.path.isdir('/kaggle/input')
+# Which adapter of Llama / Danube / Gemma is used. False: the pool-only ones (<name>-lora-full-x; public LB 0.633).
+# True: the full-train fits (<name>-lora-mix-x-nopool-final: the pool adapter continued on all of train.csv x5,
+# scripts/run_*_final.sh), which need Version 2 of the three adapter datasets. The log's "inputs:" block prints the
+# adapter folder of each member: read it to know which ones a run used. The switch also selects the blend weights
+# fitted with the matching predictions (WEIGHTS below).
+FULL_TRAIN_NEW = os.environ.get('NTL_FULL_TRAIN_NEW', '0') == '1'
+_NEW = '-lora-mix-x-nopool-final' if FULL_TRAIN_NEW else '-lora-full-x'
 LLM_MEMBERS = [  # (base kind, adapter folder, Kaggle dataset)
     ('qwen8b', 'Qwen3-8B-Base-lora-mix-ep2-nopool-final', 'ntl-qwen3-8b-ep2-nopool-final'),
     ('glm', 'glm-4-9b-hf-L20-lora-mix-lr5e-5-final', 'ntl-glm4-9b-l20-mix-final'),
-    ('llama', 'Llama-3.1-8B-L24-lora-full-x', 'ntl-llama31-8b-l24-pool'),
-    ('danube', 'h2o-danube3-4b-base-lora-full-x', 'ntl-danube3-4b-pool'),
-    ('gemma', 'gemma-2-9b-L24-lora-full-x', 'ntl-gemma2-9b-l24-pool'),
+    ('llama', 'Llama-3.1-8B-L24' + _NEW, 'ntl-llama31-8b-l24-pool'),
+    ('danube', 'h2o-danube3-4b-base' + _NEW, 'ntl-danube3-4b-pool'),
+    ('gemma', 'gemma-2-9b-L24' + _NEW, 'ntl-gemma2-9b-l24-pool'),
 ]
 # Per base kind: what its config.json must say (model_type, layers, hidden_size), the layers kept at load (None =
 # all), words its path must / must not contain on Kaggle (lower case, '-' and '_' kept), a word the adapter's
@@ -96,6 +103,12 @@ SPEC = {
 # .110/.110/.549/.000/.121/.110, .109/.109/.543/.011/.120/.109, .222/.111/.222/.111/.111/.222,
 # .125/.138/.375/.237/.000/.125, .108/.098/.294/.098/.108/.294.
 WEIGHTS = {'qwen8b': 0.135, 'glm': 0.113, 'svm': 0.397, 'llama': 0.092, 'danube': 0.092, 'gemma': 0.172}
+if FULL_TRAIN_NEW:
+    # Same procedure with the 5-fold OOF predictions of the full-train recipe for Llama, Danube and Gemma
+    # (scripts/run_*_nopool_folds.sh; alone 64.43% / 61.83% / 63.47%): stacked 66.17% (folds .656 .639 .683 .659 .671).
+    # Fold weights: .164/.164/.328/.016/.164/.164, .089/.109/.594/.099/.099/.010, .100/.000/.600/.100/.100/.100,
+    # .111/.111/.333/.222/.100/.122, .143/.143/.428/.143/.001/.143.
+    WEIGHTS = {'qwen8b': 0.121, 'glm': 0.105, 'svm': 0.457, 'llama': 0.116, 'danube': 0.093, 'gemma': 0.108}
 MAXLEN = 384  # training's max length
 POOL_ROWS = 212_623  # open pool Kaggle Version 15, the one the SVM's CV and blend weights were computed with
 MEMORY_PER_GPU = os.environ.get('NTL_GPU_MEM', '9.5GiB')  # enough for half the weights, with room for activations on each 15 GB card
@@ -465,6 +478,7 @@ def main():
     out_path = os.environ.get('NTL_OUT', '/kaggle/working/submission.parquet' if ON_KAGGLE else 'submission.parquet')
     bs = int(os.environ.get('NTL_BATCH', 16))
     max_memory = {i: MEMORY_PER_GPU for i in range(n_gpu)}
+    print(f'Llama / Danube / Gemma adapters: {"full-train fits" if FULL_TRAIN_NEW else "pool-only"}', flush=True)
     print(f'data={data_dir} gpus={n_gpu} batch={bs} out={out_path} weights={WEIGHTS} centred head: a={CENTER_A} l2={CENTER_L2}', flush=True)
     skip_svm = os.environ.get('NTL_SKIP_SVM') == '1'
     inputs = preflight(data_dir, 18, skip_svm)  # every path and file checked before the slow parts

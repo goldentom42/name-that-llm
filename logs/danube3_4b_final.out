@@ -1,0 +1,19 @@
+== H2O Danube3-4B base full-train fit: start 2026-11-24 16:55:00
+Loading weights:   0%|          | 0/218 [00:00<?, ?it/s]Loading weights: 100%|██████████| 218/218 [00:00<00:00, 3377.99it/s]
+[transformers] [1mLlamaForSequenceClassification LOAD REPORT[0m from: models/h2o-danube3-4b-base
+Key            | Status     | 
+---------------+------------+-
+lm_head.weight | UNEXPECTED | 
+score.weight   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+adapter models/h2o-danube3-4b-base-lora-full-x loaded: 337 tensors match the file (worst relative difference 0.0022)
+fold 0: train rows 2699 x5 + pool 0 = 13495, 844 steps
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+step 50/844: loss 1.0265, 1.60 s/step -> 22 min for this fit, peak 10.5 GiB
+step 200/844: loss 0.8754, 1.43 s/step -> 20 min for this fit, peak 10.7 GiB
+saved models/h2o-danube3-4b-base-lora-mix-x-nopool-final: 844 steps, last-500 loss 0.5270, 20 min
+== fit done 2026-11-24 17:15:15
+== upload folder ready: upload/ntl-danube3-4b-mix-final (not uploaded)

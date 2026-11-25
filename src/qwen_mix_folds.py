@@ -128,7 +128,7 @@ def main():
             model.train(); return out
 
         print(f'fold {f}: train rows {len(tr)} x{a.repeat} + pool {len(pool)} = {len(ids)}, {steps} steps', flush=True)
-        model.train(); n = 0; run_loss = []
+        model.train(); n = 0; run_loss = []; t0 = time.time()
         for idx in bucketed_batches(lens, a.bs, rng):
             with torch.autocast(a.device, dtype=torch.bfloat16):
                 lg = model(**pad([ids[i] for i in idx])).logits
@@ -137,6 +137,8 @@ def main():
             if not torch.isfinite(loss): raise RuntimeError('non-finite loss')
             loss.backward(); torch.nn.utils.clip_grad_norm_([p for p in model.parameters() if p.requires_grad], 1.0)
             opt.step(); sch.step(); opt.zero_grad(set_to_none=True); run_loss.append(loss.item()); n += 1
+            if n in (50, 200):  # measured speed, to check a launch
+                el = time.time() - t0; print(f'step {n}/{steps}: loss {np.mean(run_loss[-50:]):.4f}, {el / n:.2f} s/step -> {el / n * steps / 60:.0f} min for this fit, peak {torch.cuda.max_memory_allocated() / 2**30:.1f} GiB', flush=True)
             if not a.final and n in (steps // 2, steps):
                 stage = 'half' if n < steps else 'full'; P = predict(); oof[stage][te] = P
                 ok, ok0 = P.argmax(1) == y_t[te], base[te].argmax(1) == y_t[te]

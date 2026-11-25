@@ -1,0 +1,19 @@
+== Llama-3.1-8B (first 24 layers) full-train fit: start 2026-11-24 16:31:58
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  86%|████████▌ | 249/290 [00:00<00:00, 2468.87it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 2612.13it/s]
+[transformers] [1mLlamaForSequenceClassification LOAD REPORT[0m from: models/Llama-3.1-8B
+Key            | Status     | 
+---------------+------------+-
+lm_head.weight | UNEXPECTED | 
+score.weight   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+adapter models/Llama-3.1-8B-L24-lora-full-x loaded: 337 tensors match the file (worst relative difference 0.003)
+fold 0: train rows 2699 x5 + pool 0 = 13495, 844 steps
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+step 50/844: loss 0.9775, 1.77 s/step -> 25 min for this fit, peak 14.2 GiB
+step 200/844: loss 0.8327, 1.61 s/step -> 23 min for this fit, peak 14.8 GiB
+saved models/Llama-3.1-8B-L24-lora-mix-x-nopool-final: 844 steps, last-500 loss 0.3839, 23 min
+== fit done 2026-11-24 16:55:00
+== upload folder ready: upload/ntl-llama31-8b-l24-mix-final (not uploaded)
