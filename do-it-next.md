@@ -7,24 +7,35 @@ data a model has seen, never on the public LB. Each new member must bring its OO
 
 | Model | 5-fold CV | Public LB |
 |---|---|---|
-| Six members, all LLMs fitted on train.csv: the same with the full-train fits of Llama / Danube / Gemma (`src/latest_predict_six_center.py`, FULL_TRAIN_NEW = True) | 66.17% without the head (stacked, all-mixed OOF) | **0.639** (2026-11-25) |
-| Six members: 8B + GLM full-train fits, Llama L24 / Danube / Gemma L24 pool-only adapters, SVM, pair-centred head (`src/latest_predict_six_center.py`) | 66.24% without the head (stacked; three-member blend 65.54%) | **0.633** (2026-11-25, run just under 3 h) |
-| The same + pair-centred head on the 8B features, TF-IDF pairs, weight 0.5 (`src/latest_predict_8b_glm_svm_center.py`) | 66.9% if 2 passages per prompt, 65.8% if 80% are alone (simulated test sets, nested) | **0.624** (2026-11-22) |
-| 8B epoch-2 no-pool mix + GLM L20 mix + n-gram SVM, full-train fits, hill-climbing weights 0.219 / 0.223 / 0.558 (`src/latest_predict_8b_nopool_glm_svm.py`) | **65.54%** (stacked OOF) | **0.613** |
-| 8B mix + GLM L20 mix + n-gram SVM, full-train fits, log-prob weights 1 / 0.8 / 2.6 | 64.42% (nested) | **0.613** |
-| Qwen3-8B, mixing from the 2nd-epoch adapter without pool rows, 5-fold | **62.50%** | |
-| Qwen3-8B, mixing, 5-fold average | **61.09%** | **0.593** |
+| Six members, all LLMs fitted on train.csv, weights fitted on the all-mixed OOF (SVM .457; `src/latest_predict_six_center.py`, FULL_TRAIN_NEW = True) | 0.6617 without the head (stacked, all-mixed OOF) | **0.642** (2026-11-26) |
+| Six members, all LLMs fitted on train.csv: same adapters but the weights fitted on the pool-only OOF (SVM .397) (`src/latest_predict_six_center.py`, FULL_TRAIN_NEW = True) | weights not matched to these adapters | **0.639** (2026-11-25) |
+| Six members: 8B + GLM full-train fits, Llama L24 / Danube / Gemma L24 pool-only adapters, SVM, pair-centred head (`src/latest_predict_six_center.py`) | 0.6624 without the head (stacked; three-member blend 0.6554) | **0.633** (2026-11-25, run just under 3 h) |
+| The same + pair-centred head on the 8B features, TF-IDF pairs, weight 0.5 (`src/latest_predict_8b_glm_svm_center.py`) | 0.669 if 2 passages per prompt, 0.658 if 80% are alone (simulated test sets, nested) | **0.624** (2026-11-22) |
+| 8B epoch-2 no-pool mix + GLM L20 mix + n-gram SVM, full-train fits, hill-climbing weights 0.219 / 0.223 / 0.558 (`src/latest_predict_8b_nopool_glm_svm.py`) | **0.6554** (stacked OOF) | **0.613** |
+| 8B mix + GLM L20 mix + n-gram SVM, full-train fits, log-prob weights 1 / 0.8 / 2.6 | 0.6442 (nested) | **0.613** |
+| Qwen3-8B, mixing from the 2nd-epoch adapter without pool rows, 5-fold | **0.6250** | |
+| Qwen3-8B, mixing, 5-fold average | **0.6109** | **0.593** |
 | Qwen3-8B, mixing, full-train fit | | 0.591 |
-| Qwen3-4B, mixing, 5-fold average | 60.35% | 0.578 |
-| GLM-4-9B first 20 layers, mixing (from the lr 5e-5 pool adapter) | 59.87% | |
-| Qwen3-8B, pool only, 2nd epoch (lr 5e-5 from the epoch-1 adapter, seed 1; never saw train.csv) | **61.75%** | |
-| Qwen3-8B, mixing from the 2nd-epoch adapter, 5-fold | 61.31% | |
-| Qwen3-8B, pool only | 60.09% | 0.569 |
-| Qwen3-Embedding-8B, pool only (train.csv, unseen) | 58.73% | 0.564 |
+| Qwen3-4B, mixing, 5-fold average | 0.6035 | 0.578 |
+| GLM-4-9B first 20 layers, mixing (from the lr 5e-5 pool adapter) | 0.5987 | |
+| Qwen3-8B, pool only, 2nd epoch (lr 5e-5 from the epoch-1 adapter, seed 1; never saw train.csv) | **0.6175** | |
+| Qwen3-8B, mixing from the 2nd-epoch adapter, 5-fold | 0.6131 | |
+| Qwen3-8B, pool only | 0.6009 | 0.569 |
+| Qwen3-Embedding-8B, pool only (train.csv, unseen) | 0.5873 | 0.564 |
 | 50/50 Qwen3-8B + Qwen3-Embedding-8B full-train fits | | 0.591 |
-| Qwen2.5-1.5B, mixing, 5-fold average | 58.65% | 0.560 |
-| ModernBERT LoRA, 5-fold average | 57.05% | 0.554 |
-| 4-view n-gram LinearSVC, C=0.1, full-train fit (LB) | 51.93% | 0.444 |
+| Qwen2.5-1.5B, mixing, 5-fold average | 0.5865 | 0.560 |
+| ModernBERT LoRA, 5-fold average | 0.5705 | 0.554 |
+| 4-view n-gram LinearSVC, C=0.1, full-train fit (LB) | 0.5193 | 0.444 |
+
+Scores are written as on the leaderboard (0.642 = 64.2% balanced accuracy) in this table and the comparison below;
+the detailed notes further down still use percent.
+
+Three members -> six members, same scale on both sides:
+
+| | Three members | Six members | Gain | Noise |
+|---|---|---|---|---|
+| Public LB | 0.624 | 0.642 | +0.018 | ±0.009 (same model resubmitted) |
+| 5-fold CV | 0.6554 | 0.6617 | +0.0063 | ±0.013 to 0.018 (spread between folds; the fold-by-fold gain is not computed) |
 
 Qwen3-8B mix folds: .609 .617 .617 .611 .601 (std 0.006). Plain average of the 4B and 8B OOF: 62.17% (agreement 72%).
 SVM folds: .474 .513 .539 .524 .547. 4B + 8B + SVM, nested weights: **64.05%** (folds .622 .620 .644 .650 .665).
@@ -266,6 +277,33 @@ the user's go.
    used the pool-fitted weights (SVM .397; read from the notebook source and log, kernel ogrellier/model-blend-6-centered):
    the all-mixed weights (SVM .457) have not been submitted. In its 77 min save run, 25 min went to loading the GLM
    base and 29 min to the Danube base (both attached as datasets); the Kaggle Models loaded in under a minute.
+   **New public data inspected 2026-11-25** (downloads in `data/ext/`, latest open pool in `data/open_pool_latest/`,
+   238,750 rows; compared with pool Versions 15 + 18 and `extra_rows.parquet`): 10,260 unique passages new to us.
+   - tadeuhayashida/ntl-gen003-claude-panel: 5,955 (claude-opus-4-6 / 4-8 / 5, claude-sonnet-5, ~1,490 each; a system
+     prompt was used; all opus-4-8 rows fail the author's audit flag); 5,927 of them are in the latest open pool;
+   - coltondowning/ntl-panel-completion: 1,745 (gemini-3.7-flash 1,134, qwen3.8-max 611: the two scarcest pool
+     classes, +32% and +13%; OpenRouter with the provider pinned, no system prompt); not in the open pool;
+   - ankiteshtiwari/ntl-blocks-v1: 1,800 (claude-sonnet-5 900, gemini-3.6-flash 900; Kaggle proxy);
+   - latest open pool, other new rows: 760 (beroli generated panels; Kaggle proxy);
+   - Hugging Face HLDKNotFound/name-that-llm-dataset: nothing new (open pool rows + train.csv itself).
+   Nothing new for claude-fable-5, glm-5.3, glm-5.3-flash, kimi-k3. Not used in any training yet.
+   **SVM test with the Panel Completion rows, 2026-11-25** (`src/svm_panel_folds.py`, `logs/svm_panel_folds.out`;
+   all 1,745 rows kept, weight 0.5, none near a train.csv passage): SVM 51.93% -> 51.97% (.472 .507 .543 .528 .548);
+   gemini-3.7-flash recall 27.3% -> 30.7% (5 passages), qwen3.8-max 71.3% -> 68.0%; three-member blend 65.54% ->
+   65.02%, six-member all-mixed blend 66.17% -> 66.31% (.659 .643 .681 .665 .668). No gain: the LLM test with these
+   rows was conditional on this one and is not run.
+   **1.5B pool epoch with the new rows, run 2026-11-26 06:57-09:26 (147 min): no gain** (`scripts/run_qwen15_full_new.sh`,
+   `logs/qwen15_full_new.out`): 0.5776 on train.csv at the eighth evaluation (the saved adapter) against 0.5765 for the pool
+   alone, +0.001; at the very last step 0.5769 against 0.5765. Same argmax on 81% of rows. At 12...100% of the epoch: 0.3442 / 0.4516 /
+   0.4880 / 0.5098 / 0.5376 / 0.5598 / 0.5721 / 0.5776 (pool alone 0.3979 / 0.4461 / 0.4761 / 0.5320 / 0.5443 / 0.5632 /
+   0.5665 / 0.5765). Recall of the classes that got rows: sonnet-5 0.673 -> 0.700, opus-4-6 0.807 -> 0.820, opus-4-8
+   0.647 -> 0.653, opus-5 0.787 -> 0.793, qwen3.8-max 0.733 -> 0.747, gemini-3.7-flash 0.227 -> 0.213, gemini-3.6-flash
+   0.687 -> 0.660; classes without new rows move as much (gpt-5.5 +0.053, gpt-5.6-luna -0.053). One run against one
+   run. Adapter models/Qwen2.5-1.5B-lora-full-new, predictions val_Qwen2.5-1.5B-lora-full-new.npy. Preparation:
+   `src/build_new_rows.py` -> `data/ext/new_rows.parquet`, 10,207 rows (claude_panel 5,955, panel 1,745, blocks1 1,747
+   after 23 rows near a train.csv passage and 30 outside 36-275 words were dropped, pool_latest 760);
+   `train_qwen_lora.py --new <groups>`; pool Version 15 + new rows = 222,830 rows, 13,927 steps, about 155 min.
+   Reference: models/Qwen2.5-1.5B-lora-full (pool alone, 57.65% on train.csv, 148 min).
 4. **GLM second pool epoch, then mixing without pool rows**: the recipe that took the 8B from 61.09% to 62.50%.
    About a night on the 3090.
 5. **Pseudo-labelling the test set inside the notebook** (~4,000 in-domain rows vs 2,699 in train.csv; the run leaves
