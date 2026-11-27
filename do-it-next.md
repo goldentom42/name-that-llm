@@ -7,6 +7,8 @@ data a model has seen, never on the public LB. Each new member must bring its OO
 
 | Model | 5-fold CV | Public LB |
 |---|---|---|
+| Seven members, same as the row below but head weight 0.75 (`src/latest_predict_seven_center.py` as committed) | 0.6672 without the head; head at 0.75 vs 0.5: +0.0000 to +0.0045 on the simulated test sets | **0.644** (2026-11-27; best so far; +0.003 over the same blend at 0.5, +0.002 over six members, both inside the ±0.009 noise) |
+| Seven members: the six below + Mistral-7B-v0.3 L24 (schedule-free mixing), all full-train fits, weights fitted on the seven-member all-mixed OOF (`src/latest_predict_seven_center.py`), head weight still 0.5 (the 0.75 re-tune not yet submitted) | 0.6672 without the head (six members 0.6617: +0.0055) | 0.641 (2026-11-27; six members 0.642: -0.001, inside the ±0.009 noise) |
 | Six members, all LLMs fitted on train.csv, weights fitted on the all-mixed OOF (SVM .457; `src/latest_predict_six_center.py`, FULL_TRAIN_NEW = True) | 0.6617 without the head (stacked, all-mixed OOF) | **0.642** (2026-11-26) |
 | Six members, all LLMs fitted on train.csv: same adapters but the weights fitted on the pool-only OOF (SVM .397) (`src/latest_predict_six_center.py`, FULL_TRAIN_NEW = True) | weights not matched to these adapters | **0.639** (2026-11-25) |
 | Six members: 8B + GLM full-train fits, Llama L24 / Danube / Gemma L24 pool-only adapters, SVM, pair-centred head (`src/latest_predict_six_center.py`) | 0.6624 without the head (stacked; three-member blend 0.6554) | **0.633** (2026-11-25, run just under 3 h) |
