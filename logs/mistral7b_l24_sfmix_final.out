@@ -1,0 +1,20 @@
+== Mistral-7B-v0.3 (first 24 layers) full-train fit: start 2026-11-27 10:35:48
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 3872.07it/s]
+[transformers] [1mMistralForSequenceClassification LOAD REPORT[0m from: models/Mistral-7B-v0.3
+Key            | Status     | 
+---------------+------------+-
+lm_head.weight | UNEXPECTED | 
+score.weight   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+adapter models/Mistral-7B-v0.3-L24-lora-full-sf loaded: 337 tensors match the file (worst relative difference 0.0034)
+optimizer: schedule-free AdamW, lr 3e-05, weight decay 0.01, warm-up 42 steps, no schedule
+fold 0: train rows 2699 x5 + pool 0 = 13495, 844 steps
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+step 50/844: loss 1.0098, 2.03 s/step -> 29 min for this fit, peak 13.9 GiB
+step 200/844: loss 0.8315, 1.84 s/step -> 26 min for this fit, peak 14.1 GiB
+saved models/Mistral-7B-v0.3-L24-lora-mix-sfmix-nopool-final: 844 steps, last-500 loss 0.3499, 26 min
+== fit done 2026-11-27 11:01:51
+== upload folder ready: upload/ntl-mistral7b-l24-mix-final (not uploaded)

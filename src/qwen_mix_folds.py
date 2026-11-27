@@ -72,6 +72,7 @@ def main():
     ap.add_argument('--final', action='store_true', help='train once on all train.csv rows + pool, save the adapter')
     ap.add_argument('--folds', type=int, default=2)
     ap.add_argument('--save_folds', action='store_true', help='save each fold (adapter + predictions); a rerun skips finished folds')
+    ap.add_argument('--opt', default='adamw', choices=['adamw', 'sf'], help='adamw: AdamW + cosine schedule with 5%% warm-up (default); sf: schedule-free AdamW (schedulefree package), same lr / weight decay / warm-up steps, no schedule; predictions and saved adapters use its averaged weights')
     ap.add_argument('--device', default='cuda')
     ap.add_argument('--only_folds', default='', help='comma list, e.g. 0: run only these folds (needs --save_folds; no OOF files written)')
     ap.add_argument('--keep_layers', type=int, default=0, help='keep only the first N decoder layers (0 = all), as the pool run did; adds -L<N> to the names')
@@ -113,9 +114,15 @@ def main():
         y = np.concatenate([y_p, np.tile(y_t[tr], a.repeat)])
         w = np.concatenate([w_p, np.ones(len(tr) * a.repeat)]).astype(np.float32)
         lens = np.array([len(x) for x in ids])
-        opt = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=a.lr, weight_decay=0.01, fused=True)
         steps = (len(ids) + a.bs - 1) // a.bs
-        sch = get_cosine_schedule_with_warmup(opt, steps // 20, steps)
+        if a.opt == 'sf':  # as in train_qwen_lora.py: opt.eval() before every prediction / adapter save, opt.train() after
+            import schedulefree
+            opt = schedulefree.AdamWScheduleFree([p for p in model.parameters() if p.requires_grad], lr=a.lr, weight_decay=0.01, warmup_steps=steps // 20)
+            sch = None; opt.train()
+            print(f'optimizer: schedule-free AdamW, lr {a.lr:g}, weight decay 0.01, warm-up {steps // 20} steps, no schedule', flush=True)
+        else:
+            opt = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=a.lr, weight_decay=0.01, fused=True)
+            sch = get_cosine_schedule_with_warmup(opt, steps // 20, steps)
         pad = lambda seqs: tok.pad({'input_ids': seqs}, return_tensors='pt').to(a.device)
 
         @torch.no_grad()
@@ -136,15 +143,18 @@ def main():
                     * torch.tensor(w[idx], device=a.device)).mean()
             if not torch.isfinite(loss): raise RuntimeError('non-finite loss')
             loss.backward(); torch.nn.utils.clip_grad_norm_([p for p in model.parameters() if p.requires_grad], 1.0)
-            opt.step(); sch.step(); opt.zero_grad(set_to_none=True); run_loss.append(loss.item()); n += 1
+            opt.step(); sch and sch.step(); opt.zero_grad(set_to_none=True); run_loss.append(loss.item()); n += 1
             if n in (50, 200):  # measured speed, to check a launch
                 el = time.time() - t0; print(f'step {n}/{steps}: loss {np.mean(run_loss[-50:]):.4f}, {el / n:.2f} s/step -> {el / n * steps / 60:.0f} min for this fit, peak {torch.cuda.max_memory_allocated() / 2**30:.1f} GiB', flush=True)
             if not a.final and n in (steps // 2, steps):
+                if a.opt == 'sf': opt.eval()  # averaged weights
                 stage = 'half' if n < steps else 'full'; P = predict(); oof[stage][te] = P
+                if a.opt == 'sf': opt.train()
                 ok, ok0 = P.argmax(1) == y_t[te], base[te].argmax(1) == y_t[te]
                 r = dict(fold=f, stage=stage, step=n, loss=round(float(np.mean(run_loss)), 4), acc=round(ok.mean(), 4),
                          pool_only_acc=round(ok0.mean(), 4), mins=round((time.time() - T) / 60, 1), **vars(a))
                 print(json.dumps(r), flush=True); log.write(json.dumps(r) + '\n'); log.flush(); os.fsync(log.fileno()); run_loss = []
+        if a.opt == 'sf': opt.eval()  # the adapters saved below hold the averaged weights
         if a.final:
             out = f'models/{base_name}-lora-mix{a.tag}'; model.save_pretrained(out)
             print(f'saved {out}: {n} steps, last-500 loss {np.mean(run_loss[-500:]):.4f}, {(time.time() - T) / 60:.0f} min', flush=True); return

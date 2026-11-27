@@ -304,6 +304,81 @@ the user's go.
    after 23 rows near a train.csv passage and 30 outside 36-275 words were dropped, pool_latest 760);
    `train_qwen_lora.py --new <groups>`; pool Version 15 + new rows = 222,830 rows, 13,927 steps, about 155 min.
    Reference: models/Qwen2.5-1.5B-lora-full (pool alone, 57.65% on train.csv, 148 min).
+   **Optimizer test, run 2026-11-26 10:05-12:26 (140 min): no gain** (`scripts/run_qwen15_full_sf.sh`,
+   `logs/qwen15_full_sf.out`): Qwen2.5-1.5B pool epoch with schedule-free AdamW (`train_qwen_lora.py --opt sf`,
+   schedulefree 1.4.1) in place of AdamW + cosine schedule; same lr 1e-4, weight decay, 664 warm-up steps, seed and
+   data (pool alone, 13,289 steps). 0.5743 on train.csv at the eighth evaluation against 0.5765 for the reference
+   (last step 0.5739 vs 0.5765). At 12...100%: 0.4383 / 0.4805 / 0.5124 / 0.5446 / 0.5546 / 0.5572 / 0.5654 / 0.5743
+   (reference 0.3979 / 0.4461 / 0.4761 / 0.5320 / 0.5443 / 0.5632 / 0.5665 / 0.5765): ahead by 0.03-0.04 in the first
+   third (averaged weights), level from 75% on. Same speed as AdamW (26.2 rows/s). One run against one run; lr 2e-4
+   not tried. Adapter models/Qwen2.5-1.5B-lora-full-sf, predictions val_Qwen2.5-1.5B-lora-full-sf.npy.
+   **Mistral-7B-v0.3 pilot prepared 2026-11-26, not run** (`scripts/run_mistral7b_l24_pilot.sh`): new family, base
+   model, first 24 of 32 layers (same shape as Llama-3.1-8B: width 4096, MLP 14336), the 50,000 pool rows and settings
+   of the other pilots, about 1h30-1h40. Base in models/Mistral-7B-v0.3 from the public Kaggle model
+   alexchilton/mistral-7b-v0-3-base (the three weight shards and tokenizer.model have the sha256 published by
+   mistralai/Mistral-7B-v0.3 on HF; the HF repo is gated; the official mistral-ai/mistral on Kaggle is v0.1 only).
+   CPU checks: MistralForSequenceClassification known to transformers 5.22.1, tokenizer loads (no pad token -> eos,
+   BOS first, no EOS), train.csv 168 tokens on average (0.4% at the 384 limit). Pilots to beat: Llama L24 0.5387,
+   Qwen3-14B L24 0.5291, Qwen3-8B 0.5220, GLM L20 0.5180. Kaggle availability reported by the user 2026-11-26: Mistral
+   and Ministral 3 yes, Gemma-3 yes, Phi-3 yes; Phi-4, Yi and SmolLM would need a dataset upload. Next candidate:
+   Phi-4-mini.
+   **Mistral-7B-v0.3 L24 pool epoch done 2026-11-26 12:49-19:45 (415 min, 8.9 rows/s, peak 13.8 GiB)**
+   (`scripts/run_mistral7b_l24_full_sf.sh`, `logs/mistral7b_l24_full_sf.out`; pool alone, 212,623 rows, no extra and
+   no new rows, schedule-free AdamW lr 1e-4, no pilot first): **0.6184** on train.csv at the eighth evaluation, 0.6195
+   at the last step (the saved adapter). At 12...100%: 0.4920 / 0.5521 / 0.5658 / 0.5847 / 0.5950 / 0.6028 / 0.6121 /
+   0.6184. Pool-only scores of the others: Gemma 0.6239, Llama 0.6169, Danube 0.6046, Qwen3-8B 0.6009 (the first
+   three with the extra rows and AdamW + cosine, so not like for like). Agreement with Llama 0.749, Gemma 0.739,
+   Danube 0.728, 8B mix 0.675, GLM mix 0.674, SVM 0.550. Weakest classes as elsewhere (glm-5.3 0.21,
+   gemini-3.7-flash 0.22). Nested hill-climbing blend, six pool-only members + Mistral: 0.6624 -> **0.6654**
+   (.657 .637 .698 .656 .679 vs .661 .648 .687 .650 .666), inside the fold spread; weights 8B .130, GLM .119,
+   SVM .324, Llama .107, Danube .073, Gemma .109, Mistral .139. Not done: mixing on train.csv (full-train fit and
+   5-fold OOF, as for the other three), Kaggle loader support for Mistral, upload of the adapter.
+   **Weak classes, seven-member blend OOF (2026-11-26, diagnostic)**: recall glm-5.3 0.28, gemini-3.7-flash 0.30,
+   glm-5.3-flash 0.46, claude-fable-5 0.50 (0.040 / 0.039 / 0.030 / 0.028 of the score lost). 50% of gemini-3.7-flash
+   goes to 3.8-flash (predicted 0.55x / 1.44x as often as they should be); glm-5.3 goes 28% to glm-5.3-flash and 17%
+   to claude-fable-5. A nested per-class bias does not help (0.6654 -> 0.6617 on 3.7-flash, 0.6665 on glm-5.3): the
+   blend barely separates the pairs (AUC 0.68 and 0.64). Pair accuracy 3.7 vs 3.8 on the 300 train.csv passages:
+   blend 0.617, 8B mix OOF 0.650, Qwen3-8B pool 0.630, Gemma 0.600, SVM 0.593, Llama 0.580, Mistral 0.570; pool-only
+   models lean to 3.8-flash (3.7 recall 0.27-0.43), the model that saw train.csv does not (0.62 / 0.68).
+   **Specialist gemini-3.7-flash / 3.8-flash, run 2026-11-27 07:01-07:50 (48 min): no use**
+   (`scripts/run_llama31_8b_l24_spec_gem37_38.sh`, `train_qwen_lora.py --classes`, `logs/llama31_8b_l24_spec_gem37_38.out`):
+   Llama-3.1-8B L24, 2-output head, the 26,049 pool rows of the two classes (3,541 + 22,508), one epoch. Pair accuracy
+   on the 300 train.csv passages at 25 / 50 / 75 / 100%: 0.520 / 0.517 / 0.567 / 0.577 (saved adapter: the 75% one,
+   0.567), below every existing model. Training loss 1.15 / 0.96 / 0.77 / 0.66 per quarter (0.69 = guessing): it
+   barely fits its own pool rows. The re-split after the blend was not built. Every model before -> after mixing on
+   train.csv, pair accuracy (3.7 / 3.8 recall): Qwen3-8B 0.603 (0.40 / 0.81) -> 0.650 (0.62 / 0.68), GLM 0.577 ->
+   0.600, Llama 0.580 (0.29 / 0.87) -> 0.660 (0.69 / 0.63), Gemma 0.600 -> 0.640, Danube 0.580 -> 0.633: the pool
+   leans every model to 3.8-flash, train.csv removes the lean, nobody passes 0.66.
+   **Mistral mixing on train.csv, started 2026-11-27 07:52, stopped by the user at 08:42 after 2 of 5 folds**
+   (`scripts/run_mistral7b_l24_nopool_folds.sh`, then `scripts/run_mistral7b_l24_final.sh`, which never started;
+   usual recipe: train.csv x5, no pool rows, lr 3e-5, AdamW + cosine; 20 min per fold): fold 0 pool-only 0.600 ->
+   0.600, fold 1 0.622 -> 0.591; at mid-fit 0.552 and 0.569, below the starting adapter (Llama, Gemma and Danube were
+   above theirs at mid-fit and gained +0.054 / +0.013 / +0.030 on fold 0). Unverified suspect: the hand-over from the
+   schedule-free adapter (averaged weights) to a fresh AdamW run. Folds 0 and 1 are saved in
+   models/Mistral-7B-v0.3-L24-lora-mix-sf-nopool-fold{0,1} (a rerun would skip them); no OOF file, no final adapter.
+   **Mistral 5-fold mixing with schedule-free AdamW, done 2026-11-27 08:43-10:30 (107 min)**
+   (`scripts/run_mistral7b_l24_sfmix_folds.sh`, `qwen_mix_folds.py --opt sf`, `logs/mistral7b_l24_sfmix_folds.out`;
+   same recipe, lr 3e-5 constant, averaged weights): OOF **0.6147** against 0.6195 pool-only; per fold pool-only ->
+   mixed 0.600 -> 0.602, 0.622 -> 0.585, 0.643 -> 0.637, 0.619 -> 0.615, 0.614 -> 0.635. Mixing does not help this
+   adapter with either optimizer (the mid-fit drop is smaller with schedule-free: 0.593 / 0.593 vs 0.552 / 0.569).
+   On folds 0-3, 595 of 2,160 passages change prediction (193 fixed, 217 broken): gemini-3.8-flash 0.750 -> 0.475
+   (predicted 195 -> 100 times), qwen3.8-max 0.792 -> 0.667, gemini-3.7-flash 0.250 -> 0.483, glm-5.3 0.208 -> 0.350.
+   Nested blend, six all-mixed members 0.6617 (.656 .639 .683 .659 .671): + mixed Mistral **0.6672** (.648 .654 .706
+   .659 .669; weights 8B .249, GLM .101, SVM .242, Llama .073, Danube .089, Gemma .125, Mistral .120); + pool-only
+   Mistral 0.6605 (.659 .644 .689 .652 .658). Both inside the fold spread. OOF file
+   oof_mix_Mistral-7B-v0.3-L24-sfmix-nopool_full.npy.
+   **Full-train fit with the same recipe done 2026-11-27 10:35-11:01 (26 min)** (`scripts/run_mistral7b_l24_sfmix_final.sh`):
+   models/Mistral-7B-v0.3-L24-lora-mix-sfmix-nopool-final, copied to upload/ntl-mistral7b-l24-mix-final (not uploaded).
+   **Seven-member Kaggle script prepared 2026-11-27, not run on Kaggle** (`src/latest_predict_seven_center.py`: the
+   six members with their full-train adapters, no switch, plus Mistral L24; weights 8B .249, GLM .101, SVM .242,
+   Llama .073, Danube .089, Gemma .125, Mistral .120; input check also refuses Mistral v0.1 (vocabulary) and Instruct
+   (path) and compares Mistral's tokenizer ids with training's). **Adapter uploaded**: private dataset "NTL Mistral-7B
+   L24 mix final LoRA" (`ogrellier/ntl-mistral7b-l24-mix-final`, ready, `logs/kaggle_upload_mistral7b_mix_final.out`).
+   New notebook inputs: that dataset and the Kaggle Model alexchilton/mistral-7b-v0-3-base. Input check passes locally
+   on CPU with the upload folder. **Local check of Mistral through the Kaggle loader, run
+   2026-11-27, passed** (`scripts/check_seven_center_local.sh`, `logs/check_seven_center_local.out`; fp16, hooks, cut
+   at load, 1.5 min per pass on the 3090): pool adapter 0.6198 here against 0.6194 in training, same argmax on 99.15%
+   of rows, 0 rows redone in bf16; full-train adapter read from the upload folder 0.9893 on train.csv (seen).
 4. **GLM second pool epoch, then mixing without pool rows**: the recipe that took the 8B from 61.09% to 62.50%.
    About a night on the 3090.
 5. **Pseudo-labelling the test set inside the notebook** (~4,000 in-domain rows vs 2,699 in train.csv; the run leaves

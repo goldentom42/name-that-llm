@@ -1,0 +1,47 @@
+== Mistral-7B-v0.3 L24 mixing, no pool rows, 5 folds: start 2026-11-27 07:52:49
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  42%|████▏     | 121/290 [00:00<00:00, 1195.75it/s]Loading weights:  83%|████████▎ | 241/290 [00:00<00:00, 1140.29it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1171.26it/s]
+[transformers] [1mMistralForSequenceClassification LOAD REPORT[0m from: models/Mistral-7B-v0.3
+Key            | Status     | 
+---------------+------------+-
+lm_head.weight | UNEXPECTED | 
+score.weight   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+adapter models/Mistral-7B-v0.3-L24-lora-full-sf loaded: 337 tensors match the file (worst relative difference 0.0034)
+fold 0: train rows 2159 x5 + pool 0 = 10795, 675 steps
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+step 50/675: loss 1.1409, 1.74 s/step -> 20 min for this fit, peak 14.1 GiB
+step 200/675: loss 0.7763, 1.77 s/step -> 20 min for this fit, peak 14.1 GiB
+{"fold": 0, "stage": "half", "step": 337, "loss": 0.8923, "acc": 0.5519, "pool_only_acc": 0.6, "mins": 10.5, "base": "models/Mistral-7B-v0.3", "adapter": "models/Mistral-7B-v0.3-L24-lora-full-sf", "repeat": 5, "pool_rows": 0, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-sf-nopool", "final": false, "folds": 5, "save_folds": true, "device": "cuda", "only_folds": "", "keep_layers": 24, "max_prompts": 0}
+{"fold": 0, "stage": "full", "step": 675, "loss": 0.2946, "acc": 0.6, "pool_only_acc": 0.6, "mins": 21.5, "base": "models/Mistral-7B-v0.3", "adapter": "models/Mistral-7B-v0.3-L24-lora-full-sf", "repeat": 5, "pool_rows": 0, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-sf-nopool", "final": false, "folds": 5, "save_folds": true, "device": "cuda", "only_folds": "", "keep_layers": 24, "max_prompts": 0}
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 3211.17it/s]
+[transformers] [1mMistralForSequenceClassification LOAD REPORT[0m from: models/Mistral-7B-v0.3
+Key            | Status     | 
+---------------+------------+-
+lm_head.weight | UNEXPECTED | 
+score.weight   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+adapter models/Mistral-7B-v0.3-L24-lora-full-sf loaded: 337 tensors match the file (worst relative difference 0.0034)
+fold 1: train rows 2159 x5 + pool 0 = 10795, 675 steps
+step 50/675: loss 1.1194, 1.73 s/step -> 19 min for this fit, peak 15.6 GiB
+step 200/675: loss 0.8337, 1.86 s/step -> 21 min for this fit, peak 15.6 GiB
+{"fold": 1, "stage": "half", "step": 337, "loss": 0.8532, "acc": 0.5685, "pool_only_acc": 0.6222, "mins": 31.9, "base": "models/Mistral-7B-v0.3", "adapter": "models/Mistral-7B-v0.3-L24-lora-full-sf", "repeat": 5, "pool_rows": 0, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-sf-nopool", "final": false, "folds": 5, "save_folds": true, "device": "cuda", "only_folds": "", "keep_layers": 24, "max_prompts": 0}
+{"fold": 1, "stage": "full", "step": 675, "loss": 0.3129, "acc": 0.5907, "pool_only_acc": 0.6222, "mins": 42.8, "base": "models/Mistral-7B-v0.3", "adapter": "models/Mistral-7B-v0.3-L24-lora-full-sf", "repeat": 5, "pool_rows": 0, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-sf-nopool", "final": false, "folds": 5, "save_folds": true, "device": "cuda", "only_folds": "", "keep_layers": 24, "max_prompts": 0}
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 3186.24it/s]
+[transformers] [1mMistralForSequenceClassification LOAD REPORT[0m from: models/Mistral-7B-v0.3
+Key            | Status     | 
+---------------+------------+-
+lm_head.weight | UNEXPECTED | 
+score.weight   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+adapter models/Mistral-7B-v0.3-L24-lora-full-sf loaded: 337 tensors match the file (worst relative difference 0.0034)
+fold 2: train rows 2159 x5 + pool 0 = 10795, 675 steps
+step 50/675: loss 0.9868, 2.08 s/step -> 23 min for this fit, peak 15.6 GiB

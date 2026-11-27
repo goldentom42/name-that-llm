@@ -127,7 +127,7 @@ Paste `src/latest_predict.py` (or a kept version) as the notebook code. A run ta
 ## Reproducing locally
 
 ```bash
-uv venv --python 3.12 && uv pip install torch transformers peft pandas scikit-learn pyarrow kaggle
+uv venv --python 3.12 && uv pip install torch transformers peft pandas scikit-learn pyarrow kaggle schedulefree
 python src/train_pool.py answerdotai/ModernBERT-base --epochs 3                    # -> models/, val_*.npy
 python src/train_pool.py microsoft/deberta-v3-base --epochs 2 --maxlen 384
 python src/train_qwen_lora.py Qwen/Qwen2.5-1.5B --rows 0 --epochs 1 --evals 8 --tag=-full

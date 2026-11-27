@@ -1,0 +1,80 @@
+== 1. pool adapter
+seven-member blend, every LLM adapter a full-train fit: Qwen3-8B-Base-lora-mix-ep2-nopool-final, glm-4-9b-hf-L20-lora-mix-lr5e-5-final, Llama-3.1-8B-L24-lora-mix-x-nopool-final, h2o-danube3-4b-base-lora-mix-x-nopool-final, gemma-2-9b-L24-lora-mix-x-nopool-final, Mistral-7B-v0.3-L24-lora-mix-sfmix-nopool-final
+data=/tmp/tmp.2Gj0KdsG6D gpus=1 batch=16 out=/tmp/tmp.2Gj0KdsG6D/pool.parquet weights={'qwen8b': 0.249, 'glm': 0.101, 'svm': 0.242, 'llama': 0.073, 'danube': 0.089, 'gemma': 0.125, 'mistral': 0.12} centred head: a=0.5 l2=0.0001
+inputs:
+  mistral: base models/Mistral-7B-v0.3, adapter models/Mistral-7B-v0.3-L24-lora-full-sf
+Loading weights:   0%|          | 0/218 [00:00<?, ?it/s]Loading weights:   0%|          | 1/218 [00:00<00:40,  5.35it/s]Loading weights:  10%|▉         | 21/218 [00:00<00:02, 85.59it/s]Loading weights:  15%|█▍        | 32/218 [00:00<00:02, 84.30it/s]Loading weights:  22%|██▏       | 48/218 [00:00<00:01, 94.49it/s]Loading weights:  27%|██▋       | 59/218 [00:00<00:01, 97.58it/s]Loading weights:  32%|███▏      | 70/218 [00:00<00:01, 100.15it/s]Loading weights:  39%|███▊      | 84/218 [00:00<00:01, 97.05it/s] Loading weights:  44%|████▎     | 95/218 [00:01<00:01, 92.97it/s]Loading weights:  51%|█████     | 111/218 [00:01<00:01, 99.08it/s]Loading weights:  56%|█████▌    | 122/218 [00:01<00:01, 93.98it/s]Loading weights:  61%|██████    | 132/218 [00:01<00:00, 94.35it/s]Loading weights:  67%|██████▋   | 147/218 [00:01<00:00, 97.50it/s]Loading weights:  72%|███████▏  | 158/218 [00:01<00:00, 100.58it/s]Loading weights:  78%|███████▊  | 169/218 [00:01<00:00, 101.09it/s]Loading weights:  84%|████████▍ | 183/218 [00:02<00:00, 87.91it/s] Loading weights:  92%|█████████▏| 201/218 [00:02<00:00, 102.71it/s]Loading weights:  97%|█████████▋| 212/218 [00:02<00:00, 97.00it/s] Loading weights: 100%|██████████| 218/218 [00:02<00:00, 96.31it/s]
+[transformers] [1mMistralForSequenceClassification LOAD REPORT[0m from: models/Mistral-7B-v0.3
+Key                                                                           | Status     | 
+------------------------------------------------------------------------------+------------+-
+model.layers.{24, 25, 26, 27, 28, 29, 30, 31}.self_attn.q_proj.weight         | UNEXPECTED | 
+model.layers.{24, 25, 26, 27, 28, 29, 30, 31}.self_attn.v_proj.weight         | UNEXPECTED | 
+model.layers.{24, 25, 26, 27, 28, 29, 30, 31}.mlp.gate_proj.weight            | UNEXPECTED | 
+model.layers.{24, 25, 26, 27, 28, 29, 30, 31}.self_attn.k_proj.weight         | UNEXPECTED | 
+model.layers.{24, 25, 26, 27, 28, 29, 30, 31}.input_layernorm.weight          | UNEXPECTED | 
+model.layers.{24, 25, 26, 27, 28, 29, 30, 31}.mlp.down_proj.weight            | UNEXPECTED | 
+model.layers.{24, 25, 26, 27, 28, 29, 30, 31}.mlp.up_proj.weight              | UNEXPECTED | 
+model.layers.{24, 25, 26, 27, 28, 29, 30, 31}.post_attention_layernorm.weight | UNEXPECTED | 
+lm_head.weight                                                                | UNEXPECTED | 
+model.layers.{24, 25, 26, 27, 28, 29, 30, 31}.self_attn.o_proj.weight         | UNEXPECTED | 
+score.weight                                                                  | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+mistral: models/Mistral-7B-v0.3 (24 layers) + models/Mistral-7B-v0.3-L24-lora-full-sf loaded in 0.1 min
+mistral: 2699 texts, 1.5 min, 0 rows redone in bf16
+mistral: agrees with the blend on 1.000 of test rows
+done in 1.5 min; predictions per class [179, 171, 143, 153, 153, 126, 176, 64, 252, 98, 152, 146, 132, 145, 166, 145, 140, 158]
+          id                  model
+0018b3765972            qwen3.8-max
+0041ac86ee93        claude-opus-4-8
+005a19083eae       gemini-3.6-flash
+009319596f10          gpt-5.6-terra
+00d3e8c92596                kimi-k3
+00f73c3a3937 gemini-3.1-pro-preview
+010967f56aaf       gemini-3.8-flash
+010b4f492abc        claude-opus-4-6
+013e6e0913db       gemini-3.8-flash
+0149bc156d4e           gpt-5.6-luna
+== 2. full-train adapter from the upload folder
+seven-member blend, every LLM adapter a full-train fit: Qwen3-8B-Base-lora-mix-ep2-nopool-final, glm-4-9b-hf-L20-lora-mix-lr5e-5-final, Llama-3.1-8B-L24-lora-mix-x-nopool-final, h2o-danube3-4b-base-lora-mix-x-nopool-final, gemma-2-9b-L24-lora-mix-x-nopool-final, Mistral-7B-v0.3-L24-lora-mix-sfmix-nopool-final
+data=/tmp/tmp.2Gj0KdsG6D gpus=1 batch=16 out=/tmp/tmp.2Gj0KdsG6D/final.parquet weights={'qwen8b': 0.249, 'glm': 0.101, 'svm': 0.242, 'llama': 0.073, 'danube': 0.089, 'gemma': 0.125, 'mistral': 0.12} centred head: a=0.5 l2=0.0001
+inputs:
+  mistral: base models/Mistral-7B-v0.3, adapter upload/ntl-mistral7b-l24-mix-final/Mistral-7B-v0.3-L24-lora-mix-sfmix-nopool-final
+Loading weights:   0%|          | 0/218 [00:00<?, ?it/s]Loading weights:   0%|          | 1/218 [00:00<00:36,  5.91it/s]Loading weights:   9%|▉         | 20/218 [00:00<00:02, 90.15it/s]Loading weights:  15%|█▍        | 32/218 [00:00<00:02, 82.97it/s]Loading weights:  22%|██▏       | 48/218 [00:00<00:01, 95.84it/s]Loading weights:  27%|██▋       | 59/218 [00:00<00:01, 90.39it/s]Loading weights:  34%|███▍      | 75/218 [00:00<00:01, 93.76it/s]Loading weights:  43%|████▎     | 93/218 [00:01<00:01, 99.06it/s]Loading weights:  48%|████▊     | 104/218 [00:01<00:01, 98.43it/s]Loading weights:  55%|█████▌    | 120/218 [00:01<00:01, 91.05it/s]Loading weights:  60%|█████▉    | 130/218 [00:01<00:00, 92.81it/s]Loading weights:  67%|██████▋   | 147/218 [00:01<00:00, 103.27it/s]Loading weights:  72%|███████▏  | 158/218 [00:01<00:00, 103.11it/s]Loading weights:  78%|███████▊  | 169/218 [00:01<00:00, 104.15it/s]Loading weights:  84%|████████▍ | 183/218 [00:01<00:00, 105.63it/s]Loading weights:  89%|████████▉ | 194/218 [00:02<00:00, 102.29it/s]Loading weights:  94%|█████████▍| 205/218 [00:02<00:00, 103.76it/s]Loading weights: 100%|██████████| 218/218 [00:02<00:00, 98.52it/s] 
+[transformers] [1mMistralForSequenceClassification LOAD REPORT[0m from: models/Mistral-7B-v0.3
+Key                                                                           | Status     | 
+------------------------------------------------------------------------------+------------+-
+model.layers.{24, 25, 26, 27, 28, 29, 30, 31}.post_attention_layernorm.weight | UNEXPECTED | 
+model.layers.{24, 25, 26, 27, 28, 29, 30, 31}.self_attn.v_proj.weight         | UNEXPECTED | 
+model.layers.{24, 25, 26, 27, 28, 29, 30, 31}.self_attn.o_proj.weight         | UNEXPECTED | 
+model.layers.{24, 25, 26, 27, 28, 29, 30, 31}.input_layernorm.weight          | UNEXPECTED | 
+model.layers.{24, 25, 26, 27, 28, 29, 30, 31}.mlp.gate_proj.weight            | UNEXPECTED | 
+model.layers.{24, 25, 26, 27, 28, 29, 30, 31}.self_attn.q_proj.weight         | UNEXPECTED | 
+model.layers.{24, 25, 26, 27, 28, 29, 30, 31}.mlp.down_proj.weight            | UNEXPECTED | 
+model.layers.{24, 25, 26, 27, 28, 29, 30, 31}.mlp.up_proj.weight              | UNEXPECTED | 
+model.layers.{24, 25, 26, 27, 28, 29, 30, 31}.self_attn.k_proj.weight         | UNEXPECTED | 
+lm_head.weight                                                                | UNEXPECTED | 
+score.weight                                                                  | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+mistral: models/Mistral-7B-v0.3 (24 layers) + upload/ntl-mistral7b-l24-mix-final/Mistral-7B-v0.3-L24-lora-mix-sfmix-nopool-final loaded in 0.1 min
+mistral: 2699 texts, 1.5 min, 0 rows redone in bf16
+mistral: agrees with the blend on 1.000 of test rows
+done in 1.5 min; predictions per class [146, 150, 151, 150, 149, 150, 150, 151, 149, 147, 157, 149, 150, 150, 152, 149, 149, 150]
+          id                  model
+0018b3765972            qwen3.8-max
+0041ac86ee93        claude-sonnet-5
+005a19083eae       gemini-3.6-flash
+009319596f10          gpt-5.6-terra
+00d3e8c92596          glm-5.3-flash
+00f73c3a3937 gemini-3.1-pro-preview
+010967f56aaf       gemini-3.8-flash
+010b4f492abc        claude-opus-4-6
+013e6e0913db gemini-3.1-pro-preview
+0149bc156d4e           gpt-5.6-luna
+mistral, pool adapter: balanced accuracy 0.6198 here, 0.6194 in training; same argmax on 0.9915 of rows; probability difference mean 0.00050, max 0.0219
+mistral, full-train adapter from the upload folder: accuracy on train.csv (seen in training) 0.9893; same argmax as the pool adapter on 0.6202 of rows

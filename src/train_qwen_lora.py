@@ -142,6 +142,8 @@ def main():
     ap.add_argument('--init_adapter', default='', help='continue from this saved adapter (e.g. a second pool epoch) instead of a fresh LoRA')
     ap.add_argument('--nf4', action='store_true', help='load the frozen base in 4-bit NF4 (QLoRA) to fit bigger models on 24 GB')
     ap.add_argument('--depths', default='', help='comma-separated hidden-state depths for the multi-depth head, e.g. 2,4,6,8,12,16,20,24 (default: last-token head)')
+    ap.add_argument('--opt', default='adamw', choices=['adamw', 'sf'], help='adamw: AdamW + cosine schedule with 5%% warm-up (default); sf: schedule-free AdamW (schedulefree package), same lr / weight decay / warm-up steps, no schedule; evaluations and the saved adapter use its averaged weights')
+    ap.add_argument('--classes', default='', help='comma-separated subset of the train.csv classes: a specialist trained on the pool rows of these classes only (head with that many outputs); val_<name>.npy keeps one row per train.csv passage but only these classes as columns, and the logged scores count only the train.csv passages of these classes')
     ap.add_argument('--resume', action='store_true', help='continue from models/<name>-resume.pt if it exists')
     ap.add_argument('--new', default='', help='comma-separated groups of data/ext/new_rows.parquet (src/build_new_rows.py) added to the pool, e.g. claude_panel,panel,blocks1,pool_latest')
     ap.add_argument('--extra', default='', help='comma-separated groups of data/ext/extra_rows.parquet (src/svm_extra_folds.py prep) added to the pool, e.g. blocks,dhruv,v18; never regen (train.csv prompts)')
@@ -167,9 +169,17 @@ def main():
         e = e[e.group.isin(groups)]; assert (e.prompt == '').all() and e.model.isin(labels).all() and not e.text.isin(set(pool.text)).any() and not e.text.isin(set(train.text)).any()
         n0 = len(pool); pool = pd.concat([pool, e[['text', 'model', 'match_weight']]], ignore_index=True)
         print(f'new rows added to the {n0} pool rows: ' + ', '.join(f'{g} {(e.group == g).sum()}' for g in groups) + f'; match_weight mean {e.match_weight.mean():.2f} (pool {pool.match_weight[:n0].mean():.2f})', flush=True)
+    if a.classes:
+        # Specialist: only these classes, in the pool and in the head. Rows of other classes are dropped from the pool.
+        cl = sorted(a.classes.split(',')); assert len(cl) >= 2 and set(cl) <= set(labels), f'unknown class in {cl}'
+        n0 = len(pool); labels = cl; l2i = {l: i for i, l in enumerate(labels)}
+        pool = pool[pool.model.isin(labels)].reset_index(drop=True)
+        print(f'specialist on {len(labels)} classes: {len(pool)} of the {n0} rows kept: ' + ', '.join(f'{l} {(pool.model == l).sum()}' for l in labels), flush=True)
     if a.rows: pool = pool.sample(a.rows, random_state=a.seed).reset_index(drop=True)
-    y_pool, y_val = pool.model.map(l2i).values, train.model.map(l2i).values
+    in_cls = train.model.isin(labels).values  # all True without --classes
+    y_pool, y_val = pool.model.map(l2i).values, train.model.map(l2i).fillna(-1).astype(int).values
     w = sample_weights(pool, y_pool, len(labels), a.clip); held = split_prompts(train.prompt_id.values)
+    if a.classes: print(f'scores below: the {in_cls.sum()} train.csv passages of these classes ({(in_cls & ~held).sum()} in the selection prompts)', flush=True)
 
     depths = [int(d) for d in a.depths.split(',')] if a.depths else None
     tok, model = build(a.base, labels, a.r, 'cuda', a.keep_layers, a.init_adapter or None, a.nf4, depths)
@@ -180,9 +190,17 @@ def main():
     len_pool, len_val = np.array([len(x) for x in ids_pool]), np.array([len(x) for x in ids_val])
     print(f'pool {len(pool)} trainable {n_train / 1e6:.1f}M tokens mean {len_pool.mean():.0f} max {len_pool.max()}', flush=True)
 
-    opt = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=a.lr, weight_decay=0.01, fused=True)
     steps_ep = (len(pool) + a.bs - 1) // a.bs; steps = steps_ep * a.epochs
-    sch = get_cosine_schedule_with_warmup(opt, steps // 20, steps)
+    if a.opt == 'sf':
+        # Schedule-free AdamW (Defazio et al. 2024): no schedule. The model holds the gradient point in train mode and
+        # the averaged weights in eval mode: opt.eval() before every evaluation / adapter save, opt.train() after.
+        import schedulefree
+        opt = schedulefree.AdamWScheduleFree([p for p in model.parameters() if p.requires_grad], lr=a.lr, weight_decay=0.01, warmup_steps=steps // 20)
+        sch = None; opt.train()
+        print(f'optimizer: schedule-free AdamW, lr {a.lr:g}, weight decay 0.01, warm-up {steps // 20} steps, no schedule', flush=True)
+    else:
+        opt = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=a.lr, weight_decay=0.01, fused=True)
+        sch = get_cosine_schedule_with_warmup(opt, steps // 20, steps)
     pad = lambda ids_all, idx: tok.pad({'input_ids': [ids_all[i] for i in idx]}, return_tensors='pt').to('cuda')
 
     def step(idx):
@@ -191,7 +209,7 @@ def main():
                 * torch.tensor(w[idx], device='cuda', dtype=torch.float32)).mean()
         if not torch.isfinite(loss): raise RuntimeError('non-finite loss')
         loss.backward(); torch.nn.utils.clip_grad_norm_([p for p in model.parameters() if p.requires_grad], 1.0)
-        opt.step(); sch.step(); opt.zero_grad(set_to_none=True)
+        opt.step(); sch and sch.step(); opt.zero_grad(set_to_none=True)
         return loss.item()
 
     @torch.no_grad()
@@ -213,7 +231,9 @@ def main():
     if a.resume and os.path.exists(resume_path):
         st = torch.load(resume_path, map_location='cuda', weights_only=False)
         for k, v in st['params'].items(): trainable[k].data.copy_(v)
-        opt.load_state_dict(st['opt']); sch.load_state_dict(st['sch'])
+        assert st.get('opt_kind', 'adamw') == a.opt, f"resume checkpoint was written with --opt {st.get('opt_kind', 'adamw')}"
+        opt.load_state_dict(st['opt']); sch and sch.load_state_dict(st['sch'])
+        if a.opt == 'sf': assert all(g['train_mode'] for g in opt.param_groups), 'schedule-free checkpoint not saved in train mode'
         torch.set_rng_state(st['cpu_rng'].cpu()); torch.cuda.set_rng_state(st['cuda_rng'].cpu())
         start, best = st['n'], st['best']
         print(f'resumed from step {start} of {steps}, best select so far {best:.4f}', flush=True)
@@ -221,7 +241,7 @@ def main():
         print(f'--resume: no {resume_path}, starting from scratch', flush=True)
 
     def save_resume(n):
-        st = dict(params={k: p.detach().cpu() for k, p in trainable.items()}, opt=opt.state_dict(), sch=sch.state_dict(),
+        st = dict(params={k: p.detach().cpu() for k, p in trainable.items()}, opt=opt.state_dict(), sch=sch.state_dict() if sch else None, opt_kind=a.opt,
                   cpu_rng=torch.get_rng_state(), cuda_rng=torch.cuda.get_rng_state(), n=n, best=best)
         torch.save(st, resume_path + '.tmp'); os.replace(resume_path + '.tmp', resume_path)  # never a half-written file
 
@@ -234,16 +254,18 @@ def main():
             run_loss.append(step(idx))
             if n == start + 200: print(f'speed {200 * a.bs / (time.time() - T):.1f} rows/s -> {(steps - start) * a.bs / (200 * a.bs / (time.time() - T)) / 60:.0f} min for this run', flush=True)
             if n % eval_every == 0 or n == steps:
+                if a.opt == 'sf': opt.eval()  # averaged weights for the evaluation and for the adapter saved below
                 P = evaluate(); ok = P.argmax(1) == y_val; pred = P.argmax(1)
                 r = dict(step=n, ep=round(n / steps_ep, 2), loss=round(float(np.mean(run_loss)), 4),
-                         select=round(ok[~held].mean(), 4), holdout=round(ok[held].mean(), 4), all=round(ok.mean(), 4),
-                         min_class_preds=int(np.bincount(pred, minlength=len(labels)).min()),
-                         max_class_preds=int(np.bincount(pred, minlength=len(labels)).max()), mins=round((time.time() - T) / 60, 1))
+                         select=round(ok[~held & in_cls].mean(), 4), holdout=round(ok[held & in_cls].mean(), 4), all=round(ok[in_cls].mean(), 4),
+                         min_class_preds=int(np.bincount(pred[in_cls], minlength=len(labels)).min()),
+                         max_class_preds=int(np.bincount(pred[in_cls], minlength=len(labels)).max()), mins=round((time.time() - T) / 60, 1))
                 np.save(f'val_{name}_step{n}.npy', P)  # every evaluation kept, to study the curve and blends later
                 saved = r['select'] > best
                 if saved:
                     best = r['select']; model.save_pretrained(out_dir); tok.save_pretrained(out_dir); np.save(f'val_{name}.npy', P)
                     if depths: json.dump(dict(depths=depths, pooling='mean over real tokens without position 0, LayerNorm per depth, concat, linear'), open(f'{out_dir}/md_head.json', 'w'))
+                if a.opt == 'sf': opt.train()  # back to the gradient point before the next step or resume checkpoint
                 print(json.dumps(r) + (' *' if saved else ''), flush=True); log.write(json.dumps(r) + '\n'); log.flush(); os.fsync(log.fileno())
                 run_loss = []
             if a.ckpt_every and n % a.ckpt_every == 0 and n < steps:
