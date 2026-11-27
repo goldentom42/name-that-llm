@@ -32,6 +32,7 @@ from center_probe_extract import DEPTHS, FOLDS, OUT, POOL_ONLY
 L2 = [1e-3, 1e-4, 1e-5]
 A = [0, 0.25, 0.5, 1.0, 1.5, 2.5, 4.0]
 PAIRINGS, REPS = 4, 2
+FIXED_TABLE = False  # src/center_probe_retune.py sets it: also print the blend at every fixed head weight
 
 
 def dfeats(name):
@@ -160,6 +161,8 @@ def main():
                 f1.append(sc(best[1], best[0], te)); picks.append(best)
             r, w, al = np.mean(np.array(stats[c], float), 0)
             print(f'{c:<20}                   {r:.3f} {w:.3f} {1 - r - w:.3f} | {al:16.3f} | {fmt(f1)}  {100 * (np.mean(f1) - np.mean(base)):+.2f}   {picks}', flush=True)
+            if FIXED_TABLE:  # not nested: the blend at each fixed head weight a (mean of the 5 folds), one line per L2
+                for l2 in L2: print(f'    fixed l2={l2:g}: ' + '  '.join(f'a={a:g} {100 * np.mean([np.mean([bacc(y[te], (blend[k][te] + a * Cr[l2][te]).argmax(1)) for Cr in C[c]]) for k, (_, te) in enumerate(splits)]):.2f}' for a in A), flush=True)
     print(f'done, {time.time() - T:.0f} s', flush=True)
 
 

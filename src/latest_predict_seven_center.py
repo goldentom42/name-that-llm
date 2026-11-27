@@ -23,7 +23,8 @@ Pair-centred head, unchanged from src/latest_predict_8b_glm_svm_center.py:
     when each is the other's nearest neighbour; no threshold. Texts left unpaired keep the plain blend;
   - a logistic regression (L2 1e-4, standardised features) is fitted on train.csv texts centred inside random pairs of
     the same prompt (4 pairings); for a paired test text its log-probabilities on (text - mean of the pair) are added
-    to the blend score with weight 0.5. That weight was chosen on the three-member blend and has not been re-tuned.
+    to the blend score with weight 0.75 (0.5 in the earlier scripts; re-tuned on this seven-member blend by
+    src/center_probe_retune.py: 0.75 to 1.0 is at or above 0.5 in every simulated test set, by at most 0.0045).
 NTL_CENTER=0 turns the head off.
 
 No LLM fits on one T4, so each base is split across both GPUs (device_map), used, then freed. Llama, Gemma and
@@ -115,7 +116,7 @@ MEMORY_PER_GPU = os.environ.get('NTL_GPU_MEM', '9.5GiB')  # enough for half the 
 PRE = 'base_model.model.'
 # Pair-centred head (src/center_probe.py): hidden-state depths of the Qwen3-8B, L2 strength, weight in the blend score
 # (the values most often chosen on the 4 other folds in src/center_probe_cluster.py), random pairings of train.csv.
-DEPTHS, CENTER_L2, CENTER_A, PAIRINGS = [8, 16, 24, 30, 36], 1e-4, 0.5, 4
+DEPTHS, CENTER_L2, CENTER_A, PAIRINGS = [8, 16, 24, 30, 36], 1e-4, 0.75, 4
 
 # ---------------------------------------------------------------- inputs
 

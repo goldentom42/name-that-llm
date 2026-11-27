@@ -1,0 +1,29 @@
+== Phi-4-mini pilot: start 2026-11-27 12:55:38
+[transformers] This model config has set a `rope_parameters['original_max_position_embeddings']` field, to be used together with `max_position_embeddings` to determine a scaling factor. Please set the `factor` field of `rope_parameters`with this ratio instead -- we recommend the use of this field over `original_max_position_embeddings`, as it is compatible with most model architectures.
+Loading weights:   0%|          | 0/194 [00:00<?, ?it/s]Loading weights: 100%|██████████| 194/194 [00:00<00:00, 3686.40it/s]
+[transformers] [1mPhi3ForSequenceClassification LOAD REPORT[0m from: models/Phi-4-mini-instruct
+Key          | Status  | 
+-------------+---------+-
+score.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+LoRA targets: ['qkv_proj', 'o_proj', 'gate_up_proj', 'down_proj']
+pool 50000 trainable 23.1M tokens mean 142 max 384
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+longest batch ok, peak 9.9 GiB
+--resume: no models/Phi-4-mini-instruct-lora-pilot-resume.pt, starting from scratch
+speed 14.9 rows/s -> 56 min for this run
+resume checkpoint at step 500, 9 min
+{"step": 781, "ep": 0.25, "loss": 2.2391, "select": 0.3201, "holdout": 0.287, "all": 0.3134, "min_class_preds": 4, "max_class_preds": 508, "mins": 15.2} *
+resume checkpoint at step 1000, 19 min
+resume checkpoint at step 1500, 28 min
+{"step": 1562, "ep": 0.5, "loss": 1.7104, "select": 0.3974, "holdout": 0.3759, "all": 0.3931, "min_class_preds": 0, "max_class_preds": 406, "mins": 30.2} *
+resume checkpoint at step 2000, 38 min
+{"step": 2343, "ep": 0.75, "loss": 1.4507, "select": 0.4678, "holdout": 0.4241, "all": 0.4591, "min_class_preds": 81, "max_class_preds": 341, "mins": 45.7} *
+resume checkpoint at step 2500, 48 min
+resume checkpoint at step 3000, 58 min
+{"step": 3124, "ep": 1.0, "loss": 1.3381, "select": 0.4882, "holdout": 0.4593, "all": 0.4824, "min_class_preds": 71, "max_class_preds": 237, "mins": 60.8} *
+{"step": 3125, "ep": 1.0, "loss": 1.7167, "select": 0.4882, "holdout": 0.4593, "all": 0.4824, "min_class_preds": 71, "max_class_preds": 237, "mins": 61.7}
+done, best select 0.4882, 62 min
+== Phi-4-mini pilot: done 2026-11-27 13:57:47

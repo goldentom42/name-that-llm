@@ -96,11 +96,12 @@ def build(base, labels, r, device, keep=0, init=None, nf4=False, depths=None):
     # Without this, a 16 x 384-token batch needs more than 24 GB of activations (28 layers, 8960-wide MLP).
     model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={'use_reentrant': False})
     linear = {n.split('.')[-1] for n, mod in model.named_modules() if isinstance(mod, torch.nn.Linear)}
-    targets = [t for t in ('q_proj', 'k_proj', 'v_proj', 'o_proj', 'gate_proj', 'up_proj', 'gate_up_proj', 'down_proj') if t in linear]
+    targets = [t for t in ('q_proj', 'k_proj', 'v_proj', 'qkv_proj', 'o_proj', 'gate_proj', 'up_proj', 'gate_up_proj', 'down_proj') if t in linear]  # qkv_proj: Phi-3 / Phi-4-mini fuse the three attention projections
     if depths:
         n_layers = len(model.base_model.layers)
         assert all(0 < d <= n_layers for d in depths) and list(depths) == sorted(set(depths)), f'depths {depths} vs {n_layers} layers'
         model.md_head = MultiDepthHead(model.config.hidden_size, depths, len(labels))
+    print(f'LoRA targets: {targets}', flush=True)
     cfg = LoraConfig(r=r, lora_alpha=2 * r, lora_dropout=0.05, task_type='SEQ_CLS',
                      target_modules=targets,
                      modules_to_save=['score'] + (['md_head'] if depths else []))

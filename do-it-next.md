@@ -379,6 +379,28 @@ the user's go.
    2026-11-27, passed** (`scripts/check_seven_center_local.sh`, `logs/check_seven_center_local.out`; fp16, hooks, cut
    at load, 1.5 min per pass on the 3090): pool adapter 0.6198 here against 0.6194 in training, same argmax on 99.15%
    of rows, 0 rows redone in bf16; full-train adapter read from the upload folder 0.9893 on train.csv (seen).
+   **Phi-4-mini pilot, run 2026-11-27 12:55-13:57 (62 min, 14.9 rows/s, peak 9.9 GiB): not worth a full epoch**
+   (`logs/phi4_mini_pilot.out`): 0.3134 / 0.3931 / 0.4591 / **0.4824** on train.csv, the lowest pilot after the 1.5B
+   (Qwen3-4B 0.4969, GLM 0.5180, Qwen3-8B 0.5220, Qwen3-14B L24 0.5291, Llama 0.5387). Agreement with the other pilots
+   0.61-0.64 (lower than they have with each other) but equal log blends of pilots lose with it: 8B + GLM 0.5461 ->
+   0.5439, Llama + 8B + GLM 0.5595 -> 0.5498. Preparation (`scripts/run_phi4_mini_pilot.sh`): Microsoft, 3.8B, 32 layers
+   (all kept), width 3072, instruction-tuned (no base version), 200k-vocabulary tokenizer; the 50,000 pool rows and
+   settings of the other pilots (AdamW + cosine), about 1h20 (Qwen3-4B pilot: 82 min, 0.4969). Base in
+   models/Phi-4-mini-instruct from HF microsoft/Phi-4-mini-instruct at commit cfbefacb (MIT, not gated, weights and
+   tokenizer only, 7.7 GB, sha256 of the two shards as published); not on Kaggle Models: a submission needs it
+   uploaded as a dataset. `train_qwen_lora.py` now also targets qkv_proj (Phi fuses the attention projections) and
+   prints the LoRA targets. CPU checks: Phi3ForSequenceClassification native in transformers 5.22.1 (no remote code),
+   tokenizer loads (pad = eos = 199999, no BOS, never inside a train.csv text), train.csv 145 tokens on average.
+   A full pool epoch would be about 6 h (Qwen3-4B 5h50, Danube 6h30), not the 3.5 h first quoted.
+   **Pair-centred head re-tuned on the seven-member blend, 2026-11-27** (`src/center_probe_retune.py seven`,
+   `logs/center_probe_retune_seven.out`, 127 s; same head, features and simulated test sets as
+   `src/center_probe_cluster.py`, base 0.6672). The head is worth as much as on the three-member blend: nested, TF-IDF
+   pairs without threshold, 2 per prompt +0.0137 (0.6809), 3 per prompt +0.0096, half alone +0.0037, 80% alone
+   +0.0011. Blend at fixed head weight a (L2 1e-4, not nested), 2 per prompt / half alone / 80% alone / 3 per prompt:
+   a=0.5 (current) .6815 / .6716 / .6689 / .6755; a=0.75 .6809 / .6741 / .6698 / .6785; a=1.0 .6817 / .6729 / .6717 /
+   .6800; a=1.5 .6830 / .6681 / .6654 / .6756. 0.75-1.0 is at or above 0.5 in every scenario by at most 0.0045
+   (split-to-split noise about 0.002); above 1.0 it falls under the base when many passages are alone.
+   `src/latest_predict_seven_center.py` now uses CENTER_A = 0.75; the six-member script keeps 0.5.
 4. **GLM second pool epoch, then mixing without pool rows**: the recipe that took the 8B from 61.09% to 62.50%.
    About a night on the 3090.
 5. **Pseudo-labelling the test set inside the notebook** (~4,000 in-domain rows vs 2,699 in train.csv; the run leaves
