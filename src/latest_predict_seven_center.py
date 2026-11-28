@@ -61,7 +61,8 @@ token ids training saw) are checked before anything slow runs; a failure lists e
 
 Env overrides: NTL_DATA_DIR, NTL_POOL, NTL_TF_DIR, NTL_OUT, NTL_BATCH, NTL_BASE_<KIND> (QWEN8B, GLM, LLAMA, DANUBE,
 GEMMA, MISTRAL), NTL_ADAPTER_<KIND> (tests: an adapter folder used in place of the member's), NTL_SKIP_SVM (tests),
-NTL_ONLY (tests: comma-separated LLM members to run), NTL_CENTER, NTL_GPU_MEM (weights per GPU, default 9.5GiB; a
+NTL_ONLY (tests: comma-separated LLM members to run), NTL_CENTER, NTL_SAVE_SCORES (an .npz path: the final scores,
+blend + head, are saved there with the test ids and the class order), NTL_GPU_MEM (weights per GPU, default 9.5GiB; a
 single 24 GB card needs more).
 """
 import gc, glob, json, os, re, time
@@ -518,6 +519,11 @@ def main():
         print(f'centred head: changes the prediction of {(score.argmax(1) != plain).mean():.3f} of test rows ({(score.argmax(1) != plain)[paired].mean() if paired.any() else 0:.3f} of the paired ones); '
               f'alone it agrees with the plain blend on {(C.argmax(1) == plain)[paired].mean() if paired.any() else 0:.3f} of the paired rows', flush=True)
     pred = score.argmax(1)
+    if os.environ.get('NTL_SAVE_SCORES'):  # the final scores (blend + head), for a later stage: ids as text, class order, N x 18
+        ids = np.array(pd.read_csv(f'{data_dir}/test.csv', usecols=['id'], dtype={'id': str}).id.tolist(), dtype=str)  # a plain unicode array: loads without pickle
+        assert len(ids) == len(score) and np.isfinite(score).all() and ids.dtype.kind == 'U'
+        np.savez(os.environ['NTL_SAVE_SCORES'], ids=ids, labels=np.array(labels, dtype=str), logits=score.astype(np.float64))
+        print(f'final scores saved to {os.environ["NTL_SAVE_SCORES"]}', flush=True)
     for k, P in probs.items(): print(f'{k}: agrees with the blend on {(P.argmax(1) == pred).mean():.3f} of test rows', flush=True)
     print(f'done in {(time.time() - T) / 60:.1f} min; predictions per class {np.bincount(pred, minlength=len(labels)).tolist()}', flush=True)
     sub = pd.DataFrame({'id': test.id.astype(str), 'model': [labels[i] for i in pred]})

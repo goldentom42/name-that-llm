@@ -483,6 +483,15 @@ head at 0.75** (`src/postproc_probe.py`, `logs/postproc_probe.out`; scores as on
 Left from that notebook: likelihood under the open GLM-5.3 / GLM-5.3-Flash weights (their claim: +0.03 on their
 OOF; our two weakest classes), a large build (25 quantised segments of 12-15 GB, about 2 h of the Kaggle run).
 
+**2026-11-28, GLM likelihood stage as a public-LB test (user's choice: no local CV first).**
+`src/latest_predict_seven_center_glm.py` = our seven-member script (embedded unchanged, run as its own process,
+new option NTL_SAVE_SCORES) + that notebook's stage copied as is (its four files, its fitted head, its segment list).
+Extra Kaggle inputs: datasets jamesliebel/glm53-iq3xxs-segs-a-mirror, -b-mirror, glm53-flash-iq3xxs-segs-mirror and
+the output of the notebook estopadilla/ntl-glm-likelihood-train. The head saw all of train.csv: no CV number, the
+only measure is the LB against 0.644. A stage failure fails the notebook on purpose. Checked here on CPU with
+stand-ins for the segments, the tool and the features (commit-size test: blend kept; 2,699 rows: 404 scored, weight
+0.93); NOT checked: the real tool and models, and the blend run as a child process. LB result: to come.
+
 ## Earlier list (2026-11-13 to 11-19; kept for the details, order replaced by the plan above)
 
 1. **GLM-4-9B, first 20 layers: finish it.** Pool runs at peak lr 1e-4 and 5e-5 both 59.02% on train.csv (both dip at
