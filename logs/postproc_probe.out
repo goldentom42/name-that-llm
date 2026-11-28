@@ -1,0 +1,99 @@
+train.csv: 2699 rows, most passages of one model for one prompt: 1
+true class forbidden by a rule: train.csv 1 of 2699 rows; open pool 275 of 212623 rows (0.0013); rows with at least one rule active: train.csv 0.555, pool 0.578
+  pool, spaced em dash: in 0.025 of passages; among passages of the classes it forbids: 0.0013; worst class kimi-k3 0.0104
+  pool, curly apostrophe: in 0.284 of passages; among passages of the classes it forbids: 0.0006; worst class claude-sonnet-5 0.0039
+  pool, em dash: in 0.344 of passages; among passages of the classes it forbids: 0.0000; worst class gemini-3.1-pro-preview 0.0000
+
+seven-member blend, no head: 0.6672 (.648 .654 .706 .659 .669)   [3 s]
+
+== 1. typographic rules on the blend without the head (no pairs needed)
+  penalty 1   : 0.6672 (.648 .654 .706 .659 .669)  +0.0000   rows changed 0: 0 now right, 0 now wrong
+  penalty 0.5 : 0.6672 (.648 .654 .706 .659 .669)  +0.0000   rows changed 0: 0 now right, 0 now wrong
+  penalty 0.2 : 0.6672 (.648 .654 .706 .659 .669)  +0.0000   rows changed 0: 0 now right, 0 now wrong
+  penalty 0.05: 0.6672 (.648 .654 .706 .659 .669)  +0.0000   rows changed 0: 0 now right, 0 now wrong
+  penalty 0   : 0.6668 (.646 .654 .706 .659 .669)  -0.0004   rows changed 1: 0 now right, 1 now wrong
+
+heads fitted (weight 0.75, L2 0.0001)   [16 s]
+
+== 2. same prompt, different authors (and with the rules on top, penalty 0.05)
+
+-- 2 per prompt   [37 s]
+  true mate: 1.000 of rows paired, 0.000 with a distractor
+            head only      0.6822 (.669 .659 .707 .686 .689)  +0.0000
+            joint          0.6828 (.669 .659 .711 .684 .690)  +0.0006   rows changed 20: 6 now right, 4 now wrong
+            notebook 0.35  0.6822 (.669 .659 .707 .686 .689)  +0.0000   rows changed 0: 0 now right, 0 now wrong
+            notebook 1.0   0.6828 (.669 .660 .708 .687 .689)  +0.0006   rows changed 6: 2 now right, 1 now wrong
+    rules + head only      0.6822 (.669 .659 .707 .686 .689)  +0.0000
+    rules + joint          0.6828 (.669 .659 .711 .684 .690)  +0.0006   rows changed 20: 6 now right, 4 now wrong
+    rules + notebook 0.35  0.6822 (.669 .659 .707 .686 .689)  +0.0000   rows changed 0: 0 now right, 0 now wrong
+    rules + notebook 1.0   0.6828 (.669 .660 .708 .687 .689)  +0.0006   rows changed 6: 2 now right, 1 now wrong
+  TF-IDF pairs: 0.832 of rows paired, 0.016 with a distractor
+            head only      0.6809 (.667 .656 .706 .685 .691)  +0.0000
+            joint          0.6811 (.667 .656 .708 .683 .691)  +0.0002   rows changed 20: 6 now right, 5 now wrong
+            notebook 0.35  0.6809 (.667 .656 .706 .685 .691)  +0.0000   rows changed 0: 0 now right, 0 now wrong
+            notebook 1.0   0.6815 (.667 .657 .706 .686 .691)  +0.0006   rows changed 6: 2 now right, 1 now wrong
+    rules + head only      0.6809 (.667 .656 .706 .685 .691)  +0.0000
+    rules + joint          0.6811 (.667 .656 .708 .683 .691)  +0.0002   rows changed 20: 6 now right, 5 now wrong
+    rules + notebook 0.35  0.6809 (.667 .656 .706 .685 .691)  +0.0000   rows changed 0: 0 now right, 0 now wrong
+    rules + notebook 1.0   0.6815 (.667 .657 .706 .686 .691)  +0.0006   rows changed 6: 2 now right, 1 now wrong
+
+-- half of the passages alone   [56 s]
+  true mate: 0.445 of rows paired, 0.000 with a distractor
+            head only      0.6772 (.667 .661 .708 .671 .679)  +0.0000
+            joint          0.6776 (.666 .662 .708 .673 .679)  +0.0004   rows changed 10: 4 now right, 4 now wrong
+            notebook 0.35  0.6772 (.667 .661 .708 .671 .679)  +0.0000   rows changed 0: 0 now right, 0 now wrong
+            notebook 1.0   0.6774 (.668 .662 .708 .671 .678)  +0.0002   rows changed 2: 1 now right, 0 now wrong
+    rules + head only      0.6772 (.667 .661 .708 .671 .679)  +0.0000
+    rules + joint          0.6776 (.666 .662 .708 .673 .679)  +0.0004   rows changed 10: 4 now right, 4 now wrong
+    rules + notebook 0.35  0.6772 (.667 .661 .708 .671 .679)  +0.0000   rows changed 0: 0 now right, 0 now wrong
+    rules + notebook 1.0   0.6774 (.668 .662 .708 .671 .678)  +0.0002   rows changed 2: 1 now right, 0 now wrong
+  TF-IDF pairs: 0.507 of rows paired, 0.107 with a distractor
+            head only      0.6741 (.659 .658 .702 .674 .677)  +0.0000
+            joint          0.6741 (.659 .659 .700 .677 .675)  +0.0000   rows changed 20: 6 now right, 6 now wrong
+            notebook 0.35  0.6739 (.659 .658 .701 .674 .677)  -0.0002   rows changed 2: 0 now right, 0 now wrong
+            notebook 1.0   0.6741 (.661 .659 .701 .674 .675)  +0.0000   rows changed 6: 2 now right, 2 now wrong
+    rules + head only      0.6741 (.659 .658 .702 .674 .677)  +0.0000
+    rules + joint          0.6741 (.659 .659 .700 .677 .675)  +0.0000   rows changed 20: 6 now right, 6 now wrong
+    rules + notebook 0.35  0.6739 (.659 .658 .701 .674 .677)  -0.0002   rows changed 2: 0 now right, 0 now wrong
+    rules + notebook 1.0   0.6741 (.661 .659 .701 .674 .675)  +0.0000   rows changed 6: 2 now right, 2 now wrong
+
+-- 80% of the passages alone   [72 s]
+  true mate: 0.222 of rows paired, 0.000 with a distractor
+            head only      0.6685 (.651 .655 .703 .664 .670)  +0.0000
+            joint          0.6700 (.652 .656 .706 .665 .671)  +0.0015   rows changed 7: 4 now right, 0 now wrong
+            notebook 0.35  0.6694 (.652 .656 .704 .664 .672)  +0.0009   rows changed 2: 2 now right, 0 now wrong
+            notebook 1.0   0.6698 (.652 .656 .705 .664 .672)  +0.0013   rows changed 5: 4 now right, 0 now wrong
+    rules + head only      0.6685 (.651 .655 .703 .664 .670)  +0.0000
+    rules + joint          0.6700 (.652 .656 .706 .665 .671)  +0.0015   rows changed 7: 4 now right, 0 now wrong
+    rules + notebook 0.35  0.6694 (.652 .656 .704 .664 .672)  +0.0009   rows changed 2: 2 now right, 0 now wrong
+    rules + notebook 1.0   0.6698 (.652 .656 .705 .664 .672)  +0.0013   rows changed 5: 4 now right, 0 now wrong
+  TF-IDF pairs: 0.455 of rows paired, 0.220 with a distractor
+            head only      0.6698 (.665 .650 .696 .668 .670)  +0.0000
+            joint          0.6704 (.665 .649 .695 .673 .669)  +0.0006   rows changed 28: 11 now right, 10 now wrong
+            notebook 0.35  0.6702 (.664 .650 .697 .668 .672)  +0.0004   rows changed 6: 3 now right, 2 now wrong
+            notebook 1.0   0.6709 (.665 .651 .698 .668 .673)  +0.0011   rows changed 10: 5 now right, 2 now wrong
+    rules + head only      0.6698 (.665 .650 .696 .668 .670)  +0.0000
+    rules + joint          0.6704 (.665 .649 .695 .673 .669)  +0.0006   rows changed 28: 11 now right, 10 now wrong
+    rules + notebook 0.35  0.6702 (.664 .650 .697 .668 .672)  +0.0004   rows changed 6: 3 now right, 2 now wrong
+    rules + notebook 1.0   0.6709 (.665 .651 .698 .668 .673)  +0.0011   rows changed 10: 5 now right, 2 now wrong
+
+-- 3 per prompt (still paired two by two)   [88 s]
+  true mate: 1.000 of rows paired, 0.000 with a distractor
+            head only      0.6859 (.674 .672 .698 .694 .692)  +0.0000
+            joint          0.6859 (.672 .669 .698 .695 .695)  +0.0000   rows changed 32: 10 now right, 10 now wrong
+            notebook 0.35  0.6859 (.674 .672 .697 .694 .693)  +0.0000   rows changed 2: 0 now right, 0 now wrong
+            notebook 1.0   0.6869 (.674 .673 .698 .694 .695)  +0.0009   rows changed 12: 4 now right, 2 now wrong
+    rules + head only      0.6859 (.674 .672 .698 .694 .692)  +0.0000
+    rules + joint          0.6859 (.672 .669 .698 .695 .695)  +0.0000   rows changed 32: 10 now right, 10 now wrong
+    rules + notebook 0.35  0.6859 (.674 .672 .697 .694 .693)  +0.0000   rows changed 2: 0 now right, 0 now wrong
+    rules + notebook 1.0   0.6869 (.674 .673 .698 .694 .695)  +0.0009   rows changed 12: 4 now right, 2 now wrong
+  TF-IDF pairs: 0.641 of rows paired, 0.007 with a distractor
+            head only      0.6785 (.656 .669 .702 .681 .685)  +0.0000
+            joint          0.6793 (.655 .672 .702 .681 .687)  +0.0007   rows changed 32: 12 now right, 10 now wrong
+            notebook 0.35  0.6791 (.656 .669 .702 .681 .687)  +0.0006   rows changed 2: 2 now right, 0 now wrong
+            notebook 1.0   0.6783 (.655 .669 .702 .681 .685)  -0.0002   rows changed 7: 2 now right, 3 now wrong
+    rules + head only      0.6785 (.656 .669 .702 .681 .685)  +0.0000
+    rules + joint          0.6793 (.655 .672 .702 .681 .687)  +0.0007   rows changed 32: 12 now right, 10 now wrong
+    rules + notebook 0.35  0.6791 (.656 .669 .702 .681 .687)  +0.0006   rows changed 2: 2 now right, 0 now wrong
+    rules + notebook 1.0   0.6783 (.655 .669 .702 .681 .685)  -0.0002   rows changed 7: 2 now right, 3 now wrong
+done, 88 s

@@ -472,6 +472,17 @@ em dash only from claude-opus-4-6 / claude-opus-5 / GLM, curly apostrophe never 
 from Gemini): they hold in train.csv but change 1 of 2,699 rows of our blend OOF (65.91% -> 65.87%), our models
 already learned them. Identical code spread over 0.012 on the board in their resubmissions (0.682 to 0.694).
 
+**2026-11-28, two post-processing ideas of the 0.702 public notebook re-tested on the seven-member blend with the
+head at 0.75** (`src/postproc_probe.py`, `logs/postproc_probe.out`; scores as on the leaderboard):
+- Typography rules as a soft veto (forbidden classes x 0.05): 0 rows of 2,699 change, 0.6672 -> 0.6672; hard veto
+  1 row, now wrong. The rules do hold on the open pool too (true class forbidden on 275 of 212,623 rows).
+- "Two passages of one prompt have different authors" (true in train.csv: at most 1 passage per prompt and model),
+  applied to the pairs the Kaggle script finds: joint decision +0.0000 to +0.0007 (20 to 32 rows change, as many
+  made wrong as right); the notebook's rescaling at strength 0.35 -0.0002 to +0.0006, at 1.0 -0.0002 to +0.0011
+  (2 to 10 rows change). With the true mates: at most +0.0015. Nothing to gain; not added to the Kaggle script.
+Left from that notebook: likelihood under the open GLM-5.3 / GLM-5.3-Flash weights (their claim: +0.03 on their
+OOF; our two weakest classes), a large build (25 quantised segments of 12-15 GB, about 2 h of the Kaggle run).
+
 ## Earlier list (2026-11-13 to 11-19; kept for the details, order replaced by the plan above)
 
 1. **GLM-4-9B, first 20 layers: finish it.** Pool runs at peak lr 1e-4 and 5e-5 both 59.02% on train.csv (both dip at
