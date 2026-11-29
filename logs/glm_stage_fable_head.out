@@ -1,0 +1,29 @@
+after the stage: 0.7046 (.702 .683 .713 .709 .716)   recall fable/glm-5.3/glm-5.3-flash 0.50/0.71/0.76   [2 s]
+rows the head may change (kept and labelled as one of the three): 473 of 2699; of them true class in the three: 378, wrong inside the three: 82, true class elsewhere: 95
+ceiling on those rows (every one whose true class is among the three made right): 0.7351 (.730 .719 .750 .728 .750)  +0.0305
+heads alone on the passages of the three classes, out of fold (accuracy): trio C 0.05: 0.753;  trio C 0.25: 0.748;  trio C 1: 0.746;  binary C 0.05: 0.650;  binary C 0.25: 0.639;  binary C 1: 0.633
+
+== whole grid: 5-fold mean, difference to the stage alone (columns: w)
+  trio          w 0.5    w 1      w 2      w 4      
+    C 0.05     +0.0011  +0.0011  +0.0011  +0.0019  
+    C 0.25     +0.0007  +0.0019  +0.0007  +0.0007  
+    C 1        +0.0011  +0.0018  +0.0015  +0.0004  
+  binary        w 0.5    w 1      w 2      w 4      
+    C 0.05     -0.0000  -0.0000  -0.0045  -0.0067  
+    C 0.25     -0.0004  -0.0004  -0.0037  -0.0067  
+    C 1        -0.0008  -0.0011  -0.0045  -0.0060  
+  best cell (chosen on the scored folds, optimistic): ('trio', 0.25, 1.0): 0.7065 (.704 .683 .715 .711 .719); labels changed 24: 12 now right, 7 now wrong; recall 0.51/0.73/0.77
+
+== stacked head (54 features + the blend's three log-probs), fixed settings   [2 s]
+  C 0.05  0.7072 (.706 .687 .717 .711 .716)  +0.0026   labels changed 37: 16 now right, 9 now wrong
+  C 0.25  0.7072 (.706 .689 .715 .709 .718)  +0.0026   labels changed 47: 19 now right, 12 now wrong
+  C 1     0.7050 (.700 .687 .715 .709 .714)  +0.0003   labels changed 56: 18 now right, 17 now wrong
+
+== nested choice among no head + trio/binary x C x w   [8 s]
+  fold 0: inner stage alone 0.7109, best inner ('trio', 0.25, 4.0) 0.7118 (+0.0010) -> head used
+  fold 1: inner stage alone 0.7090, best inner ('trio', 0.05, 2.0) 0.7136 (+0.0046) -> head used
+  fold 2: inner stage alone 0.7057, best inner ('trio', 0.25, 4.0) 0.7062 (+0.0005) -> head used
+  fold 3: inner stage alone 0.7109, best inner ('trio', 0.25, 4.0) 0.7132 (+0.0023) -> head used
+  fold 4: inner stage alone 0.7000, best inner ('trio', 0.05, 4.0) 0.7028 (+0.0028) -> head used
+  nested: 0.7050 (.700 .681 .715 .709 .719)   +0.0004 over the stage alone; per fold -0.002 -0.002 +0.002 +0.000 +0.004
+done, 8 s

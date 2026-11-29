@@ -549,6 +549,13 @@ danube 0.132, gemma 0.175, mistral 0.080) are now in `src/latest_predict_seven_c
 in a comment; `src/latest_predict_seven_center.py` (no stage) keeps the previous ones. The notebook queued on
 2026-11-29 still has the previous weights.
 
+**Extra head for claude-fable-5 against the two GLMs (`src/glm_stage_fable_head.py`, `logs/glm_stage_fable_head.out`,
+2026-11-29): no gain.** On the 473 kept passages the stage labels as one of the three (82 errors inside the three,
+ceiling +0.0305): 3-class head on the 54 likelihood features +0.0004 to +0.0019 over the whole grid, nested 0.7050
+(.700 .681 .715 .709 .719) against 0.7046; fable-vs-GLM binary head 0 to -0.007; stacked head with the blend's three
+log-probs +0.0026 at best (37 labels changed, 16 right, 9 wrong). The likelihood features do not separate fable from
+the GLMs beyond what the 18-class member already uses (3-class accuracy on those passages 0.75).
+
 ## Earlier list (2026-11-13 to 11-19; kept for the details, order replaced by the plan above)
 
 1. **GLM-4-9B, first 20 layers: finish it.** Pool runs at peak lr 1e-4 and 5e-5 both 59.02% on train.csv (both dip at
