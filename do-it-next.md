@@ -568,6 +568,18 @@ unsettled as the folds (SVM 0.31 or 0.23, Llama 0.00 or 0.10 depending on the ob
 nothing fitted: blend 0.6676 (.646 .654 .704 .659 .675), then the stage **0.7083** (.698 .689 .719 .713 .723), against
 0.6672 / 0.7046 for the hill-climbed weights: the weights buy nothing measurable.
 
+**Gemma-2-9B L24 second pool epoch (`scripts/run_gemma2_9b_l24_ep2.sh`, `logs/gemma2_9b_l24_ep2.out`, 2026-11-29,
+08:13 -> 15:30, 435 min): no gain, not used.** Same recipe as the Qwen3-8B's second epoch (continue the epoch-1
+adapter, seed 1, lr 5e-5). Accuracy on train.csv at the eight evaluations: 0.5835 0.5824 0.5976 0.5791 0.6113 0.5980
+0.6099 **0.6084**, against **0.6239** after epoch 1; training loss 0.94 -> 0.64. The saved adapter
+(`models/gemma-2-9b-L24-lora-full-x-ep2`, best selection score, step 10,015) is at 0.6113. The 8B gained +0.017 from
+the same recipe; Gemma fits the pool better and train.csv worse. No mixing run from it; the blend keeps the epoch-1
+Gemma. Not tried for Llama, Mistral, Danube, GLM.
+In the blend (one-off run; equal weights, then the stage): Gemma = epoch 1 + mixing (current) 0.6676 / 0.7083; epoch 1
+pool only 0.6661 / 0.7087; epoch 2 pool only (saved) 0.6691 / 0.7083; epoch 2 as an eighth member 0.6679 / 0.7083; no
+Gemma at all 0.6665 / 0.7050. Hill-climbed versions within 0.007 of each other. Whichever Gemma is used, the blend
+does not move; removing Gemma costs 0.003 after the stage.
+
 ## Earlier list (2026-11-13 to 11-19; kept for the details, order replaced by the plan above)
 
 1. **GLM-4-9B, first 20 layers: finish it.** Pool runs at peak lr 1e-4 and 5e-5 both 59.02% on train.csv (both dip at

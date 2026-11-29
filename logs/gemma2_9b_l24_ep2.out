@@ -1,0 +1,60 @@
+== Gemma-2-9B L24 pool epoch 2: start 2026-11-29 08:13:34
+extra rows added to the 212623 pool rows: blocks 8514, dhruv 16617, v18 18697; match_weight mean 1.00 (pool 1.00)
+Loading weights:   0%|          | 0/464 [00:00<?, ?it/s]Loading weights:   0%|          | 1/464 [00:12<1:37:46, 12.67s/it]Loading weights:  31%|███▏      | 146/464 [00:12<00:19, 16.07it/s]Loading weights:  47%|████▋     | 220/464 [00:17<00:15, 16.03it/s]Loading weights:  54%|█████▍    | 252/464 [00:19<00:13, 15.92it/s]Loading weights:  58%|█████▊    | 270/464 [00:20<00:12, 15.53it/s]Loading weights:  61%|██████    | 282/464 [00:21<00:11, 15.38it/s]Loading weights:  62%|██████▎   | 290/464 [00:22<00:11, 14.99it/s]Loading weights:  65%|██████▍   | 300/464 [00:23<00:11, 14.37it/s]Loading weights:  67%|██████▋   | 311/464 [00:23<00:10, 14.80it/s]Loading weights:  69%|██████▉   | 322/464 [00:24<00:09, 15.29it/s]Loading weights:  72%|███████▏  | 333/464 [00:25<00:08, 15.80it/s]Loading weights:  74%|███████▍  | 344/464 [00:25<00:07, 15.05it/s]Loading weights:  77%|███████▋  | 355/464 [00:26<00:06, 15.82it/s]Loading weights:  79%|███████▉  | 366/464 [00:27<00:06, 15.97it/s]Loading weights:  81%|████████▏ | 377/464 [00:28<00:05, 15.31it/s]Loading weights:  84%|████████▎ | 388/464 [00:28<00:04, 16.17it/s]Loading weights:  86%|████████▌ | 399/464 [00:29<00:04, 14.83it/s]Loading weights:  88%|████████▊ | 410/464 [00:30<00:03, 14.93it/s]Loading weights:  91%|█████████ | 421/464 [00:30<00:02, 15.96it/s]Loading weights:  93%|█████████▎| 432/464 [00:31<00:02, 14.40it/s]Loading weights:  95%|█████████▌| 443/464 [00:32<00:01, 13.94it/s]Loading weights:  98%|█████████▊| 454/464 [00:33<00:00, 14.26it/s]Loading weights: 100%|██████████| 464/464 [00:33<00:00, 13.90it/s]
+[transformers] [1mGemma2ForSequenceClassification LOAD REPORT[0m from: models/gemma-2-9b
+Key          | Status  | 
+-------------+---------+-
+score.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+LoRA targets: ['q_proj', 'k_proj', 'v_proj', 'o_proj', 'gate_proj', 'up_proj', 'down_proj']
+adapter models/gemma-2-9b-L24-lora-full-x loaded: 337 tensors match the file (worst relative difference 0.0029)
+pool 256451 trainable 30.9M tokens mean 143 max 384
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+longest batch ok, peak 14.5 GiB
+--resume: no models/gemma-2-9b-L24-lora-full-x-ep2-resume.pt, starting from scratch
+speed 10.4 rows/s -> 411 min for this run
+resume checkpoint at step 500, 13 min
+resume checkpoint at step 1000, 25 min
+resume checkpoint at step 1500, 38 min
+resume checkpoint at step 2000, 51 min
+{"step": 2003, "ep": 0.12, "loss": 0.7517, "select": 0.5818, "holdout": 0.5907, "all": 0.5835, "min_class_preds": 38, "max_class_preds": 303, "mins": 52.5} *
+resume checkpoint at step 2500, 65 min
+resume checkpoint at step 3000, 79 min
+resume checkpoint at step 3500, 92 min
+resume checkpoint at step 4000, 105 min
+{"step": 4006, "ep": 0.25, "loss": 0.7711, "select": 0.5831, "holdout": 0.5796, "all": 0.5824, "min_class_preds": 37, "max_class_preds": 239, "mins": 106.6} *
+resume checkpoint at step 4500, 120 min
+resume checkpoint at step 5000, 132 min
+resume checkpoint at step 5500, 146 min
+resume checkpoint at step 6000, 159 min
+{"step": 6009, "ep": 0.37, "loss": 0.7473, "select": 0.598, "holdout": 0.5963, "all": 0.5976, "min_class_preds": 98, "max_class_preds": 248, "mins": 160.6} *
+resume checkpoint at step 6500, 174 min
+resume checkpoint at step 7000, 187 min
+resume checkpoint at step 7500, 201 min
+resume checkpoint at step 8000, 214 min
+{"step": 8012, "ep": 0.5, "loss": 0.7401, "select": 0.5813, "holdout": 0.5704, "all": 0.5791, "min_class_preds": 39, "max_class_preds": 281, "mins": 216.0}
+resume checkpoint at step 8500, 229 min
+resume checkpoint at step 9000, 243 min
+resume checkpoint at step 9500, 256 min
+resume checkpoint at step 10000, 269 min
+{"step": 10015, "ep": 0.62, "loss": 0.7019, "select": 0.6105, "holdout": 0.6148, "all": 0.6113, "min_class_preds": 103, "max_class_preds": 237, "mins": 270.6} *
+resume checkpoint at step 10500, 284 min
+resume checkpoint at step 11000, 297 min
+resume checkpoint at step 11500, 309 min
+resume checkpoint at step 12000, 322 min
+{"step": 12018, "ep": 0.75, "loss": 0.6885, "select": 0.5989, "holdout": 0.5944, "all": 0.598, "min_class_preds": 82, "max_class_preds": 230, "mins": 324.1}
+resume checkpoint at step 12500, 337 min
+resume checkpoint at step 13000, 350 min
+resume checkpoint at step 13500, 363 min
+resume checkpoint at step 14000, 376 min
+{"step": 14021, "ep": 0.87, "loss": 0.6445, "select": 0.6082, "holdout": 0.6167, "all": 0.6099, "min_class_preds": 54, "max_class_preds": 276, "mins": 378.1}
+resume checkpoint at step 14500, 391 min
+resume checkpoint at step 15000, 404 min
+resume checkpoint at step 15500, 418 min
+resume checkpoint at step 16000, 431 min
+{"step": 16024, "ep": 1.0, "loss": 0.6451, "select": 0.6082, "holdout": 0.6093, "all": 0.6084, "min_class_preds": 91, "max_class_preds": 236, "mins": 433.3}
+{"step": 16029, "ep": 1.0, "loss": 0.5292, "select": 0.6082, "holdout": 0.6093, "all": 0.6084, "min_class_preds": 91, "max_class_preds": 236, "mins": 434.7}
+done, best select 0.6105, 435 min
+== Gemma-2-9B L24 pool epoch 2: done 2026-11-29 15:30:14
