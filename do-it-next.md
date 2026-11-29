@@ -508,6 +508,19 @@ the head, pseudo-labels: no gain; pool-trained sibling specialists + soft typogr
 both models are in the output of `ntl-glm-prefix-ab` (`flash_features.csv`, `glm53_features.csv`; not downloaded),
 which would allow a per-fold head and a CV number here.
 
+**5-fold CV of the second version of the stage (`src/glm_stage_cv.py`, `logs/glm_stage_cv.out`, 2026-11-29).** The
+public train features (versions 1 and 2 of `ntl-glm-prefix-ab`, 800 + 1,899 = all of train.csv; saved in
+`data/ext/glm_prefix_features/`) are those of the published head (same means and scales; a refit reproduces it).
+Head refitted without the scored fold, on the seven-member blend without the pair-centred head:
+- base 0.6672 (.648 .654 .706 .659 .669);
+- stage as submitted (cover 0.30, W 1.5, C 0.05): **0.7046** (.702 .683 .713 .709 .716), +0.0374; recall glm-5.3
+  0.35 -> 0.71, glm-5.3-flash 0.43 -> 0.76, claude-fable-5 0.48 -> 0.50; 287 labels changed, 147 now right, 46 now wrong;
+- nested choice of (cover, W, C): 0.7031 (.696 .678 .724 .707 .710): tuning brings nothing, the grid is flat
+  (+0.037 to +0.044 for cover >= 0.15 and W 1 to 1.5); below cover 0.15 the gain drops (0.10: +0.028);
+- 98-100% of the GLM passages are inside the top 30% of our ranking, so coverage is not the limit;
+- the published head (which has seen every row) gives 0.7109 on the same protocol: optimism about 0.006.
+Not covered: the first version of the stage, the head's effect on the ranking, the Kaggle time limit.
+
 ## Earlier list (2026-11-13 to 11-19; kept for the details, order replaced by the plan above)
 
 1. **GLM-4-9B, first 20 layers: finish it.** Pool runs at peak lr 1e-4 and 5e-5 both 59.02% on train.csv (both dip at

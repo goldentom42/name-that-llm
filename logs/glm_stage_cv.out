@@ -1,0 +1,54 @@
+train.csv 2699 rows, features (2699, 54) = those of the published head (same means and scales); entropy_ref 0.5692
+seven-member blend (base): 0.6672 (.648 .654 .706 .659 .669)   recall glm-5.3 0.35, glm-5.3-flash 0.43, claude-fable-5 0.48   [1 s]
+
+member alone, all rows, out of fold: C 0.01: 0.2049 (.202 .189 .207 .206 .221);  C 0.05: 0.2067 (.217 .193 .222 .193 .210);  C 0.25: 0.2197 (.230 .200 .224 .222 .223)
+published head on its own training rows (not a CV number): 0.2672
+
+== the stage as submitted: cover 0.30, W 1.5, C 0.05 (member refitted without the scored fold)
+  0.7046 (.702 .683 .713 .709 .716)   +0.0374 over the base; per fold +0.054 +0.030 +0.007 +0.050 +0.046
+  temperature T' per fold: 1.07 1.13 1.22 1.00 0.94  (weight on the member = W / T'; base entropy 0.605)
+  rows kept 809 of 2699; labels changed 287 (0.106 of all, 0.355 of the kept): 147 now right, 46 now wrong, 94 wrong before and after
+  recall base -> stage (share of the class among the kept rows): glm-5.3 0.35 -> 0.71 (0.98), glm-5.3-flash 0.43 -> 0.76 (1.00), claude-fable-5 0.48 -> 0.50 (0.99)
+  recall of every class, base -> stage: claude-fable-5 0.48->0.50, claude-opus-4-6 0.83->0.85, claude-opus-4-8 0.75->0.71, claude-opus-5 0.83->0.81, claude-sonnet-5 0.75->0.74, gemini-3.8-flash 0.64->0.65, glm-5.3 0.35->0.71, glm-5.3-flash 0.43->0.76, gpt-5.5 0.68->0.67, gpt-5.6-luna 0.66->0.65, gpt-5.6-sol 0.58->0.56, gpt-6-astra 0.89->0.88, kimi-k3 0.56->0.59, qwen3.8-max 0.81->0.81
+  with the published head instead (it has seen every row: NOT a CV number, shown to size the optimism): 0.7109 (.707 .687 .722 .715 .723)
+
+== whole grid, 5-fold mean, difference to the base (rows: cover; columns: W)
+  C 0.01      W 0.5    W 1      W 1.5    W 2      W 3      
+    cover 0.10 +0.0233  +0.0267  +0.0270  +0.0259  +0.0260  
+    cover 0.15 +0.0300  +0.0367  +0.0367  +0.0352  +0.0341  
+    cover 0.20 +0.0304  +0.0393  +0.0393  +0.0367  +0.0363  
+    cover 0.25 +0.0304  +0.0389  +0.0396  +0.0363  +0.0337  
+    cover 0.30 +0.0311  +0.0400  +0.0396  +0.0367  +0.0344  
+    cover 0.40 +0.0307  +0.0396  +0.0389  +0.0367  +0.0333  
+    cover 0.50 +0.0300  +0.0389  +0.0378  +0.0348  +0.0311  
+    cover 1.00 +0.0293  +0.0382  +0.0367  +0.0333  +0.0311  
+  C 0.05      W 0.5    W 1      W 1.5    W 2      W 3      
+    cover 0.10 +0.0256  +0.0282  +0.0278  +0.0286  +0.0282  
+    cover 0.15 +0.0341  +0.0385  +0.0371  +0.0367  +0.0367  
+    cover 0.20 +0.0341  +0.0415  +0.0385  +0.0385  +0.0370  
+    cover 0.25 +0.0333  +0.0419  +0.0385  +0.0374  +0.0348  
+    cover 0.30 +0.0341  +0.0415  +0.0374  +0.0370  +0.0333  
+    cover 0.40 +0.0344  +0.0411  +0.0378  +0.0356  +0.0296  
+    cover 0.50 +0.0333  +0.0408  +0.0371  +0.0359  +0.0270  
+    cover 1.00 +0.0348  +0.0400  +0.0363  +0.0326  +0.0185  
+  C 0.25      W 0.5    W 1      W 1.5    W 2      W 3      
+    cover 0.10 +0.0263  +0.0297  +0.0289  +0.0286  +0.0275  
+    cover 0.15 +0.0363  +0.0396  +0.0385  +0.0370  +0.0363  
+    cover 0.20 +0.0359  +0.0419  +0.0396  +0.0374  +0.0367  
+    cover 0.25 +0.0356  +0.0426  +0.0385  +0.0367  +0.0344  
+    cover 0.30 +0.0359  +0.0430  +0.0389  +0.0356  +0.0333  
+    cover 0.40 +0.0363  +0.0433  +0.0378  +0.0337  +0.0248  
+    cover 0.50 +0.0352  +0.0437  +0.0374  +0.0322  +0.0207  
+    cover 1.00 +0.0374  +0.0445  +0.0367  +0.0274  +0.0037  
+  best cell (chosen on the scored folds, optimistic): cover 1.0, W 1.0, C 0.25: 0.7117 (.696 .683 .733 .730 .716)
+  recall glm-5.3 / glm-5.3-flash / claude-fable-5 by cover (W 1.5, C 0.05): 0.1: 0.53/0.66/0.52;  0.15: 0.63/0.74/0.51;  0.2: 0.69/0.76/0.50;  0.25: 0.71/0.76/0.50;  0.3: 0.71/0.76/0.50;  0.4: 0.71/0.76/0.50;  0.5: 0.71/0.76/0.50;  1: 0.71/0.76/0.50
+
+== nested choice of (cover, W, C)   [12 s]
+  fold 0: chosen cover 1.0, W 1.5, C 0.01 (inner 0.7178, inner base 0.6738, inner at the stage's settings 0.7109)   [38 s]
+  fold 1: chosen cover 0.2, W 1.0, C 0.25 (inner 0.7127, inner base 0.6724, inner at the stage's settings 0.7090)   [64 s]
+  fold 2: chosen cover 0.4, W 1.5, C 0.01 (inner 0.7086, inner base 0.6590, inner at the stage's settings 0.7057)   [91 s]
+  fold 3: chosen cover 0.25, W 2.0, C 0.05 (inner 0.7136, inner base 0.6706, inner at the stage's settings 0.7109)   [117 s]
+  fold 4: chosen cover 1.0, W 1.0, C 0.05 (inner 0.7056, inner base 0.6639, inner at the stage's settings 0.7000)   [143 s]
+  nested: 0.7031 (.696 .678 .724 .707 .710)   +0.0359 over the base; per fold +0.048 +0.024 +0.019 +0.048 +0.041
+  for comparison, the stage's settings: 0.7046 (.702 .683 .713 .709 .716)
+done, 143 s
