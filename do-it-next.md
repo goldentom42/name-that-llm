@@ -539,6 +539,16 @@ Flash alone +0.054), kimi-k3 against everything +0.045, Claude (5) +0.043, GPT-5
 claude-fable-5 + the two GLMs +0.031 (82 errors, the largest cross-lab block). Weakest classes: gemini-3.7-flash 0.45,
 claude-fable-5 0.50, gpt-5.6-sol 0.56, kimi-k3 0.59.
 
+**Blend weights refitted on the score after the stage (`src/glm_stage_reweight.py`, `logs/glm_stage_reweight.out`,
+2026-11-29): no usable gain.** Same hill climbing, objective = balanced accuracy after the stage, nested. After the
+stage: 0.7076 (.694 .687 .713 .711 .732) against 0.7046 (.702 .683 .713 .709 .716) with the current weights:
++0.0029, per fold -0.007 +0.004 +0.000 +0.002 +0.017 (one fold carries it); 148 labels differ, 59 right with the new
+weights, 51 with the current ones. The weights move (qwen8b 0.249 -> 0.128, svm 0.242 -> 0.294, gemma 0.125 -> 0.175)
+but vary a lot from fold to fold under both objectives. On the user's decision the new weights (mean of the five folds: qwen8b 0.128, glm 0.088, svm 0.294, llama 0.103,
+danube 0.132, gemma 0.175, mistral 0.080) are now in `src/latest_predict_seven_center_glm2.py`, the previous ones kept
+in a comment; `src/latest_predict_seven_center.py` (no stage) keeps the previous ones. The notebook queued on
+2026-11-29 still has the previous weights.
+
 ## Earlier list (2026-11-13 to 11-19; kept for the details, order replaced by the plan above)
 
 1. **GLM-4-9B, first 20 layers: finish it.** Pool runs at peak lr 1e-4 and 5e-5 both 59.02% on train.csv (both dip at

@@ -1,0 +1,26 @@
+fold 0   [3 s]
+  objective blend        training rows: blend 0.6771, after stage 0.7118;  weights qwen8b 0.111 glm 0.111 svm 0.222 llama 0.111 danube 0.222 gemma 0.111 mistral 0.111
+  objective after stage  training rows: blend 0.6692, after stage 0.7178;  weights qwen8b 0.143 glm 0.143 svm 0.157 llama 0.129 danube 0.143 gemma 0.286 mistral 0.000
+fold 1   [6 s]
+  objective blend        training rows: blend 0.6831, after stage 0.7127;  weights qwen8b 0.303 glm 0.101 svm 0.313 llama 0.000 danube 0.101 gemma 0.101 mistral 0.081
+  objective after stage  training rows: blend 0.6738, after stage 0.7169;  weights qwen8b 0.114 glm 0.114 svm 0.216 llama 0.102 danube 0.216 gemma 0.114 mistral 0.125
+fold 2   [10 s]
+  objective blend        training rows: blend 0.6734, after stage 0.7146;  weights qwen8b 0.253 glm 0.000 svm 0.373 llama 0.133 danube 0.000 gemma 0.120 mistral 0.120
+  objective after stage  training rows: blend 0.6664, after stage 0.7169;  weights qwen8b 0.202 glm 0.000 svm 0.303 llama 0.091 danube 0.101 gemma 0.202 mistral 0.101
+fold 3   [13 s]
+  objective blend        training rows: blend 0.6752, after stage 0.7090;  weights qwen8b 0.247 glm 0.125 svm 0.136 llama 0.123 danube 0.123 gemma 0.123 mistral 0.123
+  objective after stage  training rows: blend 0.6762, after stage 0.7137;  weights qwen8b 0.100 glm 0.100 svm 0.300 llama 0.110 danube 0.200 gemma 0.100 mistral 0.090
+fold 4   [17 s]
+  objective blend        training rows: blend 0.6731, after stage 0.7088;  weights qwen8b 0.333 glm 0.167 svm 0.167 llama 0.000 danube 0.000 gemma 0.167 mistral 0.167
+  objective after stage  training rows: blend 0.6769, after stage 0.7176;  weights qwen8b 0.083 glm 0.083 svm 0.496 llama 0.083 danube 0.000 gemma 0.174 mistral 0.083
+
+== scored folds
+  weights fitted on the blend score:  blend 0.6672 (.648 .654 .706 .659 .669)   after the stage 0.7046 (.702 .683 .713 .709 .716)
+  weights fitted on the after stage score:  blend 0.6661 (.643 .646 .698 .663 .680)   after the stage 0.7076 (.694 .687 .713 .711 .732)
+  after the stage, new weights against current: +0.0029; per fold -0.007 +0.004 +0.000 +0.002 +0.017
+  labels that differ 148 of 2699: 59 right with the new weights, 51 right with the current ones
+  recall, current -> new (changes of 0.01 or more): claude-fable-5 0.50->0.48, claude-opus-4-6 0.85->0.86, claude-opus-4-8 0.71->0.73, claude-sonnet-5 0.74->0.75, gemini-3.7-flash 0.45->0.43, gemini-3.8-flash 0.65->0.63, glm-5.3 0.71->0.73, glm-5.3-flash 0.76->0.78, gpt-5.5 0.67->0.69, gpt-5.6-luna 0.65->0.67, gpt-5.6-terra 0.67->0.68, gpt-6-astra 0.88->0.87, qwen3.8-max 0.81->0.79
+  mean weights over the five folds (std):
+    blend        qwen8b 0.249 (0.076)  glm 0.101 (0.055)  svm 0.242 (0.089)  llama 0.073 (0.060)  danube 0.089 (0.084)  gemma 0.125 (0.022)  mistral 0.120 (0.028)
+    after stage  qwen8b 0.128 (0.042)  glm 0.088 (0.048)  svm 0.294 (0.115)  llama 0.103 (0.016)  danube 0.132 (0.078)  gemma 0.175 (0.067)  mistral 0.080 (0.042)
+done, 17 s

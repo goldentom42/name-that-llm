@@ -7,8 +7,9 @@ What runs, in order:
      CUDA libraries, both tokenizers on three test passages; in a commit run also the 0.716 notebook's GPU smoke
      test: the first Flash segment loaded and run on those three passages). A failure stops the notebook before
      anything slow.
-  2. Our seven-member blend, unchanged: the text of src/latest_predict_seven_center.py is embedded below (BLEND_SRC,
-     byte for byte), written to a file and run as a separate process, so that both GPUs are completely free when it
+  2. Our seven-member blend: the text of src/latest_predict_seven_center.py is embedded below (BLEND_SRC; it differs
+     from that file by the WEIGHTS line only: weights refitted with the stage in place by src/glm_stage_reweight.py,
+     the previous ones kept in a comment), written to a file and run as a separate process, so that both GPUs are completely free when it
      ends. It writes submission.parquet and its final scores (blend + head) to an .npz file.
   3. The GLM likelihood stage, 0.716 version. The test passages are ranked by the probability our blend gives to
      glm-5.3 + glm-5.3-flash; the top ones are scored, first 160 tokens, under the real GLM-5.3-Flash and GLM-5.3
@@ -95,7 +96,7 @@ SEGMENTS = {'glm53_iq3xxs-seg00-of-19-L0-6.gguf': 12753355264,
  'flash_iq3xxs-seg04-of-06-L32-40.gguf': 21821175680,
  'flash_iq3xxs-seg05-of-06-L40-45.gguf': 14407253632}
 
-# ---------------------------------------------------------------- our blend: src/latest_predict_seven_center.py, unchanged
+# ---------------------------------------------------------------- our blend: src/latest_predict_seven_center.py, with the WEIGHTS line changed (see there)
 BLEND_SRC = r'''"""Name That LLM: seven-member blend with the pair-centred head.
 
 Members (18 class probabilities per test text each; the submission is the argmax of the weighted sum of their logs).
@@ -208,7 +209,10 @@ PROBE_TEXT = "Name that LLM: it's 3.7-flash, isn't it?\n\n- naïve café — “
 # .669). Fold weights 8B / GLM / SVM / Llama / Danube / Gemma / Mistral:
 # .111/.111/.222/.111/.222/.111/.111, .303/.101/.313/.000/.101/.101/.081, .253/.000/.373/.133/.000/.120/.120,
 # .247/.125/.136/.123/.123/.123/.123, .333/.167/.167/.000/.000/.167/.167.
-WEIGHTS = {'qwen8b': 0.249, 'glm': 0.101, 'svm': 0.242, 'llama': 0.073, 'danube': 0.089, 'gemma': 0.125, 'mistral': 0.120}
+# weights refitted with the GLM stage in place (src/glm_stage_reweight.py: hill climbing on the balanced accuracy AFTER the stage, mean of the five folds;
+# nested CV after the stage 0.7076 against 0.7046 with the previous weights, +0.0029, inside the noise). Previous weights (fitted on the blend's own score):
+# WEIGHTS = {'qwen8b': 0.249, 'glm': 0.101, 'svm': 0.242, 'llama': 0.073, 'danube': 0.089, 'gemma': 0.125, 'mistral': 0.120}
+WEIGHTS = {'qwen8b': 0.128, 'glm': 0.088, 'svm': 0.294, 'llama': 0.103, 'danube': 0.132, 'gemma': 0.175, 'mistral': 0.080}
 MAXLEN = 384  # training's max length
 POOL_ROWS = 212_623  # open pool Kaggle Version 15, the one the SVM's CV and blend weights were computed with
 MEMORY_PER_GPU = os.environ.get('NTL_GPU_MEM', '9.5GiB')  # enough for half the weights, with room for activations on each 15 GB card
