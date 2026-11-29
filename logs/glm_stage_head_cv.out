@@ -1,0 +1,70 @@
+seven-member blend: 0.6672 (.648 .654 .706 .659 .669)   [1 s]
+blend + stage, each fold as one test set (src/glm_stage_cv.py): 0.7046 (.702 .683 .713 .709 .716)
+heads fitted (weight 0.75, L2 0.0001)   [14 s]
+
+== 1. the stage with the head, on simulated test sets (stage: cover 0.3, W 1.5, C 0.05)
+
+-- 2 per prompt: 9 test sets of about 300 train.csv rows, 0.832 of rows paired   [35 s]
+    blend                 0.6672 (.648 .654 .706 .659 .669)  +0.0000   recall glm-5.3 0.35, glm-5.3-flash 0.43, claude-fable-5 0.48
+    blend + head          0.6809 (.667 .656 .706 .685 .691)  +0.0137   recall glm-5.3 0.37, glm-5.3-flash 0.45, claude-fable-5 0.48
+    blend + stage         0.7067 (.704 .685 .713 .713 .719)  +0.0395   recall glm-5.3 0.73, glm-5.3-flash 0.75, claude-fable-5 0.51
+    blend + head + stage  0.7161 (.709 .688 .726 .729 .729)  +0.0489   recall glm-5.3 0.73, glm-5.3-flash 0.75, claude-fable-5 0.51
+    head alone +0.0137 + stage alone +0.0395 = +0.0532; together +0.0489
+    share of the true GLM passages inside the kept 30%: 0.980 without the head, 0.983 with it; temperature 1.07 / 0.90; rows kept that differ 67; labels that differ between the two staged versions 0.062
+
+-- half of the passages alone: 14 test sets of about 193 train.csv rows, 0.507 of rows paired   [53 s]
+    blend                 0.6672 (.648 .654 .706 .659 .669)  +0.0000   recall glm-5.3 0.35, glm-5.3-flash 0.43, claude-fable-5 0.48
+    blend + head          0.6741 (.659 .658 .702 .674 .677)  +0.0069   recall glm-5.3 0.36, glm-5.3-flash 0.45, claude-fable-5 0.46
+    blend + stage         0.7046 (.702 .685 .711 .709 .716)  +0.0374   recall glm-5.3 0.72, glm-5.3-flash 0.76, claude-fable-5 0.50
+    blend + head + stage  0.7128 (.710 .694 .716 .722 .721)  +0.0456   recall glm-5.3 0.74, glm-5.3-flash 0.77, claude-fable-5 0.50
+    head alone +0.0069 + stage alone +0.0374 = +0.0443; together +0.0456
+    share of the true GLM passages inside the kept 30%: 0.985 without the head, 0.987 with it; temperature 1.08 / 0.98; rows kept that differ 60; labels that differ between the two staged versions 0.040
+
+-- 80% of the passages alone: 16 test sets of about 169 train.csv rows, 0.455 of rows paired   [70 s]
+    blend                 0.6672 (.648 .654 .706 .659 .669)  +0.0000   recall glm-5.3 0.35, glm-5.3-flash 0.43, claude-fable-5 0.48
+    blend + head          0.6698 (.665 .650 .696 .668 .670)  +0.0026   recall glm-5.3 0.34, glm-5.3-flash 0.46, claude-fable-5 0.48
+    blend + stage         0.7054 (.705 .682 .712 .713 .715)  +0.0382   recall glm-5.3 0.72, glm-5.3-flash 0.75, claude-fable-5 0.50
+    blend + head + stage  0.7050 (.707 .676 .715 .712 .715)  +0.0378   recall glm-5.3 0.71, glm-5.3-flash 0.76, claude-fable-5 0.50
+    head alone +0.0026 + stage alone +0.0382 = +0.0408; together +0.0378
+    share of the true GLM passages inside the kept 30%: 0.982 without the head, 0.988 with it; temperature 1.08 / 0.99; rows kept that differ 59; labels that differ between the two staged versions 0.039
+
+-- 3 per prompt (still paired two by two): 6 test sets of about 450 train.csv rows, 0.641 of rows paired   [85 s]
+    blend                 0.6672 (.648 .654 .706 .659 .669)  +0.0000   recall glm-5.3 0.35, glm-5.3-flash 0.43, claude-fable-5 0.48
+    blend + head          0.6785 (.656 .669 .702 .681 .685)  +0.0113   recall glm-5.3 0.35, glm-5.3-flash 0.46, claude-fable-5 0.47
+    blend + stage         0.7043 (.702 .681 .712 .710 .717)  +0.0371   recall glm-5.3 0.72, glm-5.3-flash 0.75, claude-fable-5 0.50
+    blend + head + stage  0.7148 (.707 .701 .720 .723 .722)  +0.0476   recall glm-5.3 0.73, glm-5.3-flash 0.75, claude-fable-5 0.51
+    head alone +0.0113 + stage alone +0.0371 = +0.0484; together +0.0476
+    share of the true GLM passages inside the kept 30%: 0.985 without the head, 0.987 with it; temperature 1.07 / 0.95; rows kept that differ 70; labels that differ between the two staged versions 0.054
+
+== 2. what is left after the stage (blend + stage, each fold as one test set: 0.7046 (.702 .683 .713 .709 .716))
+  class                    recall before -> after   errors   inside its lab   goes to
+  gemini-3.7-flash         0.45 -> 0.45               83           100%     gemini-3.8-flash 55, gemini-3.6-flash 21, gemini-3.1-pro-preview 7
+  claude-fable-5           0.48 -> 0.50               74            32%     glm-5.3 22, glm-5.3-flash 21, claude-opus-4-8 9
+  gpt-5.6-sol              0.58 -> 0.56               66            88%     gpt-5.6-luna 22, gpt-5.6-terra 22, gpt-5.5 9
+  kimi-k3                  0.56 -> 0.59               61             0%     gpt-5.5 14, claude-fable-5 8, glm-5.3 8
+  gemini-3.8-flash         0.64 -> 0.65               53            98%     gemini-3.7-flash 42, gemini-3.6-flash 8, gemini-3.1-pro-preview 2
+  gpt-5.6-luna             0.66 -> 0.65               52            90%     gpt-5.6-sol 17, gpt-5.6-terra 17, gpt-6-astra 8
+  gpt-5.6-terra            0.67 -> 0.67               50            82%     gpt-5.6-luna 14, gpt-5.6-sol 13, gpt-5.5 11
+  gpt-5.5                  0.68 -> 0.67               50            48%     kimi-k3 18, gpt-5.6-terra 11, gpt-5.6-sol 10
+  glm-5.3                  0.35 -> 0.71               43             2%     claude-fable-5 18, claude-opus-5 7, claude-sonnet-5 5
+  claude-opus-4-8          0.75 -> 0.71               43            81%     claude-fable-5 16, claude-sonnet-5 13, claude-opus-4-6 6
+  claude-sonnet-5          0.75 -> 0.74               39            64%     claude-fable-5 10, claude-opus-4-8 10, glm-5.3-flash 6
+  glm-5.3-flash            0.43 -> 0.76               36             6%     claude-fable-5 18, claude-sonnet-5 5, kimi-k3 4
+  gemini-3.6-flash         0.80 -> 0.80               30            97%     gemini-3.7-flash 11, gemini-3.8-flash 10, gemini-3.1-pro-preview 8
+  claude-opus-5            0.83 -> 0.81               29            62%     claude-fable-5 12, glm-5.3-flash 4, kimi-k3 4
+  qwen3.8-max              0.81 -> 0.81               28             0%     gpt-5.5 8, gpt-5.6-terra 5, kimi-k3 3
+  claude-opus-4-6          0.83 -> 0.85               23            57%     claude-sonnet-5 8, claude-fable-5 3, glm-5.3-flash 3
+  gemini-3.1-pro-preview   0.87 -> 0.87               19            95%     gemini-3.6-flash 11, gemini-3.7-flash 5, gemini-3.8-flash 2
+  gpt-6-astra              0.89 -> 0.88               18            89%     gpt-5.6-sol 7, gpt-5.6-luna 6, gpt-5.6-terra 2
+  errors in all: 797 of 2699; inside the true class's lab: 61%
+  ceiling per block: balanced accuracy if every error inside the block were fixed (true and predicted class both in it)
+    Claude (5 classes)           0.7473  +0.0426   (115 errors)
+    Gemini (4)                   0.7720  +0.0674   (182 errors)
+    GPT (5)                      0.7735  +0.0689   (186 errors)
+    Gemini Flash 3.6/3.7/3.8     0.7591  +0.0544   (147 errors)
+    GPT-5.6 luna/sol/terra       0.7435  +0.0389   (105 errors)
+    GLM (2)                      0.7057  +0.0011   (3 errors)
+    claude-fable-5 + GLM (3)     0.7351  +0.0305   (82 errors)
+    kimi-k3 against everything   0.7491  +0.0445   (120 errors)
+  errors that cross labs: 311; the ten most frequent (true -> predicted): claude-fable-5 -> glm-5.3 22, claude-fable-5 -> glm-5.3-flash 21, glm-5.3 -> claude-fable-5 18, glm-5.3-flash -> claude-fable-5 18, gpt-5.5 -> kimi-k3 18, kimi-k3 -> gpt-5.5 14, kimi-k3 -> claude-fable-5 8, qwen3.8-max -> gpt-5.5 8, kimi-k3 -> glm-5.3 8, kimi-k3 -> glm-5.3-flash 7
+done, 85 s

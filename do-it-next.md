@@ -521,6 +521,24 @@ Head refitted without the scored fold, on the seven-member blend without the pai
 - the published head (which has seen every row) gives 0.7109 on the same protocol: optimism about 0.006.
 Not covered: the first version of the stage, the head's effect on the ranking, the Kaggle time limit.
 
+**Stage with the pair-centred head, and what is left (`src/glm_stage_head_cv.py`, `logs/glm_stage_head_cv.out`,
+2026-11-29).** Simulated test sets, TF-IDF pairs, head 0.75, stage at its submitted settings:
+
+| scenario | blend | + head | + stage | + head + stage |
+|---|---|---|---|---|
+| 2 per prompt | 0.6672 | 0.6809 | 0.7067 | **0.7161** (.709 .688 .726 .729 .729) |
+| half alone | 0.6672 | 0.6741 | 0.7046 | **0.7128** (.710 .694 .716 .722 .721) |
+| 80% alone | 0.6672 | 0.6698 | 0.7054 | **0.7050** (.707 .676 .715 .712 .715) |
+| 3 per prompt | 0.6672 | 0.6785 | 0.7043 | **0.7148** (.707 .701 .720 .723 .722) |
+
+The two gains add up almost fully (together +0.038 to +0.049); the head does not disturb the stage's ranking (98% of
+the true GLM passages in the kept 30% with or without it).
+After the stage (blend + stage, 797 errors, 61% inside the true class's lab): glm-5.3 vs glm-5.3-flash is solved
+(3 errors). Ceilings if all errors inside a block were fixed: GPT (5 classes) +0.069, Gemini (4) +0.067 (the three
+Flash alone +0.054), kimi-k3 against everything +0.045, Claude (5) +0.043, GPT-5.6 luna/sol/terra +0.039,
+claude-fable-5 + the two GLMs +0.031 (82 errors, the largest cross-lab block). Weakest classes: gemini-3.7-flash 0.45,
+claude-fable-5 0.50, gpt-5.6-sol 0.56, kimi-k3 0.59.
+
 ## Earlier list (2026-11-13 to 11-19; kept for the details, order replaced by the plan above)
 
 1. **GLM-4-9B, first 20 layers: finish it.** Pool runs at peak lr 1e-4 and 5e-5 both 59.02% on train.csv (both dip at
