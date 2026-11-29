@@ -580,6 +580,63 @@ pool only 0.6661 / 0.7087; epoch 2 pool only (saved) 0.6691 / 0.7083; epoch 2 as
 Gemma at all 0.6665 / 0.7050. Hill-climbed versions within 0.007 of each other. Whichever Gemma is used, the blend
 does not move; removing Gemma costs 0.003 after the stage.
 
+## Research on next steps (2026-11-29)
+
+Sources read: the public notebooks at 0.716-0.730 and their write-ups (alexchilton "What Moved the Board", goodpjw2008
+"Paired LB Ablations", asteriospanoras "Error Map and Ideas", areebbb, lightningv08, yuna5577 "A Reference LM for the
+GLM Head"), 27 forum threads, the competition pages, and the public datasets/models uploaded for the competition
+(copies in `ext_kernels/r1129*`, `ext_kernels/forum1129`, `ext_kernels/ds1129`, all ignored by git).
+
+**Facts.**
+- Board 2026-11-29: leader 0.820, top 10 at 0.79-0.80, gold line about 0.76, best public notebook 0.730, us 0.677.
+  Final deadline 2027-01-13.
+- Host: the test has unequal numbers of passages per model, and the mix differs between public and private LB.
+  Self-generated training data is allowed, need not be published, cost below the prize ($5k). Public LoRA adapters
+  and public datasets are allowed. Test-time use of relationships between test passages is allowed.
+- The host's request format is known (Open Pool `source_protocol.csv`, "host_exact"):
+  `{prompt}\n\nWrite a single paragraph of about {N} words, with no title or headings.`, N log-uniform in 40-250.
+- Four of the 18 classes have open weights: glm-5.3, glm-5.3-flash, kimi-k3 and qwen3.8-max (Qwen3.8-2.4T-A95B).
+  Public uploads made for this competition: Kimi-K3 with INT3 experts for T4 (andy2709 = the LB leader), Kimi-K3 2-bit
+  and GLM-5.3 int4 per-layer stores (rameshln), Qwen3.8-2.4T IQ2_XXS one GGUF per layer (kilupy, 4 datasets), Kimi-K3
+  UD-Q1_0 segments for ntl-segrun (xerneas). No public train features yet for Qwen, or for Kimi above 1 bit.
+- On our predictions (equal weights + stage, 0.7083), fixing every error that involves one of the four open-weight
+  classes gives 0.8214 (+0.113): kimi-k3 +0.0445 (120 errors), qwen3.8-max +0.0196 (53), the two GLMs +0.0612 (165).
+- The public line from 0.716 to 0.730 is small rule changes inside the noise; its authors say so. Paired LB tests of
+  four ideas that were positive on train (prefix C, PB115 refit, reader mix, "keep every GLM move") all came out lower.
+- Public single LoRA readers have OOF 0.605-0.611 (ours 0.60-0.63); the public Qwen3-Embedding-8B multi-depth expert
+  0.650. Per-passage CV runs 2-3 points above the LB for others too.
+- Gemini 3.7 vs 3.8 Flash: a public set of 8,748 matched Vertex passages (c0nn1e) leaves the pair at AUC 0.63-0.68;
+  our blend is at 0.69. Near the floor.
+
+**Measured here on our blend (one-off CPU runs, public train features in `data/ext/ref_lm_features/`).**
+- Likelihood features of five small reference LMs (Qwen3.5-2B, Qwen3-4B, Qwen3-8B, Llama-3.1-8B, Gemma-4-12B) added
+  to the stage head: -0.002 at 30% cover (one model +0.003), -0.003 to -0.009 at 100%. No gain.
+- GLM features on pairs GLM did not write: AUC 0.55-0.69 alone, and they lower the blend's AUC when added. The
+  likelihood signal exists only under the author's own weights (GLM vs Flash 0.97, fable vs GLM 0.88).
+- Kimi-K3 UD-Q1_0 features (2,394 rows): kimi-vs-rest AUC 0.53 (the blend's own kimi score: 0.94); in the stage head
+  +0.002 at 30%, -0.003 at 100%. The 1-bit model does not recognise its own writing.
+- Public sibling residual (stylometric logistic regression inside each family): +0.0007 at its strength 0.10.
+- Class balancing of the staged scores: +0.003 / +0.009 / +0.013 at strength 0.3 / 0.5 / 1.0 on balanced folds, but
+  -0.002 / -0.006 / -0.049 on test sets with unequal class shares. Not used: the test is not balanced.
+- Public Qwen3-Embedding-8B expert as an eighth member (its published OOF scores, which were calibrated with the true
+  prompt groups and so are flattered): +0.007 at weight 1, +0.016 at weight 3 after the stage. Upper bound only.
+
+**Ranked next steps.**
+1. Own-model likelihood for kimi-k3 and qwen3.8-max (the stage extended to the two other open-weight classes), at a
+   precision above 1 bit. Largest ceiling (+0.064 together) and the only evidence type with a proven large effect.
+   Heavy: 0.6-1 TB of weights per model, a layer-streaming runner, train features computed on Kaggle. Cheapest
+   route: graft public artifacts when they appear, each checked first with `src/glm_stage_cv.py` on its public train
+   features, as for GLM. First own step if we do not wait: Qwen3.8-max features for a sample of train.csv.
+2. Matched data for the readers' final stage: first with the public host-format sets (markbarney 4,964 rows for
+   gemini-3.7 / glm / glm-flash / kimi / qwen; c0nn1e 8,748 Gemini rows), one member, 5-fold, about 2 h of GPU. If
+   it moves the weak classes, own generation in the host format becomes worth pricing.
+3. The GLM corner (claude-fable-5 vs GLM, 82 errors): a reconstructed topic prompt in the stage's prefix, or the
+   int4 GLM store. Needs GLM runs on train.csv on Kaggle (about 6 h of T4), then our CV.
+4. Small, cheap, CV-able here: PB115 token-aligned features from the public per-token scores (others: +0.002 LB,
+   +0.006 train), GLM cover 20% instead of 30% to free about 45 min for a later Kimi/Qwen stage.
+Not worth doing: more same-recipe members or second epochs, reference-LM features, Kimi at 1 bit, sibling residual,
+typography rules, class balancing, tuning the stage's settings, Gemini 3.7/3.8 specialists.
+
 ## Earlier list (2026-11-13 to 11-19; kept for the details, order replaced by the plan above)
 
 1. **GLM-4-9B, first 20 layers: finish it.** Pool runs at peak lr 1e-4 and 5e-5 both 59.02% on train.csv (both dip at
