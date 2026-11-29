@@ -9,6 +9,9 @@ the schedule. Outputs oof_qwen_mix<tag>_half.npy / _full.npy (oof_mix_<base name
 With --final: one run on all train.csv rows (same recipe), adapter saved to models/<base name>-lora-mix<tag>/.
 --folds sets the number of folds (default 2; 5 is the standard for scoring). With --save_folds each fold's adapter and
 held-out predictions go to models/<base name>-lora-mix<tag>-fold<k>/; a rerun skips the folds already finished.
+--matched FILE adds the rows of a parquet file (text, model; e.g. src/build_matched_rows.py: public passages in the
+host's request format) once to every fit's training set. --balance weights the loss so that every class has the same
+total weight in the fit (needed when the added rows cover only some classes, or those classes get over-predicted).
 
     python src/qwen_mix_folds.py --repeat 5 --pool_rows 20000 --lr 3e-5
     python src/qwen_mix_folds.py --base Qwen/Qwen3-4B-Base --adapter models/Qwen3-4B-Base-lora-full
@@ -77,6 +80,8 @@ def main():
     ap.add_argument('--only_folds', default='', help='comma list, e.g. 0: run only these folds (needs --save_folds; no OOF files written)')
     ap.add_argument('--keep_layers', type=int, default=0, help='keep only the first N decoder layers (0 = all), as the pool run did; adds -L<N> to the names')
     ap.add_argument('--max_prompts', type=int, default=0, help='use only the first N prompts (smoke test)')
+    ap.add_argument('--matched', default='', help='parquet file (text, model) whose rows are added once to every fit, weight 1')
+    ap.add_argument('--balance', action='store_true', help='class weights so that every class has the same total loss weight in the fit (mean weight unchanged)')
     a = ap.parse_args()
 
     t = pd.read_csv('train.csv'); labels = sorted(t.model.unique()); l2i = {l: i for i, l in enumerate(labels)}
@@ -89,6 +94,9 @@ def main():
     pool = pool.sample(a.pool_rows, random_state=a.seed + 1).reset_index(drop=True)
     y_p = pool.model.map(l2i).values.astype(np.int64)  # --pool_rows 0: train.csv rows only (an empty map is dtype object)
     w_p = sample_weights(pool, y_p, len(labels), 5.0) if len(pool) else np.zeros(0, np.float32)
+    matched = pd.read_parquet(a.matched, columns=['text', 'model']) if a.matched else pd.DataFrame({'text': [], 'model': []})
+    assert matched.model.isin(labels).all() and not matched.text.isin(set(t.text)).any(), 'matched rows: unknown label or a train.csv passage'
+    y_m = matched.model.map(l2i).values.astype(np.int64)
     base_name = a.base.rstrip('/').split('/')[-1] + (f'-L{a.keep_layers}' if a.keep_layers else '')
     oof_prefix = 'oof_qwen_mix' if a.base == DEFAULT_BASE else f'oof_mix_{base_name}'  # keep the 1.5B file names
     base = np.load(f"val_{os.path.basename(a.adapter.rstrip('/'))}.npy")[keep]
@@ -108,11 +116,16 @@ def main():
         torch.manual_seed(a.seed); rng = np.random.RandomState(a.seed + f)
         tok, model = load(labels, a.base, a.adapter, a.device, a.keep_layers)
         enc = lambda s: tok(list(s), truncation=True, max_length=a.maxlen)['input_ids']
-        ids_t, ids_p = enc(t.text), (enc(pool.text) if len(pool) else [])
-        # Mixed training set: pool rows (class-balanced weights, mean 1) + in-fold train rows x repeat (weight 1).
-        ids = ids_p + [ids_t[i] for i in np.tile(tr, a.repeat)]
-        y = np.concatenate([y_p, np.tile(y_t[tr], a.repeat)])
-        w = np.concatenate([w_p, np.ones(len(tr) * a.repeat)]).astype(np.float32)
+        ids_t, ids_p, ids_m = enc(t.text), (enc(pool.text) if len(pool) else []), (enc(matched.text) if len(matched) else [])
+        # Mixed training set: pool rows (class-balanced weights, mean 1) + in-fold train rows x repeat (weight 1) + matched rows (weight 1).
+        ids = ids_p + [ids_t[i] for i in np.tile(tr, a.repeat)] + ids_m
+        y = np.concatenate([y_p, np.tile(y_t[tr], a.repeat), y_m])
+        w = np.concatenate([w_p, np.ones(len(tr) * a.repeat), np.ones(len(matched))]).astype(np.float32)
+        if a.balance:  # every class the same total weight; the mean weight stays what it was
+            tot = np.bincount(y, weights=w, minlength=len(labels)); assert (tot > 0).all()
+            w = (w * (tot.mean() / tot)[y]).astype(np.float32); bal = np.bincount(y, weights=w, minlength=len(labels))
+            assert np.allclose(bal, bal.mean(), rtol=1e-4)
+            print(f'class balance: rows per class {int(np.bincount(y).min())} to {int(np.bincount(y).max())}, class weights {(tot.mean() / tot).min():.3f} to {(tot.mean() / tot).max():.3f}, mean row weight {w.mean():.3f}', flush=True)
         lens = np.array([len(x) for x in ids])
         steps = (len(ids) + a.bs - 1) // a.bs
         if a.opt == 'sf':  # as in train_qwen_lora.py: opt.eval() before every prediction / adapter save, opt.train() after
@@ -134,7 +147,7 @@ def main():
                     out[j] = model(**pad([ids_t[i] for i in te[j]])).logits.float().softmax(-1).cpu().numpy()
             model.train(); return out
 
-        print(f'fold {f}: train rows {len(tr)} x{a.repeat} + pool {len(pool)} = {len(ids)}, {steps} steps', flush=True)
+        print(f'fold {f}: train rows {len(tr)} x{a.repeat} + pool {len(pool)}' + (f' + matched {len(matched)}' if a.matched else '') + f' = {len(ids)}, {steps} steps', flush=True)
         model.train(); n = 0; run_loss = []; t0 = time.time()
         for idx in bucketed_batches(lens, a.bs, rng):
             with torch.autocast(a.device, dtype=torch.bfloat16):

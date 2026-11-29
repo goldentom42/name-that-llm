@@ -1,0 +1,20 @@
+five-model set 4964 rows {'gemini-3.7-flash': 999, 'qwen3.8-max': 999, 'glm-5.3': 998, 'kimi-k3': 989, 'glm-5.3-flash': 979}; Gemini set 8748 rows, clean pairs 6836 rows
+five-model set: 148 Gemini passages with an em dash dropped
+format check: 0 rows dropped (line break, markdown, or outside 30-320 words)
+duplicates: 0 dropped
+equal to a train.csv passage: 0 dropped
+sharing two or more word 8-grams with a train.csv passage: 2 dropped (one 8-gram: 7 kept)
+already in the pool stage's data: 0 dropped
+prompts: 1917 distinct, 0.983 of rows have their prompt in our open pool copy; similarity to the closest train.csv prompt there: median 0.128, 99% 0.373, max 0.394
+
+data/ext/matched_rows_v1.parquet: 5962 rows (from 5964), words median 97 (train.csv 101)
+source            five_models_1k  gemini_pairs   All
+model                                               
+gemini-3.7-flash             851           148   999
+gemini-3.8-flash               0          1000  1000
+glm-5.3                      998             0   998
+glm-5.3-flash                979             0   979
+kimi-k3                      987             0   987
+qwen3.8-max                  999             0   999
+All                         4814          1148  5962
+em dash share per label, here / train.csv: gemini-3.7-flash 0.00 / 0.01, gemini-3.8-flash 0.00 / 0.00, glm-5.3 0.72 / 0.82, glm-5.3-flash 0.74 / 0.79, kimi-k3 0.51 / 0.52, qwen3.8-max 0.03 / 0.03
