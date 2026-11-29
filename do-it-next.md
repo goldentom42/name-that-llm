@@ -7,7 +7,8 @@ data a model has seen, never on the public LB. Each new member must bring its OO
 
 | Model | 5-fold CV | Public LB |
 |---|---|---|
-| Seven members, head weight 0.75, + GLM likelihood stage of the public 0.702 notebook (`src/latest_predict_seven_center_glm.py`) | none (stage head fitted by its authors on all of train.csv) | **0.664** (2026-11-28; best so far; +0.020 over the row below, about twice the ±0.009 noise) |
+| Seven members, head weight 0.75, + second version of the GLM likelihood stage (public 0.716 notebook; `src/latest_predict_seven_center_glm2.py` as committed in 26d3d5d, previous blend weights) | 0.7046 without the head (.702 .683 .713 .709 .716); 0.705 to 0.716 with it on the simulated test sets | **0.677** (2026-11-29; best so far; +0.013 over the row below) |
+| Seven members, head weight 0.75, + GLM likelihood stage of the public 0.702 notebook (`src/latest_predict_seven_center_glm.py`) | none (stage head fitted by its authors on all of train.csv) | **0.664** (2026-11-28; +0.020 over the row below, about twice the ±0.009 noise) |
 | Seven members, same as the row below but head weight 0.75 (`src/latest_predict_seven_center.py` as committed) | 0.6672 without the head; head at 0.75 vs 0.5: +0.0000 to +0.0045 on the simulated test sets | **0.644** (2026-11-27; +0.003 over the same blend at 0.5, +0.002 over six members, both inside the ±0.009 noise) |
 | Seven members: the six below + Mistral-7B-v0.3 L24 (schedule-free mixing), all full-train fits, weights fitted on the seven-member all-mixed OOF (`src/latest_predict_seven_center.py`), head weight still 0.5 (the 0.75 re-tune not yet submitted) | 0.6672 without the head (six members 0.6617: +0.0055) | 0.641 (2026-11-27; six members 0.642: -0.001, inside the ±0.009 noise) |
 | Six members, all LLMs fitted on train.csv, weights fitted on the all-mixed OOF (SVM .457; `src/latest_predict_six_center.py`, FULL_TRAIN_NEW = True) | 0.6617 without the head (stacked, all-mixed OOF) | **0.642** (2026-11-26) |
@@ -493,7 +494,7 @@ only measure is the LB against 0.644. A stage failure fails the notebook on purp
 stand-ins for the segments, the tool and the features (commit-size test: blend kept; 2,699 rows: 404 scored, weight
 0.93); NOT checked: the real tool and models, and the blend run as a child process. LB result: **0.664** (2026-11-28), +0.020 over the same blend without the stage (0.644), about twice the ±0.009 noise; best so far.
 
-**Second version of the stage (`src/latest_predict_seven_center_glm2.py`, 2026-11-29): LB result to come.** Stage
+**Second version of the stage (`src/latest_predict_seven_center_glm2.py`, 2026-11-29): LB 0.677** (reported 2026-11-29; best so far; +0.013 over the first version's 0.664, +0.033 over the blend without the stage, 0.644; run with the previous blend weights, as committed in 26d3d5d). Stage
 files and head copied unchanged from the public notebook "0.716 | Robust GLM-5.3 Likelihood + User Prefix"
 (estopadilla). Differences from the first version: a user-turn prefix before each passage ("Write a single paragraph
 of about N words…", Reasoning Effort: Low) with the head refitted on it, weight 1.5 instead of 1.0, up to 30% of the
