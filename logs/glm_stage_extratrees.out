@@ -1,0 +1,26 @@
+references: hill-climbed blend 0.6672 / + stage 0.7046 (src/glm_stage_cv.py); equal weights 0.6676 (.646 .654 .704 .659 .675) / + stage 0.7083 (.698 .689 .719 .713 .723)
+3000 trees, 2699 rows, inputs: members 126 columns, + ll 180 columns
+
+== ExtraTrees on members
+  depth 2, max_features sqrt  0.5775 (.569 .569 .591 .561 .599)   recall glm-5.3 0.22, glm-5.3-flash 0.72, claude-fable-5 0.12, gemini-3.7-flash 0.33
+      then the stage: 0.6187 (.609 .611 .617 .611 .645)   recall glm-5.3 0.73, glm-5.3-flash 0.79, claude-fable-5 0.34, gemini-3.7-flash 0.33   [30 s]
+  depth 2, max_features 0.3   0.4990 (.493 .515 .494 .496 .497)   recall glm-5.3 0.21, glm-5.3-flash 0.61, claude-fable-5 0.03, gemini-3.7-flash 0.21
+      then the stage: 0.5402 (.546 .548 .530 .531 .545)   recall glm-5.3 0.65, glm-5.3-flash 0.75, claude-fable-5 0.20, gemini-3.7-flash 0.21   [58 s]
+  depth 2, max_features 1.0   0.3963 (.433 .385 .391 .385 .387)   recall glm-5.3 0.00, glm-5.3-flash 0.00, claude-fable-5 0.00, gemini-3.7-flash 0.07
+      then the stage: 0.4656 (.472 .480 .469 .467 .441)   recall glm-5.3 0.39, glm-5.3-flash 0.43, claude-fable-5 0.01, gemini-3.7-flash 0.07   [100 s]
+  depth 3, max_features sqrt  0.6127 (.604 .600 .628 .604 .628)   recall glm-5.3 0.16, glm-5.3-flash 0.75, claude-fable-5 0.21, gemini-3.7-flash 0.32
+      then the stage: 0.6524 (.639 .635 .665 .643 .681)   recall glm-5.3 0.74, glm-5.3-flash 0.81, claude-fable-5 0.36, gemini-3.7-flash 0.32   [126 s]
+  depth 3, max_features 0.3   0.5638 (.559 .563 .581 .528 .587)   recall glm-5.3 0.15, glm-5.3-flash 0.75, claude-fable-5 0.04, gemini-3.7-flash 0.23
+      then the stage: 0.6080 (.602 .606 .615 .578 .640)   recall glm-5.3 0.71, glm-5.3-flash 0.79, claude-fable-5 0.28, gemini-3.7-flash 0.23   [157 s]
+  depth 3, max_features 1.0   0.4511 (.441 .446 .463 .444 .461)   recall glm-5.3 0.00, glm-5.3-flash 0.01, claude-fable-5 0.01, gemini-3.7-flash 0.16
+      then the stage: 0.5178 (.502 .515 .533 .513 .526)   recall glm-5.3 0.49, glm-5.3-flash 0.58, claude-fable-5 0.03, gemini-3.7-flash 0.16   [209 s]
+== ExtraTrees on members + ll
+  depth 2, max_features sqrt  0.6131 (.598 .602 .620 .602 .643)   recall glm-5.3 0.65, glm-5.3-flash 0.83, claude-fable-5 0.15, gemini-3.7-flash 0.35   [236 s]
+  depth 2, max_features 0.3   0.5115 (.494 .537 .498 .535 .493)   recall glm-5.3 0.41, glm-5.3-flash 0.61, claude-fable-5 0.03, gemini-3.7-flash 0.22   [266 s]
+  depth 2, max_features 1.0   0.3937 (.428 .381 .398 .415 .346)   recall glm-5.3 0.00, glm-5.3-flash 0.00, claude-fable-5 0.00, gemini-3.7-flash 0.07   [317 s]
+  depth 3, max_features sqrt  0.6505 (.633 .644 .659 .646 .669)   recall glm-5.3 0.68, glm-5.3-flash 0.85, claude-fable-5 0.23, gemini-3.7-flash 0.36   [343 s]
+  depth 3, max_features 0.3   0.5949 (.578 .591 .609 .583 .613)   recall glm-5.3 0.62, glm-5.3-flash 0.81, claude-fable-5 0.03, gemini-3.7-flash 0.25   [378 s]
+  depth 3, max_features 1.0   0.4571 (.448 .433 .480 .452 .472)   recall glm-5.3 0.01, glm-5.3-flash 0.02, claude-fable-5 0.01, gemini-3.7-flash 0.16   [442 s]
+
+forest noise: members + ll, depth 3, max_features sqrt, second seed: 0.6501 (.633 .648 .659 .639 .671) (first seed 0.6505)
+done, 468 s

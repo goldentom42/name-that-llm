@@ -557,6 +557,17 @@ ceiling +0.0305): 3-class head on the 54 likelihood features +0.0004 to +0.0019 
 log-probs +0.0026 at best (37 labels changed, 16 right, 9 wrong). The likelihood features do not separate fable from
 the GLMs beyond what the 18-class member already uses (3-class accuracy on those passages 0.75).
 
+**Shallow ExtraTrees stacker, 3,000 trees (`src/glm_stage_extratrees.py`, `logs/glm_stage_extratrees.out`,
+2026-11-29): much worse than the blend.** Best cell depth 3, max_features sqrt: on the seven members' log-probs
+0.6127 (.604 .600 .628 .604 .628) against 0.6672, then the stage 0.6524 against 0.7046; on members + the 54
+likelihood features 0.6505 (.633 .644 .659 .646 .669; second seed 0.6501) against 0.7046. Depth 2 and more columns
+per split are worse (down to 0.39 with all columns). With 18 classes a depth-3 tree (8 leaves) starves some classes
+(claude-fable-5 recall 0.21-0.23).
+**Weights fitted on all rows at once and equal weights (one-off run, same day):** the all-rows hill climbing is as
+unsettled as the folds (SVM 0.31 or 0.23, Llama 0.00 or 0.10 depending on the objective). Equal weights (1/7 each),
+nothing fitted: blend 0.6676 (.646 .654 .704 .659 .675), then the stage **0.7083** (.698 .689 .719 .713 .723), against
+0.6672 / 0.7046 for the hill-climbed weights: the weights buy nothing measurable.
+
 ## Earlier list (2026-11-13 to 11-19; kept for the details, order replaced by the plan above)
 
 1. **GLM-4-9B, first 20 layers: finish it.** Pool runs at peak lr 1e-4 and 5e-5 both 59.02% on train.csv (both dip at
