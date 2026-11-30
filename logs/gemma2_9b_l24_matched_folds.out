@@ -1,0 +1,81 @@
+== Gemma-2-9B L24 mixing, no pool rows, matched rows added, 5 folds: start 2026-11-29 16:18:24
+Loading weights:   0%|          | 0/464 [00:00<?, ?it/s]Loading weights:   0%|          | 1/464 [00:00<04:50,  1.59it/s]Loading weights:  34%|███▍      | 159/464 [00:00<00:01, 294.12it/s]Loading weights:  54%|█████▍    | 252/464 [00:01<00:00, 300.65it/s]Loading weights:  68%|██████▊   | 317/464 [00:01<00:00, 295.83it/s]Loading weights:  79%|███████▉  | 368/464 [00:01<00:00, 287.81it/s]Loading weights:  88%|████████▊ | 410/464 [00:01<00:00, 290.18it/s]Loading weights:  97%|█████████▋| 448/464 [00:01<00:00, 291.62it/s]Loading weights: 100%|██████████| 464/464 [00:01<00:00, 265.90it/s]
+[transformers] [1mGemma2ForSequenceClassification LOAD REPORT[0m from: models/gemma-2-9b
+Key          | Status  | 
+-------------+---------+-
+score.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+adapter models/gemma-2-9b-L24-lora-full-x loaded: 337 tensors match the file (worst relative difference 0.0029)
+class balance: rows per class 595 to 1600, class weights 0.582 to 1.565, mean row weight 1.000
+fold 0: train rows 2159 x5 + pool 0 + matched 5962 = 16757, 1048 steps
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+step 50/1048: loss 1.0311, 1.42 s/step -> 25 min for this fit, peak 13.6 GiB
+step 200/1048: loss 0.8787, 1.52 s/step -> 26 min for this fit, peak 13.9 GiB
+{"fold": 0, "stage": "half", "step": 524, "loss": 0.7461, "acc": 0.5963, "pool_only_acc": 0.6056, "mins": 13.6, "base": "models/gemma-2-9b", "adapter": "models/gemma-2-9b-L24-lora-full-x", "repeat": 5, "pool_rows": 0, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-x-nopool-matched", "final": false, "folds": 5, "save_folds": true, "opt": "adamw", "device": "cuda", "only_folds": "", "keep_layers": 24, "max_prompts": 0, "matched": "data/ext/matched_rows_v1.parquet", "balance": true}
+{"fold": 0, "stage": "full", "step": 1048, "loss": 0.3274, "acc": 0.5907, "pool_only_acc": 0.6056, "mins": 27.9, "base": "models/gemma-2-9b", "adapter": "models/gemma-2-9b-L24-lora-full-x", "repeat": 5, "pool_rows": 0, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-x-nopool-matched", "final": false, "folds": 5, "save_folds": true, "opt": "adamw", "device": "cuda", "only_folds": "", "keep_layers": 24, "max_prompts": 0, "matched": "data/ext/matched_rows_v1.parquet", "balance": true}
+Loading weights:   0%|          | 0/464 [00:00<?, ?it/s]Loading weights:   0%|          | 1/464 [00:00<05:04,  1.52it/s]Loading weights:  39%|███▊      | 179/464 [00:00<00:00, 305.77it/s]Loading weights:  57%|█████▋    | 263/464 [00:01<00:00, 310.46it/s]Loading weights:  70%|██████▉   | 324/464 [00:01<00:00, 301.00it/s]Loading weights:  80%|████████  | 372/464 [00:01<00:00, 306.04it/s]Loading weights:  89%|████████▉ | 414/464 [00:01<00:00, 305.10it/s]Loading weights:  97%|█████████▋| 452/464 [00:01<00:00, 314.87it/s]Loading weights: 100%|██████████| 464/464 [00:01<00:00, 271.01it/s]
+[transformers] [1mGemma2ForSequenceClassification LOAD REPORT[0m from: models/gemma-2-9b
+Key          | Status  | 
+-------------+---------+-
+score.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+adapter models/gemma-2-9b-L24-lora-full-x loaded: 337 tensors match the file (worst relative difference 0.0029)
+class balance: rows per class 595 to 1600, class weights 0.582 to 1.565, mean row weight 1.000
+fold 1: train rows 2159 x5 + pool 0 + matched 5962 = 16757, 1048 steps
+step 50/1048: loss 1.0294, 1.59 s/step -> 28 min for this fit, peak 16.9 GiB
+step 200/1048: loss 0.9102, 1.53 s/step -> 27 min for this fit, peak 16.9 GiB
+{"fold": 1, "stage": "half", "step": 524, "loss": 0.7438, "acc": 0.5685, "pool_only_acc": 0.6204, "mins": 41.9, "base": "models/gemma-2-9b", "adapter": "models/gemma-2-9b-L24-lora-full-x", "repeat": 5, "pool_rows": 0, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-x-nopool-matched", "final": false, "folds": 5, "save_folds": true, "opt": "adamw", "device": "cuda", "only_folds": "", "keep_layers": 24, "max_prompts": 0, "matched": "data/ext/matched_rows_v1.parquet", "balance": true}
+{"fold": 1, "stage": "full", "step": 1048, "loss": 0.3211, "acc": 0.5556, "pool_only_acc": 0.6204, "mins": 55.8, "base": "models/gemma-2-9b", "adapter": "models/gemma-2-9b-L24-lora-full-x", "repeat": 5, "pool_rows": 0, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-x-nopool-matched", "final": false, "folds": 5, "save_folds": true, "opt": "adamw", "device": "cuda", "only_folds": "", "keep_layers": 24, "max_prompts": 0, "matched": "data/ext/matched_rows_v1.parquet", "balance": true}
+Loading weights:   0%|          | 0/464 [00:00<?, ?it/s]Loading weights:   0%|          | 1/464 [00:00<05:31,  1.39it/s]Loading weights:  41%|████      | 190/464 [00:00<00:00, 314.50it/s]Loading weights:  65%|██████▍   | 300/464 [00:01<00:00, 317.65it/s]Loading weights:  81%|████████  | 375/464 [00:01<00:00, 323.30it/s]Loading weights:  94%|█████████▎| 434/464 [00:01<00:00, 310.46it/s]Loading weights: 100%|██████████| 464/464 [00:01<00:00, 278.36it/s]
+[transformers] [1mGemma2ForSequenceClassification LOAD REPORT[0m from: models/gemma-2-9b
+Key          | Status  | 
+-------------+---------+-
+score.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+adapter models/gemma-2-9b-L24-lora-full-x loaded: 337 tensors match the file (worst relative difference 0.0029)
+class balance: rows per class 595 to 1600, class weights 0.582 to 1.565, mean row weight 1.000
+fold 2: train rows 2159 x5 + pool 0 + matched 5962 = 16757, 1048 steps
+step 50/1048: loss 0.9577, 1.62 s/step -> 28 min for this fit, peak 16.9 GiB
+step 200/1048: loss 0.7733, 1.57 s/step -> 27 min for this fit, peak 16.9 GiB
+{"fold": 2, "stage": "half", "step": 524, "loss": 0.7271, "acc": 0.613, "pool_only_acc": 0.6519, "mins": 70.0, "base": "models/gemma-2-9b", "adapter": "models/gemma-2-9b-L24-lora-full-x", "repeat": 5, "pool_rows": 0, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-x-nopool-matched", "final": false, "folds": 5, "save_folds": true, "opt": "adamw", "device": "cuda", "only_folds": "", "keep_layers": 24, "max_prompts": 0, "matched": "data/ext/matched_rows_v1.parquet", "balance": true}
+{"fold": 2, "stage": "full", "step": 1048, "loss": 0.3644, "acc": 0.5944, "pool_only_acc": 0.6519, "mins": 83.8, "base": "models/gemma-2-9b", "adapter": "models/gemma-2-9b-L24-lora-full-x", "repeat": 5, "pool_rows": 0, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-x-nopool-matched", "final": false, "folds": 5, "save_folds": true, "opt": "adamw", "device": "cuda", "only_folds": "", "keep_layers": 24, "max_prompts": 0, "matched": "data/ext/matched_rows_v1.parquet", "balance": true}
+Loading weights:   0%|          | 0/464 [00:00<?, ?it/s]Loading weights:   0%|          | 1/464 [00:00<05:04,  1.52it/s]Loading weights:  39%|███▊      | 179/464 [00:00<00:00, 315.37it/s]Loading weights:  60%|█████▉    | 278/464 [00:01<00:00, 311.52it/s]Loading weights:  75%|███████▍  | 346/464 [00:01<00:00, 307.90it/s]Loading weights:  86%|████████▌ | 399/464 [00:01<00:00, 309.44it/s]Loading weights:  96%|█████████▌| 444/464 [00:01<00:00, 311.13it/s]Loading weights: 100%|██████████| 464/464 [00:01<00:00, 279.27it/s]
+[transformers] [1mGemma2ForSequenceClassification LOAD REPORT[0m from: models/gemma-2-9b
+Key          | Status  | 
+-------------+---------+-
+score.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+adapter models/gemma-2-9b-L24-lora-full-x loaded: 337 tensors match the file (worst relative difference 0.0029)
+class balance: rows per class 595 to 1600, class weights 0.582 to 1.565, mean row weight 1.000
+fold 3: train rows 2159 x5 + pool 0 + matched 5962 = 16757, 1048 steps
+step 50/1048: loss 1.0512, 1.49 s/step -> 26 min for this fit, peak 16.9 GiB
+step 200/1048: loss 0.8484, 1.63 s/step -> 28 min for this fit, peak 16.9 GiB
+{"fold": 3, "stage": "half", "step": 524, "loss": 0.7423, "acc": 0.6241, "pool_only_acc": 0.6185, "mins": 98.2, "base": "models/gemma-2-9b", "adapter": "models/gemma-2-9b-L24-lora-full-x", "repeat": 5, "pool_rows": 0, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-x-nopool-matched", "final": false, "folds": 5, "save_folds": true, "opt": "adamw", "device": "cuda", "only_folds": "", "keep_layers": 24, "max_prompts": 0, "matched": "data/ext/matched_rows_v1.parquet", "balance": true}
+{"fold": 3, "stage": "full", "step": 1048, "loss": 0.3271, "acc": 0.6241, "pool_only_acc": 0.6185, "mins": 111.6, "base": "models/gemma-2-9b", "adapter": "models/gemma-2-9b-L24-lora-full-x", "repeat": 5, "pool_rows": 0, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-x-nopool-matched", "final": false, "folds": 5, "save_folds": true, "opt": "adamw", "device": "cuda", "only_folds": "", "keep_layers": 24, "max_prompts": 0, "matched": "data/ext/matched_rows_v1.parquet", "balance": true}
+Loading weights:   0%|          | 0/464 [00:00<?, ?it/s]Loading weights:   0%|          | 1/464 [00:00<05:02,  1.53it/s]Loading weights:  39%|███▊      | 179/464 [00:00<00:00, 305.89it/s]Loading weights:  56%|█████▋    | 262/464 [00:01<00:00, 315.64it/s]Loading weights:  69%|██████▉   | 322/464 [00:01<00:00, 307.07it/s]Loading weights:  80%|███████▉  | 370/464 [00:01<00:00, 314.88it/s]Loading weights:  89%|████████▉ | 413/464 [00:01<00:00, 311.65it/s]Loading weights:  97%|█████████▋| 452/464 [00:01<00:00, 321.82it/s]Loading weights: 100%|██████████| 464/464 [00:01<00:00, 278.54it/s]
+[transformers] [1mGemma2ForSequenceClassification LOAD REPORT[0m from: models/gemma-2-9b
+Key          | Status  | 
+-------------+---------+-
+score.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+adapter models/gemma-2-9b-L24-lora-full-x loaded: 337 tensors match the file (worst relative difference 0.0029)
+class balance: rows per class 600 to 1600, class weights 0.582 to 1.552, mean row weight 1.000
+fold 4: train rows 2160 x5 + pool 0 + matched 5962 = 16762, 1048 steps
+step 50/1048: loss 1.0932, 1.45 s/step -> 25 min for this fit, peak 17.0 GiB
+step 200/1048: loss 0.8204, 1.55 s/step -> 27 min for this fit, peak 17.0 GiB
+{"fold": 4, "stage": "half", "step": 524, "loss": 0.7461, "acc": 0.5844, "pool_only_acc": 0.6234, "mins": 125.8, "base": "models/gemma-2-9b", "adapter": "models/gemma-2-9b-L24-lora-full-x", "repeat": 5, "pool_rows": 0, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-x-nopool-matched", "final": false, "folds": 5, "save_folds": true, "opt": "adamw", "device": "cuda", "only_folds": "", "keep_layers": 24, "max_prompts": 0, "matched": "data/ext/matched_rows_v1.parquet", "balance": true}
+{"fold": 4, "stage": "full", "step": 1048, "loss": 0.3476, "acc": 0.5807, "pool_only_acc": 0.6234, "mins": 139.5, "base": "models/gemma-2-9b", "adapter": "models/gemma-2-9b-L24-lora-full-x", "repeat": 5, "pool_rows": 0, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-x-nopool-matched", "final": false, "folds": 5, "save_folds": true, "opt": "adamw", "device": "cuda", "only_folds": "", "keep_layers": 24, "max_prompts": 0, "matched": "data/ext/matched_rows_v1.parquet", "balance": true}
+{"fold": "all", "stage": "half", "select": 0.6021, "holdout": 0.5778, "all": 0.5973, "base": "models/gemma-2-9b", "adapter": "models/gemma-2-9b-L24-lora-full-x", "repeat": 5, "pool_rows": 0, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-x-nopool-matched", "final": false, "folds": 5, "save_folds": true, "opt": "adamw", "device": "cuda", "only_folds": "", "keep_layers": 24, "max_prompts": 0, "matched": "data/ext/matched_rows_v1.parquet", "balance": true}
+{"fold": "all", "stage": "full", "select": 0.5915, "holdout": 0.5796, "all": 0.5891, "base": "models/gemma-2-9b", "adapter": "models/gemma-2-9b-L24-lora-full-x", "repeat": 5, "pool_rows": 0, "lr": 3e-05, "bs": 16, "maxlen": 384, "seed": 0, "tag": "-x-nopool-matched", "final": false, "folds": 5, "save_folds": true, "opt": "adamw", "device": "cuda", "only_folds": "", "keep_layers": 24, "max_prompts": 0, "matched": "data/ext/matched_rows_v1.parquet", "balance": true}
+pool only: select 0.6262 holdout 0.6148 all 0.6239; 140 min
+== done 2026-11-29 18:38:05

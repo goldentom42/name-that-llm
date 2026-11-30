@@ -7,7 +7,8 @@ data a model has seen, never on the public LB. Each new member must bring its OO
 
 | Model | 5-fold CV | Public LB |
 |---|---|---|
-| Seven members, head weight 0.75, + second version of the GLM likelihood stage (public 0.716 notebook; `src/latest_predict_seven_center_glm2.py` as committed in 26d3d5d, previous blend weights) | 0.7046 without the head (.702 .683 .713 .709 .716); 0.705 to 0.716 with it on the simulated test sets | **0.677** (2026-11-29; best so far; +0.013 over the row below) |
+| The row below with the blend weights refitted after the stage (qwen8b .128, glm .088, svm .294, llama .103, danube .132, gemma .175, mistral .080; `src/latest_predict_seven_center_glm2.py` as committed in 592f550) | 0.7076 without the head (.694 .687 .713 .711 .732), +0.0029 over the row below | **0.685** (2026-11-30; best so far; +0.008 over the row below, about 1.5 times the paired noise of these two submissions) |
+| Seven members, head weight 0.75, + second version of the GLM likelihood stage (public 0.716 notebook; `src/latest_predict_seven_center_glm2.py` as committed in 26d3d5d, previous blend weights) | 0.7046 without the head (.702 .683 .713 .709 .716); 0.705 to 0.716 with it on the simulated test sets | **0.677** (2026-11-29; +0.013 over the row below) |
 | Seven members, head weight 0.75, + GLM likelihood stage of the public 0.702 notebook (`src/latest_predict_seven_center_glm.py`) | none (stage head fitted by its authors on all of train.csv) | **0.664** (2026-11-28; +0.020 over the row below, about twice the ±0.009 noise) |
 | Seven members, same as the row below but head weight 0.75 (`src/latest_predict_seven_center.py` as committed) | 0.6672 without the head; head at 0.75 vs 0.5: +0.0000 to +0.0045 on the simulated test sets | **0.644** (2026-11-27; +0.003 over the same blend at 0.5, +0.002 over six members, both inside the ±0.009 noise) |
 | Seven members: the six below + Mistral-7B-v0.3 L24 (schedule-free mixing), all full-train fits, weights fitted on the seven-member all-mixed OOF (`src/latest_predict_seven_center.py`), head weight still 0.5 (the 0.75 re-tune not yet submitted) | 0.6672 without the head (six members 0.6617: +0.0055) | 0.641 (2026-11-27; six members 0.642: -0.001, inside the ±0.009 noise) |
@@ -549,6 +550,10 @@ but vary a lot from fold to fold under both objectives. On the user's decision t
 danube 0.132, gemma 0.175, mistral 0.080) are now in `src/latest_predict_seven_center_glm2.py`, the previous ones kept
 in a comment; `src/latest_predict_seven_center.py` (no stage) keeps the previous ones. The notebook queued on
 2026-11-29 still has the previous weights.
+**LB with the new weights: 0.685** (reported 2026-11-30), +0.008 over 0.677 with the previous weights, for +0.0029 in
+CV. The two weight sets differ on 148 of 2,699 out-of-fold labels, 110 of them in correctness (59 right with the new,
+51 with the previous), so the paired noise of the difference is about 0.005 for a public set of 1,400 passages: +0.008
+is about 1.5 times that. Favourable, not proven; the new weights stay.
 
 **Extra head for claude-fable-5 against the two GLMs (`src/glm_stage_fable_head.py`, `logs/glm_stage_fable_head.out`,
 2026-11-29): no gain.** On the 473 kept passages the stage labels as one of the three (82 errors inside the three,
@@ -636,6 +641,25 @@ GLM Head"), 27 forum threads, the competition pages, and the public datasets/mod
    +0.006 train), GLM cover 20% instead of 30% to free about 45 min for a later Kimi/Qwen stage.
 Not worth doing: more same-recipe members or second epochs, reference-LM features, Kimi at 1 bit, sibling residual,
 typography rules, class balancing, tuning the stage's settings, Gemini 3.7/3.8 specialists.
+
+**Step 2 tested: public host-format passages in the mixing stage, Gemma-2-9B L24 (2026-11-29, 16:18 -> 18:38,
+140 min; `src/build_matched_rows.py`, `scripts/run_gemma2_9b_l24_matched_folds.sh`,
+`logs/gemma2_9b_l24_matched_folds.out`): no gain, worse as is.** 5,962 passages (about 1,000 each for gemini-3.7-flash,
+gemini-3.8-flash, glm-5.3, glm-5.3-flash, kimi-k3, qwen3.8-max; five-model set of markbarney + Gemini pairs of c0nn1e,
+Gemini passages with an em dash dropped, 2 dropped for 8-gram overlap with train.csv) added once to every fold,
+class weights equalising the total weight per class.
+- Gemma alone: **0.5890** (.591 .556 .594 .624 .580) against 0.6345 (.619 .641 .635 .639 .639) without the rows and
+  0.6238 pool only. The six classes get over-predicted (1,237 predictions for 900 passages) in spite of the class
+  weights: their recall 0.513 -> 0.558, the twelve others 0.695 -> 0.605.
+- With the same per-class correction applied to both runs (equal mean probability per class, per fold): 0.6264
+  against 0.6338; the six classes 0.509 -> 0.488, the twelve 0.696 -> 0.696. The rows do not help the classes they
+  were added for.
+- In the blend (equal weights, then the stage): Gemma swapped 0.7039 (.700 .694 .713 .696 .716), added as an eighth
+  member 0.7061, against 0.7083.
+Reading: passages in the host's request format from public routes are still not host-like enough to add anything
+after a pool epoch that already holds about 10k passages per class. Paying for our own generation with the same
+recipe is not supported by this test. Fold adapters in `models/gemma-2-9b-L24-lora-mix-x-nopool-matched-fold<k>/`
+(not used).
 
 ## Earlier list (2026-11-13 to 11-19; kept for the details, order replaced by the plan above)
 
