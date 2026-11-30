@@ -1,0 +1,6 @@
+Full Flash pass against the public features at 160 tokens, by group (gap in public standard deviations):
+  passages that fit in 160 tokens: 1675; mean |gap| 0.1076, median 0.0605; correlation per feature: median 0.9808, lowest 0.8620 (z_mean); lp_mean: mean |difference| 0.0265, mean signed +0.0047
+  passages longer than 160 tokens: 1024; mean |gap| 0.0839, median 0.0469; correlation per feature: median 0.9853, lowest 0.7365 (z_mean); lp_mean: mean |difference| 0.0195, mean signed +0.0039
+signed mean gap over all passages (ours - public), features beyond 0.02 sd: z_mean +0.023
+share of passage-feature values within 0.1 sd: 0.683; within 0.25 sd: 0.923; beyond 1 sd: 0.0033
+segment seconds: [281, 602, 415, 1182, 981, 536] total 4007

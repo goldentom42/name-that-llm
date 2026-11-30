@@ -555,6 +555,265 @@ CV. The two weight sets differ on 148 of 2,699 out-of-fold labels, 110 of them i
 51 with the previous), so the paired noise of the difference is about 0.005 for a public set of 1,400 passages: +0.008
 is about 1.5 times that. Favourable, not proven; the new weights stay.
 
+**GLM segment datasets (2026-11-30).** jamesliebel's three mirrors (`glm53-iq3xxs-segs-a-mirror`, `-b-mirror`,
+`glm53-flash-iq3xxs-segs-mirror`) were emptied on 2026-11-30 00:22 UTC: still public, but each now holds only a
+98-byte README. Four other accounts hold all 25 segment files with the same names and the same sizes in bytes as our
+script's list (checked from the file listings; contents not hashed): jinghengwu (the originals, 2026-11-01:
+`ntl-glm53-iq3xxs-segs-a`, `ntl-glm53-iq3xxs-segs-b`, `ntl-flash-iq3xxs-segs`), tbn12321 (2026-11-25, `...-mirror2`),
+xerneas and chiakiichimura (copies made on 2026-11-30). `src/latest_predict_seven_center_glm2.py` finds the segments
+by file name and size anywhere under /kaggle/input, so any of these sets works without a code change; with none
+attached the notebook stops at its input check.
+Our own copies (private datasets, 2026-11-30; `src/fetch_glm_segments.py`, logs `fetch_flash_segments.out`,
+`upload_flash_segments.out`, sha256 list `logs/segments_sha256_ntl-flash-iq3xxs-segs.txt`):
+- "NTL ntl-segrun binary (copy)" (`ogrellier/ntl-segrun-bin`, 679 MB): `ntl-segrun` (sha256 a9e071e1...f25b0, the one
+  the script checks) and its three CUDA libraries in `lib/`, from the output of `estopadilla/ntl-glm-prefix-ab`;
+  replaces that notebook output as an input.
+- "NTL GLM-5.3-Flash IQ3_XXS segments (copy)" (`ogrellier/ntl-glm53-flash-iq3xxs-segs`, 117.6 GB): the six Flash
+  segments from `jinghengwu/ntl-flash-iq3xxs-segs`, sizes checked after upload; download 24 min (three streams,
+  109 MB/s), upload 70 min (18 to 40 MB/s). Kaggle accepted it as private.
+- The 19 GLM-5.3 segments (`jinghengwu/ntl-glm53-iq3xxs-segs-a` 145.1 GB, `-b` 133 GB) are NOT copied to Kaggle:
+  **the private quota does not allow it.** `scripts/copy_glm53_segments.sh` (log `logs/copy_glm53_segments.out`)
+  downloaded part A (10 files, 27 min, sizes right, sha256 list `logs/segments_sha256_ntl-glm53-iq3xxs-segs-a.txt`)
+  and uploaded its files (66 min), then Kaggle refused to create the dataset: "The size of your files is 135.108 GB,
+  it exceeds the 28.207 GB of remaining private quota" (Kaggle counts in GiB). No dataset was created; the script
+  stopped there, part B was not downloaded. The Flash copy alone takes 109.5 GiB of the quota. Parts A and B are
+  135.1 + 123.9 = 259 GiB, more than the whole private quota (about 200 GiB, deduced from what is used and what is
+  left), so they cannot both be private on this account whatever is deleted. Ways left: upload them as PUBLIC
+  datasets (no quota; what the four other accounts did; `kaggle datasets create -u`), or keep relying on the public
+  copies with part A (and B, to download) on our disk as a backup to upload if they disappear.
+  **Decision (user, 2026-11-30): public.** The script now creates the two datasets with `-u` and was relaunched at
+  11:50 (logs of the refused run kept as `logs/copy_glm53_segments_private_refused.out` and
+  `logs/upload_glm53_segments_a_private_refused.out`). The Flash copy and the tool stay private.
+  **Outcome: both parts are public datasets on our account, ready and checked (2026-11-30).**
+  - "NTL GLM-5.3 IQ3_XXS segments A (copy)" (`ogrellier/ntl-glm53-iq3xxs-segs-a`): 10 segments + LICENSE, upload
+    77 min, ready 13:16, the 10 sizes on Kaggle equal to our list.
+  - "NTL GLM-5.3 IQ3_XXS segments B (copy)" (`ogrellier/ntl-glm53-iq3xxs-segs-b`): 9 segments + LICENSE, download
+    24 min, hashing 14 min (`logs/segments_sha256_ntl-glm53-iq3xxs-segs-b.txt`), upload 68 min (13:54 to 15:02),
+    ready 15:06, the 9 sizes on Kaggle equal to our list.
+  So the notebook can now run on our own four datasets only (segments A, segments B, Flash segments, tool), with no
+  code change: the script finds the 25 segments by name and size and the tool by its sha256. Contents on Kaggle are
+  checked by size, not re-hashed after upload.
+Local copies: `upload/ntl-glm53-flash-iq3xxs-segs/` (117.6 GB = 109.5 GiB), `upload/ntl-glm53-iq3xxs-segs-a/`
+(145.1 GB = 135.1 GiB) and `upload/ntl-glm53-iq3xxs-segs-b/` (133.0 GB = 123.9 GiB), all hashed; 132 GiB free on the
+disk.
+
+**Scoring with the GLM models on this machine (2026-11-30, proposed, nothing run yet).** With the segments and the
+tool on disk, what the public train features could not tell us becomes testable: (1) one pass over the 2,699 train
+passages at full length keeping the per-token scores (the public features stop at 160 tokens and 38% of train
+passages hit that limit, 29% to 46% by class; per-token scores give the whole curve of window lengths offline, new
+features, and a check that our copies reproduce the public features at 160); (2) more labelled rows for the
+likelihood head (the 5,962 public host-format passages; risk: generation settings unlike the host's); (3) other
+prefixes (speculative). Public T4 timing for 1,899 passages: Flash 62 min, GLM-5.3 112 min; local GPU RTX 3090 24 GB.
+Security: `ntl-segrun` is another competitor's binary, so it is only to be run through `scripts/sandbox_run.sh`
+(bubblewrap: no network, no home directory or repo, host environment cleared, own process namespace, read-only
+root; sees /usr, the tool, the segments and one output folder; GPU devices passed with `--gpu`).
+`scripts/sandbox_check.sh` checks this with a harmless shell: 39 checks passed, 0 failed
+(`logs/sandbox_check.out`); the tool was hashed, not executed, and the GPU only answered a status query, so real
+CUDA use inside the sandbox is still untested (it may need more of /sys). Remaining exposure: the NVIDIA driver.
+Item 1 is ready to launch, not launched: `scripts/run_glm_local_scores.sh prep|smoke|full [flash|glm53|both]` runs
+the Kaggle stage's own pipeline (files written out from `STAGE_FILES` of `src/latest_predict_seven_center_glm2.py`,
+prefix and user turn from its `ll_model.json`) inside the sandbox, with `--max-text-tokens 512`, and ends with
+`src/glm_local_check.py` (160-token features rebuilt from the per-token scores against the public ones, time per
+segment and per row). Outputs in `data/ext/glm_local/{smoke,train_full}/`. Sizes read from the segment headers and
+estimated from train.csv: about 479,000 token rows (328,000 text tokens at 160, about 398,000 at full length, longest
+passage about 372 tokens); state between segments about 29 GiB for Flash (16,384 values per row) and 11 GiB for
+GLM-5.3 (6,144), about 385 GiB written in all; 1.5 to 2.5 h expected. Tested without running the tool: the prep
+mode (6 of 6 Flash segments; GLM-5.3 waits for part B), the mounts and the pipeline's imports inside the sandbox,
+the comparison script on synthetic scores. Plan on go: `smoke flash` first (16 passages, a few minutes: first real
+use of CUDA in the sandbox), then `full`.
+**Smoke run, 2026-11-30 12:17: failed at once, nothing computed** (`logs/glm_local_smoke.out`). The tool was built
+on Kaggle's system and asks for GLIBC_2.38 and GLIBCXX_3.4.32; this machine (Ubuntu 22.04) has glibc 2.35 and
+GLIBCXX_3.4.30, so the loader refused it at the first call (tokenize). Its CUDA libraries need only glibc 2.27 and
+its OpenMP need (GOMP_4.5) is met here. Ways out, none taken yet: (1) give the sandbox a newer system instead of this
+machine's /usr: the Ubuntu 24.04 base file tree from Canonical (glibc 2.39), unpacked in a folder without sudo, plus
+this machine's NVIDIA driver libraries mounted in, which is what a container does; (2) rebuild the tool from source
+(llama.cpp b12247 + the author's patch, needs the patch file, cmake and the CUDA 13 compiler, sudo); (3) run the
+pass on Kaggle, where the tool is at home (about 5 h of GPU quota).
+**Way (1) taken (user's go, 2026-11-30).** `data/ext/glm_local/rootfs-noble/`: the Ubuntu 24.04.5 base tree of
+Canonical (`ubuntu-base-24.04.5-base-amd64.tar.gz`, 30 MB, signature of its SHA256SUMS good with this machine's
+Ubuntu keyring, checksum OK; glibc 2.39, GLIBCXX_3.4.33; 84 MB unpacked, no sudo). `scripts/sandbox_run.sh --sysroot`
+mounts its `/usr` in place of this machine's, and with `--gpu` adds in `/hostlib` this machine's NVIDIA driver
+libraries 580.142 (they must match the kernel module; they ask for glibc 2.9 at most), `nvidia-smi` and
+`libgomp.so.1`. This machine's own glibc is untouched. `scripts/sandbox_check.sh` on that tree: 44 checks passed, 0
+failed (`logs/sandbox_check.out`), including glibc 2.39 in use, the driver libraries loading, and the system loader
+resolving every library and version the tool asks for. Log of the refused first run:
+`logs/glm_local_smoke_glibc_refused.out`.
+**Smoke run on Flash, 2026-11-30 12:24 to 12:28: runs end to end in the sandbox** (`logs/glm_local_smoke.out`,
+outputs in `data/ext/glm_local/smoke/`). 16 passages, 2,365 token rows, six segments, 224 s; CUDA works inside the
+sandbox on the 24.04 tree. Per segment: load 4 to 34 s, compute 2.2 s in the steady segments (60 s and 10 s in the
+first two, 14 s in the last one with the vocabulary scores): with 16 passages the time is one-off costs, so it says
+nothing reliable about the time per row of the full pass. The per-token scores are saved and the summaries
+recomputed from them equal the run's own CSV (5e-8).
+Against the public features at 160 tokens: token count equal for 16 of 16 passages, features close but NOT equal:
+correlations 0.974 (lp_q05) to 0.9997 over the 16 passages, typical gap 0.08 to 0.10 standard deviation of a
+feature, largest 0.89 sd on one passage; lp_mean differs by 0.001 to 0.06 per passage, top1 by 0 to 3 tokens. The
+gap is the same for the passages that fit in 160 tokens (0.098 sd) as for the three longer ones (0.075), so it does
+not come from the longer window. The check printed "DIFFERENT" because its thresholds (correlation 0.999, gap below
+1% of a sd) assumed near-exact reproduction, which was wrong: the author's own notes call GPU results "not exact"
+when the batching changes. Not known yet: whether the gap is batching (other passages in the same decode, decode
+size) or the GPU (3090 here, two T4 on Kaggle); a GPU effect would matter for any head fitted on local features and
+applied on Kaggle. Two more 16-passage runs would tell (same passages cut at 160; another --seq-batch), about 4 min
+each, comparing our own per-token scores. The real test of usability is the CV of the stage with local 160-token
+features against 0.7046 with the public ones, after the full pass.
+**Two diagnostic runs, 2026-11-30 12:39 to 12:44** (same 16 passages, Flash; `src/glm_local_diag.py`,
+`logs/glm_local_diag.out`, outputs `data/ext/glm_local/smoke_cut160/` and `smoke_seqbatch4/`):
+- Batching is not the cause. 8 against 4 passages per decode: every token's log-prob moves a little (mean 0.01 per
+  token, a passage's mean log-prob by 0.000 to 0.003), features 0.01 sd apart on average. Same settings and same
+  batching: bit-identical (the 13 passages under 160 tokens are equal to the last bit between the full-length run
+  and the run cut at 160).
+- Every local run is 0.093 to 0.098 sd from the public features, including the one with the public settings (cut at
+  160, 8 per decode). So about 0.09 sd comes from something else, most likely the GPU setup (one RTX 3090 here, two
+  T4 with the layers split on Kaggle; same tool build, same segments by size, same prefix, same token counts). Not
+  proven. Consequence: features computed here and on Kaggle are not interchangeable passage by passage; a head fitted
+  on local features and applied on Kaggle would see that mismatch. CV inside the local features is unaffected.
+- The scores are not causal in this tool: for the three passages longer than 160 tokens, the log-probs of their first
+  160 tokens differ between the full-length run and the cut run (mean 0.07 to 0.16 per token, up to 1.4, the first
+  token included; their features 0.1 sd apart). So "any window length rebuilt offline from one full-length pass" is
+  only an approximation; a true curve needs one pass per length. The clean comparison is full length (local pass)
+  against the 160-token cut (public features, 0.7046).
+Plan unchanged for the full pass (full length, both models), read differently: its CV against 0.7046 says whether
+seeing the whole passage helps; if it does, the head for a submission should be fitted on features computed on
+Kaggle's T4s (train scored in a Kaggle notebook, about 5 to 6 h of GPU quota), or the mismatch must first be shown
+harmless (a local pass at the public settings, then fit local / test public).
+**Full Flash pass, 2026-11-30 12:54 to 14:01: done** (`logs/glm_local_full_flash.out`, `_groups.out`; outputs
+`data/ext/glm_local/train_full/flash_scores.npz`, `flash_features.csv`, `flash_timing.json`). 2,699 of 2,699
+passages, 474,046 token rows, 395,617 scored tokens (median 130 per passage, longest 381; 1,024 passages, 37.9%,
+beyond 160). 66.8 min against the 35 to 45 first projected: segments 4 and 5 took 1,182 s and 981 s because part B's
+download (13:16 to 13:54 with its hashing) saturated the disk; the three segments before took 281, 602 and 415 s.
+Clean speed: 278 s of compute for the first segment, 1.9 times Kaggle's two T4s. Lesson: no large download or
+hashing on this disk during a scoring pass.
+Against the public features at 160 tokens, all 2,699 passages: token count equal for every passage; no shift (signed
+mean gap below 0.02 sd for every feature but z_mean, +0.023; lp_mean +0.004); random gap of 0.108 sd on average for
+the 1,675 passages that fit in 160 tokens and 0.084 for the 1,024 longer ones; 68% of the values within 0.1 sd, 92%
+within 0.25, 0.3% beyond 1 sd; correlation per feature 0.94 to 0.998 (z_mean 0.84, a few passages with a tiny
+variance term). So the gap between this machine and Kaggle is noise without bias.
+**Smoke run on GLM-5.3, 2026-11-30 15:02 to 15:10: clean** (`logs/glm_local_smoke_glm53.out`, outputs in
+`data/ext/glm_local/smoke/`). 16 of 16 passages, the 19 segments load and chain, 477 s (first segment 79 s, the
+others 7 to 27 s, about 20 s of it reading the file). Against the public features at 160 tokens: token count equal
+for 16 of 16, mean |gap| 0.103 sd (Flash on the same passages: 0.089), correlations 0.969 (z_mean) to 0.999.
+**Full GLM-5.3 pass launched 2026-11-30 15:12:02** (`logs/glm_local_full_glm53.out`, output
+`data/ext/glm_local/train_full/glm53_*`): 2,699 passages, 474,046 token rows, estimated 1 h 30 to 1 h 45. Limit of
+2 h 15 set with `timeout 8100` around the script, not with the pipeline's own `--budget-s`: that one projects the
+rest as 19 times the first segment, and the first GLM-5.3 segment has 6 layers and a cold load against 4 layers for
+the 18 others, so it would likely have stopped a run that fits (wrong fear: the first segment took 227 s, the
+pipeline's budget would not have stopped it either).
+**Full GLM-5.3 pass: done, 15:12 to 16:04, 52.8 min** (estimate was 1 h 30 to 1 h 45). 2,699 of 2,699 passages,
+474,046 token rows; segments 227, 183, 181, 172 s then 135 to 159 s, last one (vocabulary scores) 410 s; 0.00668 s
+per row all included against 0.01989 + 1,820 s fixed on Kaggle. GPU 81 °C, 331 W at full load.
+Against the public features at 160 tokens (`logs/glm_local_full_glm53_groups.out`): token count equal for all 2,699;
+typical gap as for Flash (per passage, mean over the 22 features: median 0.107 sd for the 1,675 that fit in 160
+tokens, 0.087 for the 1,024 longer ones), **but 51 passages (1.9%) are far (above 0.5 sd), 17 for Flash, the 17
+among the 51.** On every one of them our likelihood is HIGHER than the public one (lp_mean +0.31 to +2.53 for GLM-5.3,
++0.30 to +1.72 for Flash; the other passages: -0.08 to +0.12). Our values are ordinary for the passage's class (median
+robust z +0.16, none beyond 3), the public ones are low (median z -1.78, 14 beyond 3): the public run is the odd one.
+They come from both public runs (19 of 800, 32 of 1,899), any length, any class. Not the state precision (the public
+runs used f32, 8 per decode, no packing, like us). Left as causes: the two T4 with the layers of a segment split
+(`--split-mid`), the batch-mates (other passages in the same decode), the cut at 160 inside the run. Not known; if it
+is Kaggle's setup, the same happens to about 2% of the passages our stage scores on the test.
+**Test run, 2026-11-30 16:22 to 16:37 (user's go): the far passages come from Kaggle's side, not from the batch or
+the cut.** The 800 passages of the first public run scored here on GLM-5.3 in the public order, cut at 160 inside
+the run, 8 per decode (`NTL_CSV=data/ext/glm_local/pub800_texts.csv NTL_MAXTOK=160 NTL_OUT_NAME=pub800_cut160`, new
+`NTL_CSV` option of `scripts/run_glm_local_scores.sh`; `logs/glm_local_pub800_cut160.out`; 115,980 token rows as in
+the public run; 14.4 min). Comparison: `src/glm_local_far_passages.py`, `logs/glm_local_far_passages.out`.
+- 20 of the 800 passages are far (our full pass more than 0.5 sd from the public features). On them the redo gives
+  our full pass's values, not the public ones: lp_mean redo - full pass median +0.011 (-0.04 to +0.19), redo - public
+  median +0.53 (up to +1.46); nearer to our full pass for 19 of 20 (the 20th is 0.34 sd from the public, 0.65 from our
+  full pass: an ordinary large gap). So same passages, same order, same cut, same decode size on one RTX 3090 do not
+  reproduce the public values: what is left is Kaggle's setup (two T4, the layers of a segment split over them).
+- **On Kaggle the far passages are the first ones of a decode of 8.** First public run, place in the decode 0 to 7:
+  6, 7, 5, 2, 0, 0, 0, 0 passages above 0.5 sd; second public run (against our full pass cut at 160): 22, 7, 3, 1,
+  0, 0, 0, 0. 9 of 100 decodes hold one in the first run, 27 of 238 in the second (about 1 decode in 10), with 1 to 4
+  passages touched, to different degrees (lp_mean lower by 0.2 to 1.5). Flash is hit in fewer decodes (3 and 8), all
+  of them among GLM-5.3's and also in the first places: the trigger goes with the decode, not with chance. No link
+  found with the decode's size (tokens in the decode, longest passage). Mechanism unknown: the tool is a closed
+  binary (we have the patch's sha256, not the patch).
+- Correction of the diagnostic of 12:39: the ordinary gap of 0.1 sd is NOT specific to Kaggle's GPUs. Two runs on
+  this machine with the same passages in another order (redo against full pass) are 0.099 sd apart (median per
+  passage), the same as redo against public (0.100) and full pass against public (0.102); per token, for the 538
+  passages that fit in 160 tokens (same tokens in both runs), only 1.8% of the log-probs are equal, median
+  |difference| 0.068, 99% 1.3. The 16-passage test (8 against 4 per decode: 0.01 sd) was too small and too mild a
+  change. So a passage's features carry a noise of about 0.1 sd that depends on which passages share its decode, on
+  any machine.
+Consequences: (1) the published head was fitted on features where about 2% of the GLM-5.3 rows are degraded (20 of
+800 and 33 of 1,899);
+(2) our stage on Kaggle (same tool, same two T4) presumably degrades the first passages of 1 decode in 10 on the
+test as well, i.e. about 2% of the scored passages; (3) nothing in our script causes it and nothing here shows how
+to avoid it. Size of what is at stake: the CV difference between local and public features at 160 tokens (+0.0056 at
+the submitted settings, +0.0024 over nearby settings) is an upper estimate of what clean test features could bring.
+
+**Stage CV with the local features (`src/glm_stage_local_cv.py`, `logs/glm_stage_local_cv.out`, 2026-11-30).** Same
+protocol as `src/glm_stage_cv.py` (stage as submitted: cover 0.30, W 1.5, C 0.05; head refitted without the scored
+fold; base 0.6672); only the 54 features change. "12 nearby" = mean over cover 0.20 to 0.40 and W 1 to 2.
+
+| features | stage, 5-fold | 12 nearby | recall glm-5.3 / flash / fable |
+|---|---|---|---|
+| public, 160 tokens (reference, reproduced) | 0.7046 (.702 .683 .713 .709 .716) | 0.7061 | 0.71 / 0.76 / 0.50 |
+| local, cut at 160 | 0.7102 (.711 .700 .720 .704 .716) | 0.7085 | 0.77 / 0.75 / 0.51 |
+| local, full length | 0.7124 (.709 .696 .728 .706 .723) | 0.7089 | 0.77 / 0.75 / 0.55 |
+
+- **Full length against 160 tokens, same pass: no measurable gain.** +0.0022 at the submitted settings (49 labels
+  differ, 19 right with full length, 13 with 160), +0.0004 over the 12 nearby settings, +0.0001 at C 0.01, -0.0007
+  at C 0.25. Window curve (cut offline): 64: 0.6950, 96: 0.7031, 128: 0.7098, 160: 0.7102, 200: 0.7120, 256: 0.7120,
+  320 and full: 0.7124: flat from 128 tokens on. Agrees with the public authors' "longer cuts: no gain". On the
+  1,024 passages longer than 160 tokens: plain accuracy 0.7998 at 160, 0.8037 at full length (4 passages).
+- **Local against public features at 160 tokens: +0.0056** (69 labels differ, 32 right with local, 17 with public;
+  per fold +.009 +.017 +.007 -.005 .000); +0.0024 over the 12 nearby settings; +0.0022 at C 0.01, +0.0011 at C 0.25.
+  Same sign everywhere, size within the noise of these comparisons (about 0.003 to 0.005).
+- **Head fitted on local 160 features, applied to the public ones** (what a head fitted here would meet on Kaggle):
+  0.7083 (.704 .691 .719 .709 .719) against 0.7046 for the head fitted on the public ones: +0.0037, no fold lower;
+  12 nearby 0.7082 against 0.7061; 42 labels differ, 18 right against 8. The other way (fit public, test local):
+  0.7057 against 0.7102 for fit local / test local. So fitting on our features does not hurt on Kaggle-like features,
+  and may help a little; a head fitted on full-length features and applied at 160 gives 0.7046 (no gain, 26 / 26).
+- Caveat: "local 160" is cut offline from the full-length pass, and the scores are not causal, so it is not exactly a
+  pass cut at 160 (exact for the 62% of passages that fit).
+**Local pass cut at 160 inside the run, both models, 2026-11-30 17:06 to 18:20 (user's go): done, 74.8 min**
+(`logs/glm_local_train_cut160.out`, outputs `data/ext/glm_local/train_cut160/`; estimate 78 min). 2,699 of 2,699
+passages, 406,048 token rows, train.csv order, 8 per decode; Flash 31.3 min (segments 271 to 419 s), GLM-5.3 43.3 min
+(113 to 185 s, last one 346 s). Token counts equal to the public ones for every passage; mean |gap| with the public
+features 0.099 sd (Flash) and 0.134 (GLM-5.3), as for the full pass. Stage CV with these features ("run 160", added
+to `src/glm_stage_local_cv.py`; the first output is kept as `logs/glm_stage_local_cv_before_run160.out`, its
+sections came out identical in the rerun):
+
+| head fitted on | features of the scored fold | stage, 5-fold | 12 nearby | out-of-fold labels that differ |
+|---|---|---|---|---|
+| public 160 | public 160 (reference) | 0.7046 (.702 .683 .713 .709 .716) | 0.7061 | |
+| run 160 | run 160 | 0.7105 (.709 .702 .722 .704 .716) | 0.7094 | against the reference: 70, right 33 / 17 |
+| run 160 | public 160 | 0.7083 (.704 .691 .720 .709 .718) | 0.7078 | against the reference: 44, right 19 / 9 |
+| public 160 | run 160 | 0.7065 (.709 .683 .717 .707 .716) | 0.7063 | against run / run: 40, right 8 / 19 |
+| run 160 + local 160 (two copies of each row) | public 160 | 0.7061 (.704 .691 .713 .709 .714) | 0.7064 | against the reference: 54, right 22 / 18 |
+
+- The offline cut was a good stand-in: "run 160" and "local 160" differ on 9 out-of-fold labels (0.7105 against
+  0.7102), and the head fitted on either gives 0.7083 on the public features.
+- **Head fitted on our clean features and applied to the public (Kaggle-like) ones: 0.7083 against 0.7046, +0.0037,**
+  per fold +.002 +.008 +.007 .000 +.002; +0.0017 over the 12 nearby settings; at C 0.01 0.7090 against 0.7068
+  (+0.0022), at C 0.25 0.7072 against 0.7061 (+0.0011). With both local copies of each training row: 0.7061
+  (+0.0015). Same sign in every variant, size +0.001 to +0.004: inside the noise of these comparisons (0.003 to
+  0.005), so favourable, not proven.
+- **Script ready for a submission (user's request, 2026-11-30): `src/latest_predict_seven_center_glm2_localhead.py`**
+  = the 0.685 script with the head's numbers (mean, scale, coef, intercept) refitted on all 2,699 rows of the
+  "run 160" features; written by `src/build_glm2_local_head.py` (`logs/build_glm2_local_head.out`). Kept from the
+  published head: features, classes, C 0.05, W 1.5, entropy_ref, tok_per_char, prefix, user turn. Kaggle inputs
+  unchanged, no dataset to upload. To compare with 0.685 on the public LB; CV of the choice 0.7083 against 0.7046.
+  Checks: (1) the recipe on the public features gives the published head back up to the solver's stopping point
+  (same standardisation, coefficients within 0.0017 against 0.026 for a C 10% off, same top class on 99.56% of the
+  rows; the published coefficients are 0.0007 above the minimum of sklearn's objective, ours 0.0005); (2) every
+  top-level statement outside the header and the head is identical to the 0.685 script, the four stage files too;
+  (3) the embedded head, read back and run through the stage's own `member_logp`, equals sklearn's log-probabilities
+  (1.8e-15); (4) in the stage on the public features, in sample for both heads (NOT CV): refitted 0.7139 (.709 .696
+  .726 .722 .716), published 0.7109 (.707 .687 .722 .715 .723); 294 labels changed of 2,699 (0.109, guard at 0.25);
+  the two heads differ on 52 labels, 24 right with the refitted one, 16 with the published one. NOT done: an
+  end-to-end run of the script (the code is the 0.685 script's, statement for statement). The scale of
+  `glm53:z_mean` is 0.64 of the published one and seven others 0.79 to 0.87 (a few degraded rows inflate the public
+  spread: z_mean -23.3 on Kaggle against -0.3 here for one passage), so a degraded test row weighs more with this
+  head; the cross test (fit ours, test public) includes that effect.
+
+Reading: the longer window is not worth its cost (474,046 token rows against 406,048 at 160 on train, 17% more, for
+nothing measurable; a 128-token window would be 367,922 rows, 9% fewer than 160, for 0.7098 against 0.7102). The one
+candidate for the submission is the head refitted on local 160-token features (+0.0037 in the cross test), small and
+not proven; a clean version needs a local pass cut at 160 (about 80 min GPU for both models), which would also
+give the head to put in `ll_model.json`. The 51 passages are the more interesting lead: if their cause is found and
+avoidable on Kaggle, the test features get cleaner too.
+
 **Extra head for claude-fable-5 against the two GLMs (`src/glm_stage_fable_head.py`, `logs/glm_stage_fable_head.out`,
 2026-11-29): no gain.** On the 473 kept passages the stage labels as one of the three (82 errors inside the three,
 ceiling +0.0305): 3-class head on the 54 likelihood features +0.0004 to +0.0019 over the whole grid, nested 0.7050

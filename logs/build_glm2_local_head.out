@@ -1,0 +1,19 @@
+src/latest_predict_seven_center_glm2.py: sha256 00cef5ec467ca959, 124,658 characters; head: 54 features, 18 classes, C 0.05, W 1.5, entropy_ref 0.5692
+recipe check on the public features: mean and scale equal to the published ones: True; largest difference in a coefficient 1.71e-03 (largest |coefficient| 0.66; with C 10% off: 2.63e-02), in a log-probability 4.05e-02; same top class for 99.5554% of the rows; objective at C 0.05: published 319.546350, ours 319.546123
+
+head refitted on data/ext/glm_local/train_cut160: 2699 rows, 50 iterations
+  on its own training rows (NOT a CV number): head alone, top class right for 0.2690 of the rows (published head on the public features: 0.2671)
+  mean shift of the standardisation, in published scales: largest 0.073; scale ratio new / published: 0.637 to 1.008
+  coefficients: correlation with the published ones 0.9221; largest |coefficient| 0.75 (published 0.66)
+  on the public features, new head against published head: same top class for 0.7532 of the rows; mean |difference| in log-probability 0.239
+
+src/latest_predict_seven_center_glm2_localhead.py written: sha256 6888548fefd5120f, 126,219 characters
+  every top-level statement outside the header and STAGE_FILES identical to the original: True (21 statements); the four stage files identical: True
+  embedded head read back and run through the stage's member_logp on the training features: largest difference with sklearn 1.78e-15; same top class for 100.0000%
+  lines removed 17, added 33; outside the header (first 71 lines) the only changed line is the head: ['-\'ll_model.json\': r\'\'\'{"format": "ntl-v1', '+\'ll_model.json\': r\'\'\'{"format": "ntl-v1']
+
+the two finished heads in the stage, public features as the test features (in sample for both heads, NOT CV; base 0.6672 (.648 .654 .706 .659 .669)):
+  published head             0.7109 (.707 .687 .722 .715 .723)   labels changed 280 of 2699 (0.104; the stage's guard stops above 0.25): 154 now right, 36 now wrong
+  refitted head (this file)  0.7139 (.709 .696 .726 .722 .716)   labels changed 294 of 2699 (0.109; the stage's guard stops above 0.25): 167 now right, 41 now wrong
+  the two differ on 52 labels: 24 right with the refitted head, 16 with the published one
+done

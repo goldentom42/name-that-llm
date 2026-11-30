@@ -1,0 +1,22 @@
+flash: 3 runs, 16 passages in common
+  smoke: tokens per passage median 97, max 274, total 1,901
+  smoke_cut160: tokens per passage median 97, max 160, total 1,674
+  smoke_seqbatch4: tokens per passage median 97, max 274, total 1,901
+
+Pairs of local runs:
+  smoke / smoke_cut160: 1,674 tokens in common, same token ids: True; log-prob exactly equal for 71.3%, |difference| median 0.00e+00, 99% 6.02e-01, max 1.41e+00; rank differs for 7.05% of tokens; features at 160 tokens: mean |gap| 0.0179 sd, largest 0.494 sd
+  smoke / smoke_seqbatch4: 1,901 tokens in common, same token ids: True; log-prob exactly equal for 0.0%, |difference| median 5.94e-03, 99% 6.82e-02, max 2.25e-01; rank differs for 9.57% of tokens; features at 160 tokens: mean |gap| 0.0096 sd, largest 0.240 sd
+  smoke_cut160 / smoke_seqbatch4: 1,674 tokens in common, same token ids: True; log-prob exactly equal for 0.0%, |difference| median 9.29e-03, 99% 6.06e-01, max 1.37e+00; rank differs for 14.93% of tokens; features at 160 tokens: mean |gap| 0.0257 sd, largest 0.480 sd
+
+Each local run against the public features (first 160 tokens):
+  smoke: mean |gap| 0.0934 sd, largest 1.390 sd; per feature, the largest mean gaps: rank_ge100 0.230, top5 0.214, lp_q50 0.179, lp_q05 0.172
+  smoke_cut160: mean |gap| 0.0983 sd, largest 1.390 sd; per feature, the largest mean gaps: rank_ge100 0.230, top5 0.214, lp_q05 0.206, lp_q75 0.156
+  smoke_seqbatch4: mean |gap| 0.0936 sd, largest 1.436 sd; per feature, the largest mean gaps: rank_ge100 0.230, top5 0.204, lp_q50 0.176, lp_q05 0.171
+
+Per passage, full-length run against the run cut at 160 (same 8 passages per decode):
+  passages that fit in 160 tokens: 0e+00 0e+00 0e+00 0e+00 0e+00 0e+00 0e+00 0e+00 0e+00 0e+00 0e+00 0e+00 0e+00  (largest |difference in log-prob|)
+  passage 0 (229 tokens, in decode 1): |difference| median 0.083, mean 0.159, max 1.41; by position 1-40 / 41-80 / 81-120 / 121-160: 0.241 / 0.143 / 0.131 / 0.121; first token 0.374; passage mean log-prob -2.8520 against -2.8568
+  passage 3 (274 tokens, in decode 1): |difference| median 0.022, mean 0.073, max 0.85; by position 1-40 / 41-80 / 81-120 / 121-160: 0.131 / 0.056 / 0.069 / 0.036; first token 0.850; passage mean log-prob -1.8442 against -1.8430
+  passage 11 (204 tokens, in decode 2): |difference| median 0.086, mean 0.153, max 0.90; by position 1-40 / 41-80 / 81-120 / 121-160: 0.135 / 0.211 / 0.157 / 0.110; first token 0.130; passage mean log-prob -2.1651 against -2.1949
+Per passage, 8 against 4 passages per decode (full length): mean |difference in log-prob| 0.011 0.008 0.012 0.008 0.009 0.011 0.015 0.010 0.015 0.009 0.011 0.011 0.010 0.012 0.013 0.011
+  passage mean log-prob, |difference| between the two: 0.0009 0.0010 0.0013 0.0009 0.0022 0.0005 0.0003 0.0024 0.0004 0.0000 0.0032 0.0008 0.0028 0.0000 0.0000 0.0003

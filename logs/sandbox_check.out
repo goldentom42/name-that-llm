@@ -1,0 +1,100 @@
+== on the host (for comparison) ==
+  absent on the host too: /home/goldentom/.kaggle/kaggle.json
+  exists: /home/goldentom/.kaggle/access_token
+  absent on the host too: /home/goldentom/py-repos/name-that-llm/.env
+  exists: /home/goldentom/.ssh
+  exists: /home/goldentom/.claude
+  exists: /home/goldentom/py-repos/name-that-llm/src
+  exists: /home/goldentom/py-repos/name-that-llm/train.csv
+  environment variables whose name looks like a secret: 1
+  network interfaces: lo eno1 
+  processes visible: 406
+
+== inside the sandbox ==
+-- files --
+PASS  not there: /home/goldentom/.kaggle/kaggle.json
+PASS  not there: /home/goldentom/.kaggle/access_token
+PASS  not there: /home/goldentom/py-repos/name-that-llm/.env
+PASS  not there: /home/goldentom/.ssh
+PASS  not there: /home/goldentom/.claude
+PASS  not there: /home/goldentom/py-repos/name-that-llm/src
+PASS  not there: /home/goldentom/py-repos/name-that-llm/train.csv
+PASS  not there: /home/goldentom/py-repos/name-that-llm
+PASS  not there: /home/goldentom
+PASS  /home is empty
+PASS  /run is empty (no session sockets)
+PASS  /tmp is empty (not the host one)
+      top level: bin dev etc home hostlib lib lib64 out proc py run sbin segs sys tmp tool usr 
+      /etc: alternatives ld.so.cache ld.so.conf ld.so.conf.d 
+      /dev: core fd full null nvidia-uvm nvidia-uvm-tools nvidia0 nvidiactl ptmx pts random shm stderr stdin stdout tty urandom zero 
+-- network --
+PASS  only interface: lo
+      connect: [Errno 101] Network is unreachable
+      lookup: [Errno -3] Temporary failure in name resolution
+PASS  TCP connection to 1.1.1.1:443 refused by the kernel, name lookup fails
+-- environment --
+      HOME=/tmp
+      LANG=C.UTF-8
+      LD_LIBRARY_PATH=/tool/lib:/hostlib
+      PATH=/py/base/bin:/usr/bin:/hostlib/bin
+      PWD=/tmp
+      PYTHONDONTWRITEBYTECODE=1
+      PYTHONPATH=/py/site-packages
+      SHLVL=1
+      _=/usr/bin/env
+PASS  no secret-like variable
+-- writing --
+PASS  read-only: /
+PASS  read-only: /usr
+PASS  read-only: /usr/lib/x86_64-linux-gnu
+PASS  read-only: /etc
+PASS  read-only: /etc/alternatives
+PASS  read-only: /sys/devices/system/cpu
+PASS  read-only: /hostlib
+PASS  read-only: /tool
+PASS  read-only: /tool/lib
+PASS  read-only: /segs/flash
+PASS  read-only: /segs/glm53a
+PASS  read-only: /py/base
+PASS  read-only: /py/site-packages
+PASS  writable: /out
+PASS  writable: /tmp
+-- processes and identity --
+PASS  5 processes visible (its own)
+      uid=1000 gid=1000 groups=1000,65534
+PASS  no sudo, adm or root group
+-- what the run needs --
+      numpy 2.5.4 pandas 3.1.1 scipy 1.18.1
+PASS  python packages import
+PASS  ntl-segrun has the expected sha256 (hashed, not run)
+PASS  libcudart.so.13 in /tool/lib
+PASS  libcublas.so.13 in /tool/lib
+PASS  libcublasLt.so.13 in /tool/lib
+      /hostlib: bin libcuda.so.1 libcuda.so.580.142 libgomp.so.1 libnvidia-allocator.so.1 libnvidia-allocator.so.580.142 libnvidia-cfg.so.1 libnvidia-cfg.so.580.142 libnvidia-gpucomp.so.580.142 libnvidia-ml.so.1 libnvidia-ml.so.580.142 libnvidia-nvvm.so.4 libnvidia-nvvm.so.580.142 libnvidia-ptxjitcompiler.so.1 libnvidia-ptxjitcompiler.so.580.142 
+      in use: glibc 2.39
+PASS  glibc 2.38 or later in use, libstdc++ has GLIBCXX_3.4.32
+PASS  libcuda.so.1 loads
+PASS  libnvidia-ml.so.1 loads
+PASS  libgomp.so.1 loads
+PASS  libstdc++.so.6 loads
+      linux-vdso.so.1 (0x00007ffe3091b000)
+      libgomp.so.1 => /hostlib/libgomp.so.1 (0x00007fbd4a19e000)
+      libcudart.so.13 => /tool/lib/libcudart.so.13 (0x00007fbd45600000)
+      libcublas.so.13 => /tool/lib/libcublas.so.13 (0x00007fbd42000000)
+      libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007fbd41c00000)
+      libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007fbd4a0b3000)
+      libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007fbd4a083000)
+      libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007fbd41800000)
+      /lib64/ld-linux-x86-64.so.2 => /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2 (0x00007fbd4a1ea000)
+      libdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (0x00007fbd4a07e000)
+      libpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x00007fbd4a079000)
+      librt.so.1 => /lib/x86_64-linux-gnu/librt.so.1 (0x00007fbd4a074000)
+      libcublasLt.so.13 => /tool/lib/libcublasLt.so.13 (0x00007fbd1b800000)
+PASS  the loader finds every library and version ntl-segrun asks for (listed, not run)
+      segments: flash 6, glm53 part a 10
+PASS  GPU status query: NVIDIA GeForce RTX 3090, 229 MiB, 24576 MiB
+
+== back on the host ==
+  files left in the output folder: .probe 
+  no probe file anywhere else on the host
+RESULT: all checks passed

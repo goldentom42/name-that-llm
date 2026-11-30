@@ -1,0 +1,52 @@
+pipeline files in data/ext/glm_local/pipeline; prefix '[gMASK]<sop><|system|>Reasoning Effort: Low<|user|>{user}<|assistant|><think></think>'; user turn 'Write a single paragraph of about {n_words} words, with no title or headings.'; 2699 passages in data/ext/glm_local/train_texts.csv
+flash: 6 of 6 segments on disk with the exact sizes of our list, 117.6 GB
+[2026-11-30 12:24:47] tool: sha256 as pinned by the Kaggle script; libraries: libcublasLt.so.13 libcublas.so.13 libcudart.so.13 
+[2026-11-30 12:24:47] mode smoke, models: flash, output data/ext/glm_local/smoke; free disk 256G; GPU: NVIDIA GeForce RTX 3090, 229 MiB, 24576 MiB
+[2026-11-30 12:24:47] flash: start (6 segments)
+[flash] 6 segments, layers [(0, 8), (8, 16), (16, 24), (24, 32), (32, 40), (40, 45)]
+[flash] user-turn prefix: head 10 tokens, prefix 29-29 tokens (pieces checked on 3 texts); e.g. 'Write a single paragraph of about 192 words, with no title or headings.'
+[flash] 16 texts, 2365 rows, max 303, prefix 29
+[flash] state width 16384, 4 B/value, 255.9 GiB free on /work -> 1 chunk(s)
+[flash] chunk 1/1 segment 1/6 flash_iq3xxs-seg00-of-06-L0-8.gguf: 76 s (total 81 s)
+[flash] chunk 1/1 segment 2/6 flash_iq3xxs-seg01-of-06-L8-16.gguf: 15 s (total 96 s)
+[flash] chunk 1/1 segment 3/6 flash_iq3xxs-seg02-of-06-L16-24.gguf: 20 s (total 116 s)
+[flash] chunk 1/1 segment 4/6 flash_iq3xxs-seg03-of-06-L24-32.gguf: 36 s (total 152 s)
+[flash] chunk 1/1 segment 5/6 flash_iq3xxs-seg04-of-06-L32-40.gguf: 36 s (total 189 s)
+[flash] chunk 1/1 segment 6/6 flash_iq3xxs-seg05-of-06-L40-45.gguf: 35 s (total 224 s)
+[flash] done: 16/16 texts in 224 s
+[2026-11-30 12:28:32] flash: done
+
+== flash: 16 passages, 1,901 scored tokens; tokens per passage: median 97, max 274; beyond 160 tokens: 3 (18.8%)
+whole passage, summaries recomputed from the per-token scores against the run's own CSV: largest gap 5.27e-08
+first 160 tokens against the public features: token count equal for 16 of 16 passages
+                   corr  median_gap_sd  max_gap_sd
+feature                                           
+lp_mean         0.99934        0.01984     0.09442
+lp_std          0.99523        0.08125     0.21156
+lp_q05          0.97417        0.06642     0.60460
+lp_q10          0.99517        0.06986     0.24635
+lp_q25          0.99031        0.10742     0.34416
+lp_q50          0.98957        0.12760     0.49969
+lp_q75          0.99433        0.03810     0.89442
+lp_q90          0.99527        0.02859     0.51371
+lp_min          0.99272        0.09682     0.28592
+ent_mean        0.99968        0.01447     0.06404
+ent_std         0.99863        0.04790     0.13402
+fdg             0.98982        0.09214     0.38552
+surprise_mean   0.99668        0.04937     0.16401
+z_mean          0.98905        0.15270     0.29416
+logrank_mean    0.99896        0.04189     0.09450
+top1            0.99150        0.14828     0.23906
+top5            0.98085        0.13444     0.59682
+top20           0.99642        0.00000     0.18673
+rank_ge100      0.98238        0.20950     0.46147
+lp_mean_first   0.99920        0.02600     0.09427
+lp_mean_second  0.99890        0.02766     0.16922
+bpc             0.99964        0.01199     0.06798
+flash: smallest correlation 0.97417 (lp_q05), largest median gap 0.2095 sd (rank_ge100), largest gap on one passage 0.894 sd -> NOT the same: look before using
+time: 3.7 min for 2,365 token rows, 1 chunk(s), seq-batch 8, state f32; per segment 15 to 76 s (median 36); 0.09465 s per row all included, against 0.01131 s per row + 1350 s on Kaggle
+
+== glm53: no /home/goldentom/py-repos/name-that-llm/data/ext/glm_local/smoke/glm53_scores.npz
+
+RESULT: flash DIFFERENT
+[2026-11-30 12:28:32] finished; free disk 256G

@@ -1,0 +1,24 @@
+pipeline files in data/ext/glm_local/pipeline; prefix '[gMASK]<sop><|system|>Reasoning Effort: Low<|user|>{user}<|assistant|><think></think>'; user turn 'Write a single paragraph of about {n_words} words, with no title or headings.'; 2699 passages in data/ext/glm_local/train_texts.csv
+flash: 6 of 6 segments on disk with the exact sizes of our list, 117.6 GB
+[2026-11-30 12:17:26] tool: sha256 as pinned by the Kaggle script; libraries: libcublasLt.so.13 libcublas.so.13 libcudart.so.13 
+[2026-11-30 12:17:26] mode smoke, models: flash, output data/ext/glm_local/smoke; free disk 256G; GPU: NVIDIA GeForce RTX 3090, 229 MiB, 24576 MiB
+[2026-11-30 12:17:26] flash: start (6 segments)
+[flash] 6 segments, layers [(0, 8), (8, 16), (16, 24), (24, 32), (32, 40), (40, 45)]
+/tool/ntl-segrun: /lib/x86_64-linux-gnu/libstdc++.so.6: version `GLIBCXX_3.4.32' not found (required by /tool/ntl-segrun)
+/tool/ntl-segrun: /lib/x86_64-linux-gnu/libc.so.6: version `GLIBC_2.38' not found (required by /tool/ntl-segrun)
+Traceback (most recent call last):
+  File "/pipe/run_pipeline.py", line 452, in <module>
+    main()
+  File "/pipe/run_pipeline.py", line 200, in main
+    main_run(a)
+  File "/pipe/run_pipeline.py", line 305, in main_run
+    seqs = user_prefix_tokens(a, segrun, segs[0], texts, tx, tk, log)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/pipe/run_pipeline.py", line 219, in user_prefix_tokens
+    return _user_prefix_pieces(a, segrun, tok_model, texts, users, tx, tk, log)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/pipe/run_pipeline.py", line 242, in _user_prefix_pieces
+    run([segrun, 'tokenize', '--model', tok_model, '--texts', tx, '--out', tk, '--prefix', a.prefix.replace('{user}', ''),
+  File "/pipe/run_pipeline.py", line 165, in run
+    raise err(f'failed ({p.returncode}): {" ".join(cmd)}')
+EarlyFailure: failed (1): /tool/ntl-segrun tokenize --model /segs/flash/flash_iq3xxs-seg00-of-06-L0-8.gguf --texts /work/flash_texts.bin --out /work/flash_tok.bin --prefix [gMASK]<sop><|system|>Reasoning Effort: Low<|user|><|assistant|><think></think> --max-text-tokens 512

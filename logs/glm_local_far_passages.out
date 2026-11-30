@@ -1,0 +1,67 @@
+glm53: 800 passages of the first public run; token counts equal in the three sets; 262 passages are longer than 160 tokens
+far passages (full pass more than 0.5 sd from the public features): 20
+
+mean |gap| per passage over the 22 features, in public standard deviations:
+  full pass / public   all: median 0.102, mean 0.140, above 0.5 sd:  20   the 20 far: median 0.848, min 0.534, max 3.219   the others: median 0.101, 99% 0.299
+  redo / public        all: median 0.100, mean 0.139, above 0.5 sd:  20   the 20 far: median 0.850, min 0.342, max 3.162   the others: median 0.099, 99% 0.330
+  redo / full pass     all: median 0.099, mean 0.105, above 0.5 sd:   1   the 20 far: median 0.105, min 0.039, max 0.651   the others: median 0.099, 99% 0.238
+
+lp_mean (mean log-prob per token) on the far passages:
+  full pass - public: median +0.527, range -0.208 to +1.462
+  redo - public:      median +0.532, range -0.016 to +1.460
+  redo - full pass:   median +0.011, range -0.041 to +0.192
+  the redo is nearer to the public value for 1 of them, nearer to our full pass for 19
+  passages where the redo is more than 0.5 sd from the public features: 20, of which far ones: 19
+
+  id            class                  tokens  place in the run  lp_mean public / redo / full pass   gap redo-public  redo-full (sd)
+  c5439b638fd3  claude-sonnet-5         204    585 (decode  73)    -3.249 /  -1.951 /  -1.960       3.162        0.123
+  309b1a1a97a1  glm-5.3-flash            80    456 (decode  57)    -3.192 /  -1.732 /  -1.730       2.288        0.165
+  5f3019fcc38f  glm-5.3                 109    162 (decode  20)    -3.653 /  -2.301 /  -2.260       2.019        0.087
+  06a4fbc2d36c  claude-opus-5           121    160 (decode  20)    -3.066 /  -1.783 /  -1.906       2.048        0.217
+  f5f8c20330bf  glm-5.3                 143    161 (decode  20)    -2.636 /  -1.683 /  -1.718       1.626        0.074
+  9ca02a2c58f5  claude-fable-5           91    465 (decode  58)    -3.137 /  -2.206 /  -2.229       1.426        0.120
+  6be7cfdcb0ed  claude-opus-4-6          71    464 (decode  58)    -3.460 /  -2.469 /  -2.533       1.430        0.149
+  e03b6bbfdd11  glm-5.3                 109    586 (decode  73)    -2.859 /  -2.203 /  -2.198       1.261        0.128
+  c96cf7c72d95  claude-opus-5            81    616 (decode  77)    -4.003 /  -3.349 /  -3.403       1.005        0.191
+  f5b9416e28c9  claude-fable-5           90    496 (decode  62)    -2.762 /  -2.237 /  -2.219       0.882        0.039
+  46b9cedf4627  claude-sonnet-5         147    114 (decode  14)    -2.880 /  -2.383 /  -2.390       0.818        0.102
+  3e70864eb8c4  glm-5.3-flash           226    113 (decode  14)    -2.299 /  -1.887 /  -1.857       0.695        0.097
+  a99605a496cb  kimi-k3                  97    497 (decode  62)    -2.999 /  -2.461 /  -2.488       0.756        0.088
+  52ecb1764e5f  glm-5.3-flash           199    112 (decode  14)    -2.275 /  -1.902 /  -1.861       0.694        0.075
+  e6f185340229  claude-fable-5          135    115 (decode  14)    -2.368 /  -1.924 /  -1.946       0.736        0.070
+  f10090d79a73  glm-5.3-flash            68    498 (decode  62)    -2.522 /  -2.110 /  -2.122       0.708        0.058
+  3dd320f7b41c  claude-fable-5          138    163 (decode  20)    -2.589 /  -2.159 /  -2.172       0.676        0.129
+  030145156daf  claude-opus-5           127    681 (decode  85)    -3.211 /  -2.886 /  -2.863       0.626        0.107
+  3aa6a6f37d00  glm-5.3                 128    385 (decode  48)    -2.424 /  -2.069 /  -2.081       0.579        0.069
+  21ef429c2448  gpt-5.6-sol              54    795 (decode  99)    -3.467 /  -3.482 /  -3.675       0.342        0.651
+
+per token, redo against full pass, passages that fit in 160 tokens (same tokens seen in both local runs): 538 passages, 50,828 tokens; log-prob exactly equal for 1.8%, |difference| median 0.068, 99% 1.296, max 5.18
+
+per token, redo against full pass, passages longer than 160 tokens (the full pass saw the rest of them): 262 passages, 41,920 tokens; log-prob exactly equal for 0.5%, |difference| median 0.058, 99% 1.239, max 5.22
+
+per decode of 8 passages, mean gap redo / full pass: median 0.103, max 0.182; decodes holding a far passage: [14, 20, 48, 57, 58, 62, 73, 77, 85, 99]
+
+== added: the public run against the redo (same passages, same order, same cut), by place in the decode of 8
+  place in the decode:                   0       1       2       3       4       5       6       7
+  passages above 0.5 sd:                 6       7       5       2       0       0       0       0
+  passages above 0.3 sd:                10       7       8       4       2       1       0       0
+  median gap (sd):                   0.113   0.099   0.102   0.104   0.095   0.097   0.096   0.097
+  mean public - redo lp_mean:       -0.065  -0.052  -0.034  -0.009  -0.008  -0.004  +0.001  -0.007
+  decodes holding a passage above 0.5 sd: 9 of 100: [14, 20, 48, 57, 58, 62, 73, 77, 85]
+  in those decodes, every passage: place, tokens, gap (sd), public - redo lp_mean
+    decode 14: 0: 160 tok 0.69 -0.37   1: 160 tok 0.70 -0.41   2: 147 tok 0.82 -0.50   3: 135 tok 0.74 -0.44   4: 131 tok 0.40 -0.28   5: 127 tok 0.16 -0.04   6: 138 tok 0.10 +0.02   7: 159 tok 0.07 -0.03
+    decode 20: 0: 121 tok 2.05 -1.28   1: 143 tok 1.63 -0.95   2: 109 tok 2.02 -1.35   3: 138 tok 0.68 -0.43   4: 108 tok 0.08 +0.01   5: 160 tok 0.06 -0.02   6: 160 tok 0.07 +0.00   7: 100 tok 0.09 -0.05
+    decode 48: 0: 160 tok 0.35 -0.21   1: 128 tok 0.58 -0.35   2:  88 tok 0.32 -0.18   3: 160 tok 0.41 -0.20   4:  86 tok 0.07 -0.02   5: 150 tok 0.09 -0.04   6: 129 tok 0.09 -0.01   7:  91 tok 0.16 +0.03
+    decode 57: 0:  80 tok 2.29 -1.46   1:  64 tok 0.10 -0.02   2: 160 tok 0.08 -0.03   3:  56 tok 0.09 -0.00   4:  78 tok 0.04 -0.02   5:  71 tok 0.07 +0.01   6:  80 tok 0.17 +0.05   7:  89 tok 0.10 -0.01
+    decode 58: 0:  71 tok 1.43 -0.99   1:  91 tok 1.43 -0.93   2: 114 tok 0.44 -0.29   3:  98 tok 0.13 +0.05   4:  82 tok 0.13 -0.01   5:  64 tok 0.12 -0.04   6: 160 tok 0.09 +0.04   7: 160 tok 0.06 -0.01
+    decode 62: 0:  90 tok 0.88 -0.53   1:  97 tok 0.76 -0.54   2:  68 tok 0.71 -0.41   3:  67 tok 0.20 +0.07   4:  62 tok 0.21 -0.03   5: 160 tok 0.10 +0.01   6:  93 tok 0.10 -0.00   7:  59 tok 0.18 +0.01
+    decode 73: 0:  75 tok 0.11 +0.05   1: 160 tok 3.16 -1.30   2: 109 tok 1.26 -0.66   3: 151 tok 0.09 +0.01   4: 134 tok 0.13 +0.03   5: 160 tok 0.05 -0.03   6:  88 tok 0.08 +0.02   7: 160 tok 0.09 +0.02
+    decode 77: 0:  81 tok 1.00 -0.65   1: 160 tok 0.10 -0.05   2: 154 tok 0.08 -0.01   3:  97 tok 0.15 +0.07   4: 160 tok 0.07 +0.01   5: 140 tok 0.06 -0.01   6:  91 tok 0.10 -0.00   7:  77 tok 0.22 +0.02
+    decode 85: 0: 101 tok 0.46 -0.31   1: 127 tok 0.63 -0.32   2:  89 tok 0.52 -0.34   3:  61 tok 0.17 +0.04   4: 148 tok 0.26 -0.17   5: 160 tok 0.43 -0.25   6:  65 tok 0.16 +0.02   7:  59 tok 0.09 -0.02
+  longest passage of the decode (tokens): affected decodes median 160, range 160 to 160; the others median 160, range 150 to 160
+  tokens in the decode: affected median 960, range 678 to 1157; the others median 915, range 683 to 1280
+
+== second public run (1,899 passages), public against our full pass cut at 160
+  place in the decode:                   0       1       2       3       4       5       6       7
+  passages above 0.5 sd:                22       7       3       1       0       0       0       0
+  passages above 0.5 sd: 33, in 27 decodes of 238; decodes with 2 or more: 5; if they fell at random, decodes with 2 or more would be about 1.82

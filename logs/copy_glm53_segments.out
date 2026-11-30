@@ -1,0 +1,53 @@
+[2026-11-30 11:50:08] part a: download from jinghengwu/ntl-glm53-iq3xxs-segs-a
+[11:50:09] jinghengwu/ntl-glm53-iq3xxs-segs-a: 10 segment files, 145.1 GB, all with the sizes of our list; free disk 275.5 GB; 3 downloads at a time
+[11:50:09] downloads finished in 0 min; failed: none
+[11:50:33] glm53_iq3xxs-seg00-of-19-L0-6.gguf  12753355264  e19635072a0d988a8e93684213afd22549b018ca0bea677a713493d34d29b648
+[11:51:02] glm53_iq3xxs-seg01-of-19-L6-10.gguf  15651714688  1e2b8e4051f87139987ac5e09b7ffe7fff23e221521eae5514f3f87e992f3f39
+[11:51:29] glm53_iq3xxs-seg02-of-19-L10-14.gguf  14583346912  35121ee031809ebb895b468abd02213f0f73c195bb09750d695d62859a3ef827
+[11:51:55] glm53_iq3xxs-seg03-of-19-L14-18.gguf  14583346912  9cf5a9193ea95d505a0db541fd2eb6f3e20078f6e0d3252833abb216709a1aa2
+[11:52:22] glm53_iq3xxs-seg04-of-19-L18-22.gguf  14583346912  aead65ebbc687544802d4b4f412a15cf464ad13f5c0ff20f0c585e6489bd5995
+[11:52:49] glm53_iq3xxs-seg05-of-19-L22-26.gguf  14583346912  db3a6be1427be230e3ebfd5767fa7d996b545e7cc8e984c09a973a094a63746b
+[11:53:26] glm53_iq3xxs-seg06-of-19-L26-30.gguf  14583346912  32f3900df1b8f44b4bc60849ff741659e401630ffa0920aeaf4bb9c4218b9f2b
+[11:54:09] glm53_iq3xxs-seg07-of-19-L30-34.gguf  14583346912  72aeb3b0a364c47ae0e5a8f0181d6c999eaa05d263f4e1a1aff426bd77bf9a4c
+[11:54:42] glm53_iq3xxs-seg08-of-19-L34-38.gguf  14583346912  cdf58a410ff7469a2dfcc5fd6693d81572ce77f448219c9f795c95c2d00dc7b1
+[11:55:23] glm53_iq3xxs-seg09-of-19-L38-42.gguf  14583346912  eac27130ea2b605da5bcb28c95b5fca39fe18b69856379566dabb0f61bf2be1b
+[11:55:23] all 10 files present with the right sizes; sha256 list in logs/segments_sha256_ntl-glm53-iq3xxs-segs-a.txt; total 5 min
+[2026-11-30 11:55:23] part a: upload as the public dataset ogrellier/ntl-glm53-iq3xxs-segs-a (progress in logs/upload_glm53_segments_a.out)
+Starting upload for file LICENSE
+Upload successful: LICENSE (4KB)
+Your public Dataset is being created. Please check progress at https://www.kaggle.com/datasets/ogrellier/ntl-glm53-iq3xxs-segs-a
+[2026-11-30 13:12:10] part a: upload finished, waiting for Kaggle to process it
+[2026-11-30 13:16:17] part a: ready on Kaggle
+  on Kaggle: 11 files, 10 segments with the exact sizes of our list, 0 with another size; others: ['LICENSE']
+[2026-11-30 13:16:18] part a: done; free disk 227G
+[2026-11-30 13:16:19] part b: download from jinghengwu/ntl-glm53-iq3xxs-segs-b
+[13:16:20] jinghengwu/ntl-glm53-iq3xxs-segs-b: 9 segment files, 133.0 GB, all with the sizes of our list; free disk 243.7 GB; 3 downloads at a time
+[13:23:03] glm53_iq3xxs-seg11-of-19-L46-50.gguf: attempt 1, 14,583,346,912 of 14,583,346,912 bytes in 404 s (36 MB/s)
+[13:23:04] glm53_iq3xxs-seg12-of-19-L50-54.gguf: attempt 1, 14,583,346,912 of 14,583,346,912 bytes in 405 s (36 MB/s)
+[13:23:05] glm53_iq3xxs-seg10-of-19-L42-46.gguf: attempt 1, 14,583,346,912 of 14,583,346,912 bytes in 406 s (36 MB/s)
+[13:32:09] glm53_iq3xxs-seg13-of-19-L54-58.gguf: attempt 1, 14,583,346,912 of 14,583,346,912 bytes in 545 s (27 MB/s)
+[13:32:09] glm53_iq3xxs-seg14-of-19-L58-62.gguf: attempt 1, 14,583,346,912 of 14,583,346,912 bytes in 545 s (27 MB/s)
+[13:32:10] glm53_iq3xxs-seg15-of-19-L62-66.gguf: attempt 1, 14,583,346,912 of 14,583,346,912 bytes in 544 s (27 MB/s)
+[13:39:15] glm53_iq3xxs-seg16-of-19-L66-70.gguf: attempt 1, 14,583,346,912 of 14,583,346,912 bytes in 426 s (34 MB/s)
+[13:39:21] glm53_iq3xxs-seg17-of-19-L70-74.gguf: attempt 1, 14,583,346,912 of 14,583,346,912 bytes in 431 s (34 MB/s)
+[13:40:04] glm53_iq3xxs-seg18-of-19-L74-78.gguf: attempt 1, 16,345,433,920 of 16,345,433,920 bytes in 474 s (35 MB/s)
+[13:40:04] downloads finished in 24 min; failed: none
+[13:44:31] glm53_iq3xxs-seg10-of-19-L42-46.gguf  14583346912  5a1a51da207b0fc567bed9fb2b0388aecde5f4ad32ff21fb7121f905c9660d00
+[13:46:02] glm53_iq3xxs-seg11-of-19-L46-50.gguf  14583346912  16b79e3b6643ae0708400c3a9a974e436523ce0520d682cfead871764fcd9050
+[13:47:38] glm53_iq3xxs-seg12-of-19-L50-54.gguf  14583346912  d70d93e51fef32ddcbc457028203500b4899ad409018aa941902093dfc450670
+[13:49:03] glm53_iq3xxs-seg13-of-19-L54-58.gguf  14583346912  0e94788e8a17b54d4c26e19fef30a70e0fa26ead985b9080f3737686b849565b
+[13:50:34] glm53_iq3xxs-seg14-of-19-L58-62.gguf  14583346912  9c74cd26902e7010c3fa5546fba498aa5b58d84608dfbd2446d1948a9a5045cb
+[13:52:06] glm53_iq3xxs-seg15-of-19-L62-66.gguf  14583346912  67582f710765e03df7b4fe727dc0f449c594324905400e0dad59fa5eb9ee0563
+[13:53:02] glm53_iq3xxs-seg16-of-19-L66-70.gguf  14583346912  12de40af192dc90b6f1d4e7c0096102e021294dfc4ed334e3423256dacdb891c
+[13:53:45] glm53_iq3xxs-seg17-of-19-L70-74.gguf  14583346912  34fc2e68b91dc16b7f7884816d2da1bbd7b2daaa8c4b9e0f46414da2f982253a
+[13:54:36] glm53_iq3xxs-seg18-of-19-L74-78.gguf  16345433920  d234dcf4a7330b0e83255c6148e26207f956aadd87834ca677be587efbad0894
+[13:54:36] all 9 files present with the right sizes; sha256 list in logs/segments_sha256_ntl-glm53-iq3xxs-segs-b.txt; total 38 min
+[2026-11-30 13:54:36] part b: upload as the public dataset ogrellier/ntl-glm53-iq3xxs-segs-b (progress in logs/upload_glm53_segments_b.out)
+Starting upload for file glm53_iq3xxs-seg11-of-19-L46-50.gguf
+Upload successful: glm53_iq3xxs-seg11-of-19-L46-50.gguf (14GB)
+Your public Dataset is being created. Please check progress at https://www.kaggle.com/datasets/ogrellier/ntl-glm53-iq3xxs-segs-b
+[2026-11-30 15:02:14] part b: upload finished, waiting for Kaggle to process it
+[2026-11-30 15:06:20] part b: ready on Kaggle
+  on Kaggle: 10 files, 9 segments with the exact sizes of our list, 0 with another size; others: ['LICENSE']
+[2026-11-30 15:06:21] part b: done; free disk 132G
+[2026-11-30 15:06:21] both parts copied and checked

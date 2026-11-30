@@ -1,0 +1,15 @@
+[07:55:41] jinghengwu/ntl-flash-iq3xxs-segs: 6 segment files, 117.6 GB, all with the sizes of our list; free disk 538.2 GB; 3 downloads at a time
+[08:02:33] flash_iq3xxs-seg00-of-06-L0-8.gguf: attempt 1, 14,879,704,352 of 14,879,704,352 bytes in 412 s (36 MB/s)
+[08:05:48] flash_iq3xxs-seg02-of-06-L16-24.gguf: attempt 1, 21,821,175,680 of 21,821,175,680 bytes in 606 s (36 MB/s)
+[08:06:14] flash_iq3xxs-seg01-of-06-L8-16.gguf: attempt 1, 22,864,262,976 of 22,864,262,976 bytes in 632 s (36 MB/s)
+[08:12:55] flash_iq3xxs-seg05-of-06-L40-45.gguf: attempt 1, 14,407,253,632 of 14,407,253,632 bytes in 401 s (36 MB/s)
+[08:13:03] flash_iq3xxs-seg03-of-06-L24-32.gguf: attempt 1, 21,821,175,680 of 21,821,175,680 bytes in 630 s (35 MB/s)
+[08:16:32] flash_iq3xxs-seg04-of-06-L32-40.gguf: attempt 1, 21,821,175,680 of 21,821,175,680 bytes in 644 s (34 MB/s)
+[08:16:32] downloads finished in 21 min; failed: none
+[08:16:59] flash_iq3xxs-seg00-of-06-L0-8.gguf  14879704352  62ffb96607f861b652a7ba8142c22682b4531519020a59db89deaacf6d436bef
+[08:17:42] flash_iq3xxs-seg01-of-06-L8-16.gguf  22864262976  4d2a4a75e8ca4b6e2d53157f47846f4b1de2aa113184d1bec243df449d8acf27
+[08:18:22] flash_iq3xxs-seg02-of-06-L16-24.gguf  21821175680  85b9b163b536a89e726ea58bfd0cb1092919a0cbe74e590203ae08e3204b8c52
+[08:19:02] flash_iq3xxs-seg03-of-06-L24-32.gguf  21821175680  574f891229aae6d0e53b3b84cf509e0e770ee68f4c94fbc3d17274792b19a672
+[08:19:43] flash_iq3xxs-seg04-of-06-L32-40.gguf  21821175680  4b9bbf5eed86d79d5fe4c4101c177889d1611a3038afeda9de3c81a7bb20f343
+[08:20:09] flash_iq3xxs-seg05-of-06-L40-45.gguf  14407253632  5ac2f7e9e6753ff2b2c910a9da0604316a0cff5cb75e6aed483a73cfec3b64df
+[08:20:09] all 6 files present with the right sizes; sha256 list in logs/segments_sha256_ntl-flash-iq3xxs-segs.txt; total 24 min

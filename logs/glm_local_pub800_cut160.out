@@ -1,0 +1,65 @@
+pipeline files in data/ext/glm_local/pipeline; prefix '[gMASK]<sop><|system|>Reasoning Effort: Low<|user|>{user}<|assistant|><think></think>'; user turn 'Write a single paragraph of about {n_words} words, with no title or headings.'; 2699 passages in data/ext/glm_local/train_texts.csv
+glm53: 19 of 19 segments on disk with the exact sizes of our list, 278.1 GB
+[2026-11-30 16:22:53] tool: sha256 as pinned by the Kaggle script; libraries: libcublasLt.so.13 libcublas.so.13 libcudart.so.13 
+[2026-11-30 16:22:53] mode full, models: glm53, input data/ext/glm_local/pub800_texts.csv, output data/ext/glm_local/pub800_cut160, at most 160 text tokens, 8 passages per decode, time budget per model 0 s (0 = none); free disk 132G; GPU: NVIDIA GeForce RTX 3090, 229 MiB, 24576 MiB
+[2026-11-30 16:22:53] glm53: start (19 segments)
+[glm53] 19 segments, layers [(0, 6), (6, 10), (10, 14), (14, 18), (18, 22), (22, 26), (26, 30), (30, 34), (34, 38), (38, 42), (42, 46), (46, 50), (50, 54), (54, 58), (58, 62), (62, 66), (66, 70), (70, 74), (74, 78)]
+[glm53] user-turn prefix: head 10 tokens, prefix 29-30 tokens (pieces checked on 3 texts); e.g. 'Write a single paragraph of about 152 words, with no title or headings.'
+[glm53] 800 texts, 115980 rows, max 190, prefix 29
+[glm53] state width 6144, 4 B/value, 132.0 GiB free on /work -> 1 chunk(s)
+[glm53] chunk 1/1 segment 1/19 glm53_iq3xxs-seg00-of-19-L0-6.gguf: 109 s (total 119 s)
+[glm53] chunk 1/1 segment 2/19 glm53_iq3xxs-seg01-of-19-L6-10.gguf: 47 s (total 166 s)
+[glm53] chunk 1/1 segment 3/19 glm53_iq3xxs-seg02-of-19-L10-14.gguf: 39 s (total 204 s)
+[glm53] chunk 1/1 segment 4/19 glm53_iq3xxs-seg03-of-19-L14-18.gguf: 37 s (total 241 s)
+[glm53] chunk 1/1 segment 5/19 glm53_iq3xxs-seg04-of-19-L18-22.gguf: 36 s (total 277 s)
+[glm53] chunk 1/1 segment 6/19 glm53_iq3xxs-seg05-of-19-L22-26.gguf: 38 s (total 315 s)
+[glm53] chunk 1/1 segment 7/19 glm53_iq3xxs-seg06-of-19-L26-30.gguf: 37 s (total 353 s)
+[glm53] chunk 1/1 segment 8/19 glm53_iq3xxs-seg07-of-19-L30-34.gguf: 36 s (total 388 s)
+[glm53] chunk 1/1 segment 9/19 glm53_iq3xxs-seg08-of-19-L34-38.gguf: 40 s (total 428 s)
+[glm53] chunk 1/1 segment 10/19 glm53_iq3xxs-seg09-of-19-L38-42.gguf: 36 s (total 465 s)
+[glm53] chunk 1/1 segment 11/19 glm53_iq3xxs-seg10-of-19-L42-46.gguf: 36 s (total 501 s)
+[glm53] chunk 1/1 segment 12/19 glm53_iq3xxs-seg11-of-19-L46-50.gguf: 36 s (total 537 s)
+[glm53] chunk 1/1 segment 13/19 glm53_iq3xxs-seg12-of-19-L50-54.gguf: 36 s (total 573 s)
+[glm53] chunk 1/1 segment 14/19 glm53_iq3xxs-seg13-of-19-L54-58.gguf: 36 s (total 609 s)
+[glm53] chunk 1/1 segment 15/19 glm53_iq3xxs-seg14-of-19-L58-62.gguf: 40 s (total 649 s)
+[glm53] chunk 1/1 segment 16/19 glm53_iq3xxs-seg15-of-19-L62-66.gguf: 38 s (total 686 s)
+[glm53] chunk 1/1 segment 17/19 glm53_iq3xxs-seg16-of-19-L66-70.gguf: 36 s (total 723 s)
+[glm53] chunk 1/1 segment 18/19 glm53_iq3xxs-seg17-of-19-L70-74.gguf: 37 s (total 759 s)
+[glm53] chunk 1/1 segment 19/19 glm53_iq3xxs-seg18-of-19-L74-78.gguf: 103 s (total 863 s)
+[glm53] done: 800/800 texts in 863 s
+[2026-11-30 16:37:17] glm53: done
+
+== flash: no /home/goldentom/py-repos/name-that-llm/data/ext/glm_local/pub800_cut160/flash_scores.npz
+
+== glm53: 800 passages, 92,748 scored tokens; tokens per passage: median 117, max 160; beyond 160 tokens: 0 (0.0%)
+whole passage, summaries recomputed from the per-token scores against the run's own CSV: largest gap 5.95e-08
+first 160 tokens against the public features: token count equal for 800 of 800 passages
+                   corr  median_gap_sd  max_gap_sd
+feature                                           
+lp_mean         0.96532        0.04329     2.87984
+lp_std          0.84720        0.07681     6.66892
+lp_q05          0.84020        0.15596     6.47764
+lp_q10          0.93208        0.13777     4.65414
+lp_q25          0.97231        0.12056     1.72730
+lp_q50          0.98075        0.09050     1.86019
+lp_q75          0.98384        0.05763     1.03008
+lp_q90          0.97012        0.01830     3.09690
+lp_min          0.85627        0.11652     6.48469
+ent_mean        0.99509        0.05537     0.52558
+ent_std         0.98880        0.08087     0.91980
+fdg             0.89025        0.11342     6.48083
+surprise_mean   0.92105        0.08654     4.07520
+z_mean          0.53913        0.04032    23.08030
+logrank_mean    0.97641        0.05035     2.48929
+top1            0.97169        0.16289     0.97735
+top5            0.97388        0.13442     1.27024
+top20           0.96503        0.12778     2.04448
+rank_ge100      0.94252        0.00000     3.06876
+lp_mean_first   0.99416        0.04851     1.23038
+lp_mean_second  0.88594        0.04989     5.41359
+bpc             0.98251        0.02839     2.12623
+glm53: smallest correlation 0.53913 (z_mean), largest median gap 0.1629 sd (top1), largest gap on one passage 23.080 sd, mean |gap| 0.1392 sd -> as expected for this machine (about 0.09 sd)
+time: 14.4 min for 115,980 token rows, 1 chunk(s), seq-batch 8, state f32; per segment 36 to 109 s (median 37); 0.00744 s per row all included, against 0.01989 s per row + 1820 s on Kaggle
+
+RESULT: glm53 as expected
+[2026-11-30 16:37:18] finished; free disk 132G

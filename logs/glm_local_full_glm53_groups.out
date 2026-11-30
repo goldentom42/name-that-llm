@@ -1,0 +1,66 @@
+<stdin>:17: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+<stdin>:17: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+== glm53: full pass against the public features at 160 tokens (gap in public standard deviations)
+  passages that fit in 160 tokens: 1675; mean |gap| 0.1408, median 0.0734; per passage (mean over the 22 features): median 0.107, 90% 0.177, 99% 1.342, max 3.46; passages above 0.5: 31, above 1: 20; lp_mean: mean |difference| 0.0471, signed +0.0208, largest 2.474
+  passages that longer than 160 tokens: 1024; mean |gap| 0.1219, median 0.0611; per passage (mean over the 22 features): median 0.087, 90% 0.135, 99% 1.052, max 4.05; passages above 0.5: 20, above 1: 12; lp_mean: mean |difference| 0.0431, signed +0.0228, largest 2.526
+  signed mean gap over all passages (ours - public), features beyond 0.02 sd: lp_mean +0.038, lp_std -0.073, lp_q05 +0.062, lp_q10 +0.046, lp_q25 +0.025, lp_min +0.055, fdg +0.056, surprise_mean -0.055, z_mean +0.050, logrank_mean -0.032, top20 +0.020, rank_ge100 -0.044, lp_mean_second +0.062, bpc -0.025
+  share of passage-feature values within 0.1 sd: 0.622; within 0.25: 0.887; beyond 1 sd: 0.0106
+  the 12 passages farthest from the public features:
+    d7424a0fc711  gemini-3.6-flash     tokens 181  mean |gap|  4.05 sd  lp_mean ours  -2.848 public  -5.277  lp_min ours  -14.43 public  -33.11  top1 ours 0.431 public 0.369  position in the run 2241
+    c5439b638fd3  claude-sonnet-5      tokens 204  mean |gap|  3.54 sd  lp_mean ours  -1.960 public  -3.249  lp_min ours  -10.84 public  -33.62  top1 ours 0.531 public 0.525  position in the run 2045
+    e120ff3366b5  gemini-3.6-flash     tokens 139  mean |gap|  3.46 sd  lp_mean ours  -2.775 public  -5.249  lp_min ours  -15.18 public  -27.20  top1 ours 0.496 public 0.388  position in the run 2334
+    7dddc66b8957  gpt-5.6-luna         tokens 211  mean |gap|  3.38 sd  lp_mean ours  -2.696 public  -5.222  lp_min ours  -15.24 public  -23.10  top1 ours 0.431 public 0.362  position in the run 1305
+    dee86756b590  gpt-5.6-luna         tokens 120  mean |gap|  3.20 sd  lp_mean ours  -2.549 public  -4.827  lp_min ours  -16.03 public  -22.27  top1 ours 0.467 public 0.383  position in the run 2311
+    79e109558561  gpt-5.6-luna         tokens 119  mean |gap|  2.83 sd  lp_mean ours  -2.840 public  -4.792  lp_min ours  -16.68 public  -27.82  top1 ours 0.412 public 0.361  position in the run 1266
+    a966824e4534  gemini-3.1-pro-preview tokens 196  mean |gap|  2.62 sd  lp_mean ours  -2.197 public  -3.911  lp_min ours  -13.38 public  -27.75  top1 ours 0.556 public 0.463  position in the run 1758
+    c1532f2b2b5a  gpt-6-astra          tokens 229  mean |gap|  2.58 sd  lp_mean ours  -2.599 public  -4.613  lp_min ours  -19.89 public  -20.36  top1 ours 0.500 public 0.331  position in the run 2005
+    ad369bafb1ac  gpt-5.6-terra        tokens 128  mean |gap|  2.53 sd  lp_mean ours  -2.690 public  -4.437  lp_min ours  -20.47 public  -27.35  top1 ours 0.453 public 0.391  position in the run 1795
+    e40509f9f058  gpt-5.5              tokens 142  mean |gap|  2.22 sd  lp_mean ours  -2.579 public  -4.064  lp_min ours  -16.17 public  -25.48  top1 ours 0.493 public 0.472  position in the run 2368
+    cec7e5d3866c  gemini-3.8-flash     tokens  91  mean |gap|  2.19 sd  lp_mean ours  -3.142 public  -4.705  lp_min ours  -14.05 public  -19.75  top1 ours 0.407 public 0.341  position in the run 2163
+    309b1a1a97a1  glm-5.3-flash        tokens  80  mean |gap|  2.17 sd  lp_mean ours  -1.730 public  -3.192  lp_min ours  -10.99 public  -20.93  top1 ours 0.588 public 0.537  position in the run 511
+  passages above 0.5 sd by class: claude-opus-5 6, gpt-5.6-terra 5, glm-5.3-flash 4, glm-5.3 4, claude-fable-5 4, gemini-3.8-flash 3, gemini-3.1-pro-preview 3, kimi-k3 3, claude-sonnet-5 3, gpt-5.5 3, gpt-5.6-luna 3, gpt-6-astra 3, claude-opus-4-6 2, gemini-3.6-flash 2, gemini-3.7-flash 1, qwen3.8-max 1, gpt-5.6-sol 1
+  their positions in the run order (sorted): [27, 65, 180, 199, 217, 256, 257, 342, 448, 511, 565, 611, 641, 645, 727, 869, 1000, 1128, 1150, 1262, 1264, 1266, 1282, 1287, 1305, 1471, 1612, 1639, 1758, 1762, 1795, 1801, 2005, 2045, 2095, 2163, 2199, 2241, 2311, 2326, 2327, 2334, 2365, 2368, 2404, 2466, 2515, 2537, 2569, 2572, 2574]
+  ids of the run in train.csv order: True
+== flash: full pass against the public features at 160 tokens (gap in public standard deviations)
+  passages that fit in 160 tokens: 1675; mean |gap| 0.1076, median 0.0605; per passage (mean over the 22 features): median 0.091, 90% 0.152, 99% 0.288, max 2.75; passages above 0.5: 11, above 1: 6; lp_mean: mean |difference| 0.0265, signed +0.0047, largest 1.720
+  passages that longer than 160 tokens: 1024; mean |gap| 0.0839, median 0.0470; per passage (mean over the 22 features): median 0.073, 90% 0.105, 99% 0.204, max 2.13; passages above 0.5: 6, above 1: 5; lp_mean: mean |difference| 0.0195, signed +0.0039, largest 1.282
+  signed mean gap over all passages (ours - public), features beyond 0.02 sd: z_mean +0.023
+  share of passage-feature values within 0.1 sd: 0.683; within 0.25: 0.923; beyond 1 sd: 0.0033
+  the 12 passages farthest from the public features:
+    79e109558561  gpt-5.6-luna         tokens 119  mean |gap|  2.75 sd  lp_mean ours  -2.466 public  -4.187  lp_min ours  -18.45 public  -25.33  top1 ours 0.454 public 0.395  position in the run 1266
+    e3a8578029b8  claude-sonnet-5      tokens 109  mean |gap|  2.36 sd  lp_mean ours  -1.427 public  -2.741  lp_min ours  -23.39 public  -23.32  top1 ours 0.615 public 0.569  position in the run 2365
+    2bb124419619  kimi-k3              tokens 133  mean |gap|  2.17 sd  lp_mean ours  -2.913 public  -3.612  lp_min ours  -14.35 public  -29.62  top1 ours 0.429 public 0.429  position in the run 448
+    19b7c525cc03  gemini-3.1-pro-preview tokens 251  mean |gap|  2.13 sd  lp_mean ours  -2.508 public  -3.790  lp_min ours  -12.78 public  -21.91  top1 ours 0.487 public 0.438  position in the run 256
+    6e4f3d0d21cf  kimi-k3              tokens 120  mean |gap|  2.05 sd  lp_mean ours  -2.268 public  -3.498  lp_min ours  -16.38 public  -24.44  top1 ours 0.508 public 0.425  position in the run 1150
+    79788ce85e2a  gpt-5.6-sol          tokens 185  mean |gap|  1.86 sd  lp_mean ours  -2.447 public  -3.275  lp_min ours  -14.60 public  -23.17  top1 ours 0.519 public 0.487  position in the run 1262
+    adcc6cff0da3  gpt-5.6-terra        tokens 234  mean |gap|  1.67 sd  lp_mean ours  -2.548 public  -3.332  lp_min ours  -17.19 public  -29.34  top1 ours 0.450 public 0.394  position in the run 1801
+    7b11dd3b38bd  gpt-5.5              tokens 261  mean |gap|  1.33 sd  lp_mean ours  -2.387 public  -3.034  lp_min ours  -12.37 public  -25.33  top1 ours 0.512 public 0.469  position in the run 1282
+    3e70864eb8c4  glm-5.3-flash        tokens 226  mean |gap|  1.16 sd  lp_mean ours  -1.555 public  -2.068  lp_min ours  -16.88 public  -29.11  top1 ours 0.650 public 0.644  position in the run 645
+    f5b9416e28c9  claude-fable-5       tokens  90  mean |gap|  1.08 sd  lp_mean ours  -1.970 public  -2.504  lp_min ours  -12.64 public  -20.19  top1 ours 0.578 public 0.544  position in the run 2569
+    19cc29f7755e  qwen3.8-max          tokens 104  mean |gap|  1.04 sd  lp_mean ours  -2.685 public  -3.280  lp_min ours  -15.18 public  -23.72  top1 ours 0.490 public 0.481  position in the run 257
+    52ecb1764e5f  glm-5.3-flash        tokens 199  mean |gap|  0.96 sd  lp_mean ours  -1.348 public  -1.759  lp_min ours  -12.16 public  -19.19  top1 ours 0.700 public 0.669  position in the run 869
+  passages above 0.5 sd by class: kimi-k3 3, glm-5.3-flash 3, claude-sonnet-5 2, claude-fable-5 2, gemini-3.1-pro-preview 1, qwen3.8-max 1, gpt-5.6-sol 1, gpt-5.6-luna 1, gpt-5.5 1, gpt-5.6-terra 1, claude-opus-5 1
+  their positions in the run order (sorted): [256, 257, 448, 645, 727, 869, 1150, 1262, 1266, 1282, 1762, 1801, 2095, 2365, 2404, 2515, 2569]
+  ids of the run in train.csv order: True
+glm53 segment seconds: [227, 183, 181, 172, 138, 145, 143, 136, 135, 156, 136, 138, 137, 138, 140, 159, 139, 140, 410] total 3168
+
+== glm53: the 51 passages more than 0.5 sd from the public features (mean over the 22 features)
+  ours - public lp_mean on them: 51 higher here, 0 lower here; median +0.858, range +0.313 to +2.526; on the other passages: median +0.0003, 1% to 99% -0.081 to +0.119
+  lp_mean against the passage's class (robust z, class median and spread of the public values): public value median z -1.78, |z| > 3 for 14; our value median z +0.16, |z| > 3 for 0
+  for reference, all passages: public |z| > 3 for 38, ours |z| > 3 for 27; public z < -3: 35, ours z < -3: 23
+  public run they come from: v2_1899 32 of 1899, v1_800 19 of 800; longer than 160 tokens: 20 of 51 (all passages: 37.9%)
+  tokens: median 138 (all passages 130); characters: median 693 (all 670)
+
+== flash: the 17 passages more than 0.5 sd from the public features (mean over the 22 features)
+  ours - public lp_mean on them: 17 higher here, 0 lower here; median +0.595, range +0.299 to +1.720; on the other passages: median -0.0008, 1% to 99% -0.067 to +0.071
+  lp_mean against the passage's class (robust z, class median and spread of the public values): public value median z -1.25, |z| > 3 for 2; our value median z +0.33, |z| > 3 for 0
+  for reference, all passages: public |z| > 3 for 29, ours |z| > 3 for 29; public z < -3: 25, ours z < -3: 24
+  public run they come from: v2_1899 9 of 1899, v1_800 8 of 800; longer than 160 tokens: 6 of 17 (all passages: 37.9%)
+  tokens: median 133 (all passages 130); characters: median 685 (all 670)
+
+far passages: glm53 51, flash 17, in both 17
+correlation of the per-passage gap between the two models (all passages): 0.415; Spearman 0.344
+the 34 far for glm53 only: their flash gap median 0.074 sd (all passages 0.083)
+  example 79e109558561 (gpt-5.6-luna, 594 characters): 'In the blackness beneath the sunlit sea, evolution has written its most enigmatic poetry in light. Tiny bacteria glow like living embers, while siphonophores pulse with blue constellations and lanternfish scatter sparks to vanish from hungry eyes. Each flash may be a lure, a warning, a disguise, or '
+  example e3a8578029b8 (claude-sonnet-5, 560 characters): 'The Banach-Tarski paradox reveals that a solid sphere can be split into a finite number of pieces—five, precisely—then reassembled, using only rotations and translations, into two spheres identical to the original. This defies intuition because it seems to violate conservation of volume, yet it hing'
+  example 79788ce85e2a (gpt-5.6-sol, 1006 characters): 'Joseph Schumpeter called capitalism’s restless engine “creative destruction”: a perpetual gale in which entrepreneurs, technologies, and business models tear through settled markets, sweeping away firms that once seemed permanent. The process is brutal but generative. Railways eclipse canals, automo'
