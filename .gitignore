@@ -23,6 +23,8 @@ ext_kernels/
 
 # Model weights and Kaggle dataset staging (hardlinks to models/); keep the metadata files
 models/
+# since 2026-12-03 models and 23 of the upload/ folders are symlinks to /data/name-that-llm (scripts/move_to_data.sh)
+/models
 upload/*/*
 !upload/*/dataset-metadata.json
 

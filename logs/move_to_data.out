@@ -1,0 +1,33 @@
+[2026-12-03 16:15:49] free: root  114G, /data  1,9T
+[2026-12-03 16:15:49] models + upload: start
+
+sent 510.096.953.847 bytes  received 19.463 bytes  523.982.509,82 bytes/sec
+total size is 523.127.423.993  speedup is 1,03
+[2026-12-03 16:32:02] models + upload: done; /data/name-that-llm 475G
+[2026-12-03 16:32:02] HF cache: start
+
+sent 112.175.470.932 bytes  received 16.766 bytes  518.131.582,90 bytes/sec
+total size is 112.147.990.463  speedup is 1,00
+[2026-12-03 16:35:38] HF cache: done; /data/huggingface 105G
+[2026-12-03 16:35:38] free: root  114G, /data  1,3T
+[2026-12-03 16:35:38] checksum comparison, source against copy: models + upload
+[2026-12-03 16:48:28]   lines of difference: 0
+[2026-12-03 16:48:28] checksum comparison, source against copy: HF cache
+[2026-12-03 16:51:08]   lines of difference: 0
+[2026-12-03 16:51:08] sha256 of the segments on /data against the lists written at download
+[2026-12-03 16:53:41]   ntl-glm53-flash-iq3xxs-segs: 6 in the list, 6 .gguf on /data, mismatches: 0
+[2026-12-03 16:56:38]   ntl-glm53-iq3xxs-segs-a: 10 in the list, 10 .gguf on /data, mismatches: 0
+[2026-12-03 16:59:39]   ntl-glm53-iq3xxs-segs-b: 9 in the list, 9 .gguf on /data, mismatches: 0
+[2026-12-03 16:59:40]   models: files here 614, on /data 614
+[2026-12-03 16:59:40]   upload: files here 171, on /data 171
+[2026-12-03 16:59:40]   HF cache: files here 696, links 269; on /data 696, links 269
+[2026-12-03 16:59:40]   hard-linked files on /data: 140 (here, outside the two kept folders: 156)
+[2026-12-03 16:59:40] VERDICT: the copy is identical
+exit 0
+[2026-12-03 16:59:54] free before: root  114G
+[2026-12-03 16:59:55] models -> /data/name-that-llm/models
+[2026-12-03 17:00:07] upload/ntl-pool-checkpoints: kept here
+[2026-12-03 17:00:07] upload/ntl-qwen-lora: kept here
+[2026-12-03 17:00:07] upload: 23 folders are now symlinks
+[2026-12-03 17:00:11] /home/goldentom/.cache/huggingface -> /data/huggingface
+[2026-12-03 17:00:11] free after: root  691G, /data  1,3T

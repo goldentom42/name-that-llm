@@ -991,3 +991,13 @@ recipe is not supported by this test. Fold adapters in `models/gemma-2-9b-L24-lo
   12 threads 64 C for 2 min, 24 threads 64-65 C for 10 min, no reset, fans quiet (yesterday 12 threads hit 95 C in
   45 s). Logs: logs/cpu_stress_bios*.out. All-core CPU jobs are fine again.
 - After each reboot, `sudo modprobe nct6775` for board voltages and fans in `src/sensor_log.py`.
+- 2026-12-03, second NVMe (Lexar NM790 2 TB, ext4, `/data`, fstab with `nofail`; PCIe 3.0 x4 in that slot). Moved
+  there with `scripts/move_to_data.sh` (log `logs/move_to_data.out`): `models` -> `/data/name-that-llm/models`,
+  23 of the 25 `upload/<name>` folders -> `/data/name-that-llm/upload/<name>` (one symlink each; `upload/` itself
+  stays), `~/.cache/huggingface` -> `/data/huggingface`. The old paths still work through the symlinks; hard links
+  between `models/` and `upload/` were kept. Left on the root disk: `upload/ntl-pool-checkpoints` and
+  `upload/ntl-qwen-lora` (2.0 GiB, each holds a git-tracked `dataset-metadata.json`; their files are now plain
+  copies), `.venv`, `data/`, `cache/`. Copy checked file by file by checksum against the originals, the 25 GLM
+  segments against their sha256 lists; originals then deleted. Root disk 88% -> 23% full (691 GiB free), `/data`
+  31% (1.3 TiB free). The Intel 660p read at only 0.45-0.53 GB/s during the copy (100% busy): large downloads and
+  new big files go to `/data`. If `/data` is not mounted the symlinks dangle and jobs fail at once.
